@@ -132,7 +132,7 @@
       </div>
       <div class="lc-prequal-result"></div>
       <div class="lc-prequal-actions">
-        ${cfg.bridgeUrl ? `<a class="btn primary" href="${cfg.bridgeUrl}" target="_blank" rel="noopener noreferrer">${cfg.bridgeLabel}</a>` : ''}
+        ${cfg.bridgeUrl ? `<a class="btn primary" href="${cfg.bridgeUrl}" target="_blank" rel="sponsored nofollow noopener noreferrer" data-cpa-bridge="1">${cfg.bridgeLabel}</a>` : ''}
         <a class="btn" href="../${cfg.nextSlug}/">${cfg.nextLabel}</a>
       </div>
     `;
