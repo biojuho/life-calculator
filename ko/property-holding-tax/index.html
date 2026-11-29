@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>재산세·보유세 연 예상액 가늠기 — 생활계산서</title>
+<meta name="description" content="공시가격과 공정시장가액비율 기준 연간 재산세 부담을 추정합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://biojuho.github.io/life-calculator/ko/property-holding-tax/">
+<link rel="alternate" hreflang="ko" href="https://biojuho.github.io/life-calculator/ko/property-holding-tax/">
+<link rel="alternate" hreflang="x-default" href="https://biojuho.github.io/life-calculator/en/">
+<meta property="og:title" content="재산세·보유세 연 예상액 가늠기">
+<meta property="og:description" content="공시가격과 공정시장가액비율 기준 연간 재산세 부담을 추정합니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://biojuho.github.io/life-calculator/ko/property-holding-tax/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/life-calculator/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/life-calculator/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "재산세·보유세 연 예상액 가늠기", "url": "https://biojuho.github.io/life-calculator/ko/property-holding-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "재산세·보유세 연 예상액 가늠기 결과는 실제 고지서·세무서와 같나요?", "acceptedAnswer": {"@type": "Answer", "text": "입력하신 조건 기반 참고용 계산이며 실제 세율·우대조건에 따라 달라질 수 있습니다."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://biojuho.github.io/life-calculator/"}, {"@type": "ListItem", "position": 2, "name": "재산세·보유세 연 예상액 가늠기", "item": "https://biojuho.github.io/life-calculator/ko/property-holding-tax/"}]}]}</script>
+<script src="/life-calculator/js/track.js" defer></script>
+<script src="/life-calculator/js/share.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
+<style>
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fld input{padding:10px 12px;border:1px solid #d7d0c3;border-radius:8px;font-size:16px;background:#fff}
+.pseo-box{background:#fff;border:1px solid #e6dfd1;border-radius:14px;padding:22px;margin:18px 0}
+.out-box{background:#f8f5ee;border-left:4px solid #2b5b4e;padding:16px;border-radius:10px;margin-top:16px}
+.big{font-size:28px;font-weight:700;margin:4px 0;color:#1d3f35}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;border:1px solid #2b5b4e;color:#2b5b4e;font-weight:600;margin-right:8px;margin-top:8px;cursor:pointer}
+.btn.primary{background:#2b5b4e;color:#fff}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap hbar">
+    <a class="brand" href="/life-calculator/ko/">
+      <span class="seal">計</span>
+      <span><strong>생활계산서</strong><small>바로 쓰는 생활 계산기</small></span>
+    </a>
+    <nav class="top">
+      <a href="/life-calculator/">Home</a>
+      <a href="/life-calculator/ko/">KR 계산기</a>
+      <a href="/life-calculator/en/">EN Global</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" style="max-width:860px;margin:24px auto;padding:0 16px">
+  <h1>재산세·보유세 연 예상액 가늠기</h1>
+  <p>공시가격과 공정시장가액비율 기준 연간 재산세 부담을 추정합니다.</p>
+  <section class="pseo-box">
+    <form id="calcForm">
+      <label class="fld"><span>공시가격(만원)</span><input id="in_pub" type="number" step="any" value="45000"></label>
+<label class="fld"><span>공정시장가액비율(%)</span><input id="in_ratio" type="number" step="any" value="45"></label>
+<label class="fld"><span>평균세율(%)</span><input id="in_rate" type="number" step="any" value="0.25"></label>
+      <button class="btn primary" type="submit">계산하기</button>
+    </form>
+    <div id="out" class="out-box"></div>
+  </section>
+  <section class="pseo-box">
+    <h2>함께 보면 좋은 혜택 & 자동화 시트</h2>
+    <div><a class="btn primary" href="https://biojuho.github.io/joolife-go/go/autolease/?utm_source=life_calc&utm_medium=pseo_loop&utm_campaign=property-holding-tax" target="_blank" rel="noopener">맞춤 견적·혜택 확인하기</a> <a class="btn" href="/life-calculator/ko/">전체 생활 계산기 보기</a></div>
+  </section>
+  <section class="pseo-box">
+    <h2>FAQ</h2>
+    <details open><summary><strong>재산세·보유세 연 예상액 가늠기 결과는 실제 고지서·세무서와 같나요?</strong></summary><p>입력하신 조건 기반 참고용 계산이며 실제 세율·우대조건에 따라 달라질 수 있습니다.</p></details>
+  </section>
+  <section class="pseo-box">
+    <h3>함께 많이 쓰는 계산기</h3>
+    <ul><li><a href="/life-calculator/ko/long-term-rent-vs-buy/?utm_source=life_calc&utm_medium=pseo_loop&utm_campaign=property-holding-tax">장기렌트 vs 할부 총비용 비교 계산기</a></li>
+<li><a href="/life-calculator/ko/ev-subsidy-payback/?utm_source=life_calc&utm_medium=pseo_loop&utm_campaign=property-holding-tax">전기차 vs 내연기관 유류비 손익분기 계산기</a></li>
+<li><a href="/life-calculator/ko/car-installment-monthly/?utm_source=life_calc&utm_medium=pseo_loop&utm_campaign=property-holding-tax">신차 할부 월 납입금 계산기</a></li></ul>
+  </section>
+</main>
+<footer class="site"><div class="wrap"><p><strong>생활계산서</strong> · <a href="/life-calculator/privacy/">Privacy</a> · <a href="/life-calculator/disclosure/">Disclosure</a></p></div></footer>
+<script>
+function v(k){ return Number(document.getElementById('in_'+k)?.value)||0; }
+function fmtUSD(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
+function fmtKRW(x){ return Math.round(x).toLocaleString('ko-KR') + '원'; }
+function calc(){
+  const base=v('pub')*10000*(v('ratio')/100), tax=base*(v('rate')/100); return {big:fmtKRW(tax)+'/년', sub:`과세표준 ${fmtKRW(base)}`, verdict:`연간 예상 재산세는 약 ${fmtKRW(tax)}입니다.`};
+}
+function render(e){
+  if(e) e.preventDefault();
+  const r = calc();
+  document.getElementById('out').innerHTML = `<p class="big">${r.big}</p><p>${r.sub}</p><p><strong>${r.verdict}</strong></p>`;
+}
+document.getElementById('calcForm').addEventListener('submit', render);
+render();
+</script>
+</body>
+</html>
