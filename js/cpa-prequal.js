@@ -13,7 +13,54 @@
         'default': '선수금·만기 인수금·보험료를 합산한 36~48개월 총지출 기준으로 비교하는 것이 유리합니다.'
       },
       nextSlug: 'loan',
-      nextLabel: '할부 금리·이자 함께 계산하기 →'
+      nextLabel: '할부 금리·이자 함께 계산하기 →',
+      bridgeUrl: 'https://biojuho.github.io/joolife-go/go/autolease/',
+      bridgeLabel: '내 조건으로 장기렌트·리스 무료 비교하기 →'
+    },
+    'internet': {
+      title: '인터넷 약정·현금 지원금 10초 체크',
+      q1Label: '현재 이용 기간',
+      q1Opts: ['3년 약정 만료(또는 임박)', '1~2년 이용 중', '신규 설치'],
+      q2Label: '희망 결합',
+      q2Opts: ['인터넷 + TV 결합', '인터넷 단독'],
+      tips: {
+        '3년 약정 만료(또는 임박)': '약정 만료 시 타사 이동이나 재약정 조건에 따라 최대 현금 지원금 차이가 큽니다.',
+        'default': '위약금 조회 후 지원금과 차액을 먼저 비교해 보세요.'
+      },
+      nextSlug: 'internet-contract',
+      nextLabel: '해지 위약금 먼저 계산하기 →',
+      bridgeUrl: 'https://biojuho.github.io/joolife-go/go/internet/',
+      bridgeLabel: '약정 만료 최대 사은품·현금 혜택 확인하기 →'
+    },
+    'internet-contract': {
+      title: '인터넷 갈아타기 실익 10초 체크',
+      q1Label: '위약금 vs 지원금',
+      q1Opts: ['위약금이 20만 원 이하', '약정 만료 3개월 이내', '잘 모르겠음'],
+      q2Label: '희망 상품',
+      q2Opts: ['500M + TV', '100M/500M 단독'],
+      tips: {
+        '약정 만료 3개월 이내': '만료 직전에는 위약금 부담이 작아 순수 지원금 수령액이 크게 늘어납니다.',
+        'default': '계산된 위약금보다 사은품 총액이 크면 갈아타기가 유리합니다.'
+      },
+      nextSlug: 'internet',
+      nextLabel: '월 인터넷 요금 비교하기 →',
+      bridgeUrl: 'https://biojuho.github.io/joolife-go/go/internet/',
+      bridgeLabel: '약정 만료 최대 사은품·현금 혜택 확인하기 →'
+    },
+    'moving': {
+      title: '포장이사 추가요금 방지 10초 체크',
+      q1Label: '이사 평수',
+      q1Opts: ['20평대 이하', '30평대', '40평대 이상'],
+      q2Label: '예상 일정',
+      q2Opts: ['손 없는 날·주말', '평일 이사'],
+      tips: {
+        '손 없는 날·주말': '성수기·주말은 최소 2~3곳 이상 견적을 받아 사다리차·에어컨 탈부착 비용을 먼저 고정하세요.',
+        'default': '계약서 내 추가 인건비·폐기물 처리 기준을 미리 체크하면 당일 추가금을 막을 수 있습니다.'
+      },
+      nextSlug: 'area',
+      nextLabel: '평수·제곱미터 환산하기 →',
+      bridgeUrl: 'https://biojuho.github.io/joolife-go/go/isabang/',
+      bridgeLabel: '포장이사 우수업체 무료 비교 견적 받기 →'
     },
     'salary': {
       title: '연봉·세금 환급 가능성 빠른 체크',
@@ -85,6 +132,7 @@
       </div>
       <div class="lc-prequal-result"></div>
       <div class="lc-prequal-actions">
+        ${cfg.bridgeUrl ? `<a class="btn primary" href="${cfg.bridgeUrl}" target="_blank" rel="noopener noreferrer">${cfg.bridgeLabel}</a>` : ''}
         <a class="btn" href="../${cfg.nextSlug}/">${cfg.nextLabel}</a>
       </div>
     `;
