@@ -1,19 +1,33 @@
-/* 방문 통계 비콘 — 개인을 식별하지 않는 집계용 이벤트만 보냅니다.
- * 쿠키·IP·입력값·개인정보를 저장하지 않습니다. session_id는 탭을 닫으면 사라지는 무작위 값입니다.
- * Do Not Track / Global Privacy Control이 켜져 있으면 아무것도 보내지 않습니다. 실패해도 조용히 무시합니다.
- * 이벤트: pageview, calc_done(사용자 조작 뒤 결과가 화면에 그려짐), cta_click(제휴·광고 버튼, data-campaign 캠페인 ID 포함), outbound(그 밖의 외부 링크), share(공유 버튼)
+/* joolife track.js v2 — CPA 랜딩 계측 (2026-11-29)
+ * 기존 v1(track.js)의 상위 호환: pageview · cta_click · outbound · share · calc_done · stage 를 그대로 보내고,
+ * utm_content · 스크롤 50/90% · 체류 15/60/180초 · 전화 클릭 · 폼 제출을 더한다.
+ *
+ * 싱크 2곳
+ *  1) Supabase Edge Function(lc-track) — 기존과 같은 형식 + utm_content. (원본 기록)
+ *  2) Abacus 카운터 — joolife.io.kr/go/ 페이지만. 읽을 수 있는 집계(하루·페이지·이벤트·utm_source).
+ *     서버 키·대시보드 없이 숫자를 읽기 위한 미러이며, 실패해도 조용히 넘어간다.
+ *
+ * 개인정보: 쿠키·IP 저장·입력값 전송 없음. session_id는 탭을 닫으면 사라지는 무작위 값.
+ *          Do Not Track / Global Privacy Control 이 켜져 있으면 아무것도 보내지 않는다.
  */
 (function () {
   'use strict';
-  var ENDPOINT = 'https://oeoboplyxfnuiireeoiy.supabase.co/functions/v1/lc-track';
   var w = window, d = document, n = navigator;
   try {
-    if (w.__lcTrack) return;
+    if (w.__lcTrack) return;                       // v1이 먼저 떠 있으면 두 번 세지 않는다
     var dnt = n.doNotTrack == '1' || w.doNotTrack == '1' || n.msDoNotTrack == '1' || n.globalPrivacyControl === true;
     if (dnt) return;
     var host = location.hostname;
-    if (!/(^|\.)biojuho\.github\.io$|(^|\.)joolife\.io\.kr$/.test(host)) return; // 로컬·미리보기에서는 보내지 않음
+    if (!/(^|\.)biojuho\.github\.io$|(^|\.)joolife\.io\.kr$/.test(host)) return; // 로컬·미리보기 제외
   } catch (e) { return; }
+
+  var SUPABASE = 'https://oeoboplyxfnuiireeoiy.supabase.co/functions/v1/lc-track';
+  var MIRROR = 'https://abacus.jasoncameron.dev/hit/joolife.io.kr/';
+  var ENABLE_MIRROR = /(^|\.)joolife\.io\.kr$/.test(location.hostname);
+  var SRC_OK = { naver: 1, daangn: 1, threads: 1, blogspot: 1, tistory: 1, x: 1, google: 1,
+                 kakao: 1, toss: 1, youtube: 1, meta: 1, email: 1, direct: 1, other: 1 };
+  var SCROLLS = [50, 90], DWELLS = [15, 60, 180];
+  var MAX = 40, sent = 0;
 
   function sid() {
     try {
@@ -39,34 +53,121 @@
       return h === location.hostname ? null : h;
     } catch (e) { return null; }
   }
-  var q = (function () { try { return new URLSearchParams(location.search); } catch (e) { return { get: function () { return null; } }; } })();
+  function qs(name) {
+    try { return new URLSearchParams(location.search).get(name); } catch (e) { return null; }
+  }
+  function clean(v, max) {
+    if (!v) return null;
+    v = String(v).toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    return v ? v.slice(0, max || 40) : null;
+  }
+
+  var src = clean(qs('utm_source'), 20);
+  var hasSrc = !!(qs('utm_source') || '').length;
+  if (!src || !SRC_OK[src]) src = hasSrc ? 'other' : (refHost() ? 'other' : 'none');
   var base = {
     path: location.pathname,
     ref_host: refHost(),
-    utm_source: q.get('utm_source'),
-    utm_medium: q.get('utm_medium'),
-    utm_campaign: q.get('utm_campaign'),
+    utm_source: qs('utm_source'),
+    utm_medium: qs('utm_medium'),
+    utm_campaign: qs('utm_campaign'),
+    utm_content: qs('utm_content'),
     device: device(),
     session_id: sid()
   };
-  var sent = 0, lastShare = 0;
-  function send(event, target) {
+
+  /* ---------- 싱크 1: Supabase(원본) ---------- */
+  function post(body) {
     try {
-      if (sent++ > 40) return;
-      var p = {}; for (var k in base) p[k] = base[k];
-      if (event === 'share') { var now = Date.now(); if (now - lastShare < 1500) return; lastShare = now; }
-      p.event = event; if (target) p.target = String(target).slice(0, 200);
-      var body = JSON.stringify(p);
-      if (n.sendBeacon && n.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain' }))) return;
-      if (w.fetch) w.fetch(ENDPOINT, { method: 'POST', body: body, keepalive: true, mode: 'cors', credentials: 'omit', headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
+      if (n.sendBeacon && n.sendBeacon(SUPABASE, new Blob([body], { type: 'text/plain' }))) return;
+      if (w.fetch) w.fetch(SUPABASE, { method: 'POST', body: body, keepalive: true, mode: 'cors',
+        credentials: 'omit', headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
     } catch (e) {}
   }
-  w.__lcTrack = send; // 페이지 스크립트에서 window.__lcTrack('share') 처럼 직접 부를 수 있음
 
-  // calc_done: 계산 결과가 실제로 화면에 그려졌을 때만 셉니다.
-  //  - 결과 영역: #out 또는 [data-lc-result="이름"] (hidden이 풀리고 글자가 있을 때)
-  //  - 사용자가 5초 안에 직접 조작(제출·입력·클릭)한 경우만 셉니다. 페이지 열자마자 기본값으로 그린 결과는 세지 않습니다.
-  //  - 버튼만으로 진단하는 페이지는 결과를 보여 준 뒤 window.__lcTrack('calc_done', '이름')을 직접 부르면 됩니다.
+  /* ---------- 싱크 2: Abacus 카운터(읽기용 미러) ---------- */
+  function ymd() {
+    // 방문자 기기 시간대와 무관하게 한국 시간(KST=UTC+9) 기준 날짜로 센다.
+    var t = new Date(Date.now() + 9 * 3600 * 1000), p = function (x) { return (x < 10 ? '0' : '') + x; };
+    return '' + t.getUTCFullYear() + p(t.getUTCMonth() + 1) + p(t.getUTCDate());
+  }
+  function pageSlug() {
+    var m = /^\/go\/([a-z0-9-]+)\//.exec(location.pathname);
+    if (m) return m[1];
+    return /^\/go\/?$/.test(location.pathname) ? 'go-index' : null;   // /go/ 목록은 따로
+  }
+  function hit(key) {
+    if (!ENABLE_MIRROR || !key) return;
+    var url = MIRROR + key;
+    try {
+      if (w.fetch) { w.fetch(url, { mode: 'no-cors', keepalive: true, credentials: 'omit' }).catch(function () {}); return; }
+      var im = new Image(1, 1); im.src = url;
+    } catch (e) {}
+  }
+  var EVKEY = { pageview: 'pv', scroll: 'c', dwell: 'dw', cta_click: 'cta', phone_click: 'tel', form_submit: 'sub' };
+  function counter(ev, target) {
+    var slug = pageSlug(), k0 = EVKEY[ev];
+    if (!slug || !k0) return;
+    var day = ymd(), ev2 = k0;
+    if (ev === 'scroll' || ev === 'dwell') ev2 = k0 + String(target || '');   // c50 · c90 · dw15 · dw60 · dw180
+    // pv·cta 는 utm_source 별로, 나머지는 페이지 단위로만 센다(리포트 조회량 억제)
+    var withSrc = (ev === 'pageview' || ev === 'cta_click');
+    var k = day + '-' + slug + '-' + ev2 + (withSrc ? '-' + src : '');
+    if (ev === 'pageview') hit(day + '-' + slug + '-pvtot');   // 소스 무관 합계(리포트 1단계)
+    hit(k);
+    if (ev === 'cta_click') {
+      var c = clean(base.utm_content, 24);
+      if (c) hit(k + '-' + c);                                 // 소재(utm_content)별
+    }
+  }
+
+  function send(event, target) {
+    try {
+      if (sent++ > MAX) return;
+      var p = {}, k;
+      for (k in base) p[k] = base[k];
+      p.event = event;
+      if (target) p.target = String(target).slice(0, 200);
+      post(JSON.stringify(p));
+      counter(event, target);
+    } catch (e) {}
+  }
+  w.__lcTrack = send;                       // 페이지 스크립트에서 직접 부를 수 있음(v1과 동일)
+
+  /* ---------- 체류·스크롤 ---------- */
+  function docHeight() {
+    var de = d.documentElement, b = d.body || {};
+    return Math.max(de ? de.scrollHeight : 0, b.scrollHeight || 0, de ? de.offsetHeight : 0);
+  }
+  function runScroll() {
+    try {
+      var h = docHeight(), vh = w.innerHeight || (d.documentElement && d.documentElement.clientHeight) || 0;
+      if (!h || h <= vh + 80) return;                        // 한 화면짜리 페이지는 스크롤 이벤트 없음
+      var pct = ((w.pageYOffset || w.scrollY || 0) + vh) / h * 100;
+      for (var i = 0; i < SCROLLS.length; i++) {
+        var t = SCROLLS[i];
+        if (pct >= t && !runScroll['s' + t]) {
+          runScroll['s' + t] = 1;
+          send('scroll', String(t));
+        }
+      }
+    } catch (e) {}
+  }
+  if (d.addEventListener) d.addEventListener('scroll', runScroll, { passive: true });
+  w.addEventListener && w.addEventListener('scroll', runScroll, { passive: true });
+
+  var dwellSent = {};
+  function dwellTick(sec) {
+    if (dwellSent[sec]) return;
+    if (d.visibilityState === 'hidden') return;
+    dwellSent[sec] = 1;
+    send('dwell', String(sec));
+  }
+  for (var i = 0; i < DWELLS.length; i++) {
+    (function (sec) { try { setTimeout(function () { dwellTick(sec); }, sec * 1000); } catch (e) {} })(DWELLS[i]);
+  }
+
+  /* ---------- 계산 결과(기존 동작 유지) ---------- */
   var RESULT_SEL = '#out,[data-lc-result]';
   var lastCalc = 0, lastUser = 0;
   function markUser(e) { if (e && e.isTrusted !== false) lastUser = Date.now(); }
@@ -97,26 +198,32 @@
     }
   } catch (e) {}
 
-  // cta_click 대상: 버튼(또는 상위 요소)의 data-campaign 값을 캠페인 ID로 함께 보냅니다. 예: "dbsense_internet_l7no@l7nopd392j.sens.kr/"
-  //  data-campaign이 없으면 주소 + 허용된 캠페인 번호 파라미터(i, sid, cid)만 붙입니다. 그 밖의 쿼리값은 보내지 않습니다.
+  /* ---------- 클릭: CTA / 밖으로 / 전화 / 공유 ---------- */
   var ID_RE = /^[A-Za-z0-9_.:-]{1,60}$/;
   function ctaTarget(el, u) {
-    var base = u.hostname + u.pathname;
     var holder = el.closest ? el.closest('[data-campaign]') : null;
     var cid = holder ? String(holder.getAttribute('data-campaign') || '').trim() : '';
-    if (cid && ID_RE.test(cid)) return cid + '@' + base;
+    var b = u.hostname + u.pathname;
+    if (cid && ID_RE.test(cid)) return cid + '@' + b;
     var keep = [];
-    ['i', 'sid', 'cid'].forEach(function (k) { var v = u.searchParams.get(k); if (v && ID_RE.test(v)) keep.push(k + '=' + v); });
-    return keep.length ? base + '?' + keep.join('&') : base;
+    ['i', 'sid', 'cid', 'c'].forEach(function (k) {
+      var v = u.searchParams.get(k); if (v && ID_RE.test(v)) keep.push(k + '=' + v);
+    });
+    return keep.length ? b + '?' + keep.join('&') : b;
   }
-  w.__lcCtaTarget = ctaTarget; // 테스트용
+  w.__lcCtaTarget = ctaTarget;
 
-  // 클릭: 제휴·광고 링크(rel=sponsored, data-cta) → cta_click, 그 밖의 외부 링크 → outbound, 공유 버튼 → share
   d.addEventListener('click', function (e) {
     try {
-      var el = e.target && e.target.closest ? e.target.closest('a,button,[data-share],[data-cta]') : null;
+      var t = e.target;
+      var tel = t && t.closest ? t.closest('a[href^="tel:"]') : null;
+      if (tel) { send('phone_click', String(tel.getAttribute('href')).slice(0, 40)); return; }
+
+      var el = t && t.closest ? t.closest('a,button,[data-share],[data-cta]') : null;
       if (!el) return;
-      if (el.matches('[data-share],.share,[class*="share"] button,button[class*="share"],[aria-label*="공유"]')) { send('share', el.getAttribute('data-share') || el.textContent.trim().slice(0, 40)); return; }
+      if (el.matches('[data-share],.share,[class*="share"] button,button[class*="share"],[aria-label*="공유"]')) {
+        send('share', el.getAttribute('data-share') || (el.textContent || '').trim().slice(0, 40)); return;
+      }
       var href = el.getAttribute('href') || el.getAttribute('data-cta');
       if (!href && !el.hasAttribute('data-cta')) return;
       var u; try { u = new URL(href || '', location.href); } catch (x) { return; }
@@ -126,7 +233,15 @@
     } catch (x) {}
   }, true);
 
-  // navigator.share를 쓰는 공유 버튼도 잡습니다.
+  /* 폼 제출: 우리 페이지가 직접 받는 폼이 있을 때만(현재 랜딩은 무수집이라 0건) */
+  d.addEventListener('submit', function (e) {
+    try {
+      var f = e.target;
+      send('form_submit', (f && (f.id || f.getAttribute && f.getAttribute('name'))) || 'form');
+    } catch (x) {}
+  }, true);
+
+  /* 공유 시트 */
   try {
     if (n.share) { var orig = n.share.bind(n); n.share = function (data) { send('share', 'native'); return orig(data); }; }
   } catch (e) {}
