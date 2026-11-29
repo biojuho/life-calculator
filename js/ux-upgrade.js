@@ -1,0 +1,79 @@
+/* 생활계산서 10K+ 트래픽·가독성·전환 UX 통합 업그레이드 모듈 (2026-11-29) */
+(function(){
+  const TOOLS = [
+    {slug:'salary', name:'연봉 실수령액', desc:'4대보험·소득세 뺀 월급', cat:'급여·세금'},
+    {slug:'loan', name:'대출 이자', desc:'원리금·원금균등 상환 비교', cat:'급여·세금'},
+    {slug:'severance', name:'퇴직금 계산기', desc:'평균임금·재직일수 법정 퇴직금', cat:'급여·세금'},
+    {slug:'vat', name:'부가세 계산기', desc:'공급가액·부가세 10% 즉시 환산', cat:'급여·세금'},
+    {slug:'electricity', name:'전기요금 누진', desc:'주택용 누진 구간·겨울 난방비', cat:'생활비'},
+    {slug:'car-lease', name:'장기렌트 vs 할부', desc:'선수금·보험 포함 3~5년 총비용', cat:'생활비'},
+    {slug:'internet', name:'인터넷 요금 비교', desc:'위약금 내고 갈아타기 손익', cat:'생활비'},
+    {slug:'water-rental', name:'정수기 렌탈 총비용', desc:'의무기간 전체 납입액 비교', cat:'생활비'},
+    {slug:'moving', name:'이사 준비·평수', desc:'전용면적 평 환산·견적 합산', cat:'이사·집'},
+    {slug:'area', name:'평수 ↔ ㎡ 변환', desc:'1평 = 3.3058㎡ 정확한 환산', cat:'이사·집'}
+  ];
+
+  function initHomeSearchAndChips(){
+    const search = document.getElementById('lc-search');
+    if(!search) return;
+    const cards = Array.from(document.querySelectorAll('a.card'));
+    const wrap = search.closest('.lc-search-wrap');
+    if(wrap && !wrap.querySelector('.lc-quick-chips')){
+      const chips = document.createElement('div');
+      chips.className = 'lc-quick-chips';
+      ['연봉','대출','장기렌트','전기요금','퇴직금','인터넷'].forEach(kw=>{
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'lc-chip';
+        b.textContent = kw;
+        b.addEventListener('click', ()=>{
+          search.value = kw;
+          filterCards(kw);
+        });
+        chips.appendChild(b);
+      });
+      wrap.appendChild(chips);
+    }
+    function filterCards(q){
+      const term = (q||'').trim().toLowerCase();
+      cards.forEach(c=>{
+        const txt = (c.textContent||'').toLowerCase();
+        c.style.display = (!term || txt.includes(term)) ? '' : 'none';
+      });
+    }
+    search.addEventListener('input', ()=> filterCards(search.value));
+  }
+
+  function initNextToolsAndStickyBar(){
+    const path = location.pathname;
+    const m = path.match(/\/tools\/([^/]+)\//);
+    if(!m) return;
+    const currentSlug = m[1];
+    const panel = document.querySelector('article.panel');
+    if(panel && !panel.querySelector('.lc-next-tools')){
+      const picks = TOOLS.filter(t=>t.slug !== currentSlug).slice(0,3);
+      const sec = document.createElement('section');
+      sec.className = 'lc-next-tools';
+      sec.setAttribute('aria-label','함께 많이 쓰는 계산기');
+      sec.innerHTML = '<h2>함께 많이 쓰는 다음 계산기</h2><div class="lc-next-grid">' +
+        picks.map(p=>`<a class="lc-next-card" href="../${p.slug}/"><span class="k">${p.cat}</span><strong>${p.name}</strong><small>${p.desc}</small></a>`).join('') +
+        '</div>';
+      panel.appendChild(sec);
+    }
+    if(!document.querySelector('.lc-sticky-mobile-bar')){
+      const bar = document.createElement('div');
+      bar.className = 'lc-sticky-mobile-bar';
+      bar.innerHTML = '<button type="button" class="lc-sticky-calc">바로 계산하기</button><a class="lc-sticky-home" href="../../">전체 계산기</a>';
+      bar.querySelector('.lc-sticky-calc').addEventListener('click', ()=>{
+        const btn = document.querySelector('form#f button[type="submit"]');
+        if(btn){ btn.scrollIntoView({behavior:'smooth', block:'center'}); btn.click(); }
+      });
+      document.body.appendChild(bar);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', ()=>{
+    initHomeSearchAndChips();
+    initNextToolsAndStickyBar();
+  });
+})();
