@@ -1,4 +1,4 @@
-/* 생활계산서 10K+ 트래픽·가독성·전환 UX 통합 업그레이드 모듈 (2026-11-29) */
+/* 생활계산서 10K+ 트래픽·가독성·전환 UX 통합 업그레이드 모듈 (17종 전수 + 문맥형 추천 + PWA) */
 (function(){
   const TOOLS = [
     {slug:'salary', name:'연봉 실수령액', desc:'4대보험·소득세 뺀 월급', cat:'급여·세금'},
@@ -8,10 +8,37 @@
     {slug:'electricity', name:'전기요금 누진', desc:'주택용 누진 구간·겨울 난방비', cat:'생활비'},
     {slug:'car-lease', name:'장기렌트 vs 할부', desc:'선수금·보험 포함 3~5년 총비용', cat:'생활비'},
     {slug:'internet', name:'인터넷 요금 비교', desc:'위약금 내고 갈아타기 손익', cat:'생활비'},
+    {slug:'internet-contract', name:'인터넷 약정 만료일', desc:'만료일·7일 전 캘린더 알림', cat:'생활비'},
     {slug:'water-rental', name:'정수기 렌탈 총비용', desc:'의무기간 전체 납입액 비교', cat:'생활비'},
+    {slug:'rental', name:'렌탈 vs 구매 총비용', desc:'관리비 포함 손익분기 개월', cat:'생활비'},
+    {slug:'tire-rental', name:'윈터타이어 렌탈', desc:'장착비·카드할인 총비용 계산', cat:'생활비'},
     {slug:'moving', name:'이사 준비·평수', desc:'전용면적 평 환산·견적 합산', cat:'이사·집'},
-    {slug:'area', name:'평수 ↔ ㎡ 변환', desc:'1평 = 3.3058㎡ 정확한 환산', cat:'이사·집'}
+    {slug:'area', name:'평수 ↔ ㎡ 변환', desc:'1평 = 400/121㎡ 정확한 환산', cat:'이사·집'},
+    {slug:'demolition', name:'철거 비용 가늠', desc:'평수·공간별 예상 철거비', cat:'이사·집'},
+    {slug:'tutoring', name:'학원·과외 월비용', desc:'주 횟수×4.3주 월 수강료', cat:'교육·생활'},
+    {slug:'counter', name:'글자수 세기', desc:'공백 포함·제외·원고지 환산', cat:'교육·생활'},
+    {slug:'dday', name:'D-day 계산기', desc:'목표일·기념일 남은 일수', cat:'교육·생활'}
   ];
+
+  const CONTEXT_PAIRS = {
+    'salary': ['loan', 'severance', 'vat'],
+    'loan': ['salary', 'car-lease', 'moving'],
+    'severance': ['salary', 'loan', 'vat'],
+    'vat': ['salary', 'severance', 'rental'],
+    'electricity': ['water-rental', 'internet', 'area'],
+    'car-lease': ['loan', 'tire-rental', 'rental'],
+    'internet': ['internet-contract', 'water-rental', 'moving'],
+    'internet-contract': ['internet', 'dday', 'water-rental'],
+    'water-rental': ['rental', 'internet', 'electricity'],
+    'rental': ['water-rental', 'car-lease', 'electricity'],
+    'tire-rental': ['car-lease', 'loan', 'rental'],
+    'moving': ['area', 'internet', 'water-rental'],
+    'area': ['moving', 'demolition', 'electricity'],
+    'demolition': ['area', 'moving', 'vat'],
+    'tutoring': ['counter', 'dday', 'salary'],
+    'counter': ['dday', 'tutoring', 'salary'],
+    'dday': ['internet-contract', 'severance', 'counter']
+  };
 
   function initHomeSearchAndChips(){
     const search = document.getElementById('lc-search');
@@ -21,7 +48,7 @@
     if(wrap && !wrap.querySelector('.lc-quick-chips')){
       const chips = document.createElement('div');
       chips.className = 'lc-quick-chips';
-      ['연봉','대출','장기렌트','전기요금','퇴직금','인터넷'].forEach(kw=>{
+      ['연봉','대출','장기렌트','전기요금','퇴직금','인터넷','이사'].forEach(kw=>{
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'lc-chip';
@@ -44,6 +71,13 @@
     search.addEventListener('input', ()=> filterCards(search.value));
   }
 
+  function pickNextTools(currentSlug){
+    const bySlug = Object.fromEntries(TOOLS.map(t=>[t.slug, t]));
+    const paired = (CONTEXT_PAIRS[currentSlug] || []).map(s=>bySlug[s]).filter(Boolean);
+    if(paired.length >= 3) return paired.slice(0, 3);
+    return TOOLS.filter(t=>t.slug !== currentSlug).slice(0, 3);
+  }
+
   function initNextToolsAndStickyBar(){
     const path = location.pathname;
     const m = path.match(/\/tools\/([^/]+)\//);
@@ -51,7 +85,7 @@
     const currentSlug = m[1];
     const panel = document.querySelector('article.panel');
     if(panel && !panel.querySelector('.lc-next-tools')){
-      const picks = TOOLS.filter(t=>t.slug !== currentSlug).slice(0,3);
+      const picks = pickNextTools(currentSlug);
       const sec = document.createElement('section');
       sec.className = 'lc-next-tools';
       sec.setAttribute('aria-label','함께 많이 쓰는 계산기');
@@ -72,8 +106,16 @@
     }
   }
 
+  function registerServiceWorker(){
+    if(!('serviceWorker' in navigator)) return;
+    if(location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+    const swUrl = /\/tools\//.test(location.pathname) ? '../../sw.js' : './sw.js';
+    navigator.serviceWorker.register(swUrl).catch(()=>{});
+  }
+
   document.addEventListener('DOMContentLoaded', ()=>{
     initHomeSearchAndChips();
     initNextToolsAndStickyBar();
+    registerServiceWorker();
   });
 })();
