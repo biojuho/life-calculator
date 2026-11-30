@@ -113,9 +113,23 @@
     navigator.serviceWorker.register(swUrl).catch(()=>{});
   }
 
+  function initDigitalPackBanner(){
+    if(!/\/tools\//.test(location.pathname)) return;
+    if(document.querySelector('.lc-pack-banner')) return;
+    const host = document.querySelector('main') || document.body;
+    const box = document.createElement('section');
+    box.className = 'lc-pack-banner';
+    box.style.cssText = 'margin:20px 0;padding:16px 18px;border-radius:12px;background:#f0fdf4;border:1px solid #86efac;';
+    box.innerHTML = '<div style="font-weight:700;font-size:15px;color:#0f172a;margin-bottom:6px;">🎁 계산 결과와 함께 쓰는 10% 무료 절약·자동화 팩</div>'
+      + '<div style="font-size:13px;color:#334155;margin-bottom:10px;">고정비 TCO 비교표와 100점 자동화 체크리스트 샘플을 바로 확인하세요.</div>'
+      + '<a href="../../packs/" style="display:inline-block;padding:8px 14px;border-radius:8px;background:#03c75a;color:#fff;font-weight:700;font-size:13px;text-decoration:none;">무료 스타터 팩 · 풀패키지 보기 →</a>';
+    host.appendChild(box);
+  }
+
   document.addEventListener('DOMContentLoaded', ()=>{
     initHomeSearchAndChips();
     initNextToolsAndStickyBar();
+    initDigitalPackBanner();
     registerServiceWorker();
   });
 })();
