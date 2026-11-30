@@ -254,6 +254,21 @@
       catch (_) { return ''; }
     })();
     const isDaangn = utmSrc.startsWith('daangn');
+    if (isDaangn && !window.karrotPixel) {
+      (function (w, d) {
+        var k = { stub: true, queue: [] };
+        k.init = function () { k.queue.push(['init', arguments, Date.now()]); };
+        k.track = function () { k.queue.push(['track', arguments, Date.now()]); };
+        w.karrotPixel = k;
+        var s = d.createElement('script');
+        s.async = true;
+        s.src = 'https://karrot-pixel.business.daangn.com/karrot-pixel.js';
+        var f = d.getElementsByTagName('script')[0];
+        f && f.parentNode ? f.parentNode.insertBefore(s, f) : d.head.appendChild(s);
+      })(window, document);
+      window.karrotPixel.init('1796030731978565001');
+      window.karrotPixel.track('ViewPage');
+    }
 
     const card = document.createElement('section');
     card.className = 'lc-prequal-card';
@@ -290,6 +305,12 @@
     const res = card.querySelector('.lc-prequal-result');
     const copyBtn = card.querySelector('.lc-copy-btn');
     const shareBtn = card.querySelector('.lc-share-btn');
+    const bridgeBtn = card.querySelector('[data-cpa-bridge="1"]');
+    if(bridgeBtn){
+      bridgeBtn.addEventListener('click', ()=>{
+        if(window.karrotPixel){ window.karrotPixel.track('Lead'); }
+      });
+    }
     function updateTip(){
       const v1 = q1.value;
       const tip = cfg.tips[v1] || cfg.tips['default'];

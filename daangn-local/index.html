@@ -8,6 +8,24 @@
   <meta name="robots" content="index,follow">
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/track.js" defer></script>
+  <!-- Danggeun Market Code -->
+  <script>
+  (function (w, d) {
+    if (w.karrotPixel) return;
+    var k = { stub: true, queue: [] };
+    k.init = function () { k.queue.push(['init', arguments, Date.now()]); };
+    k.track = function () { k.queue.push(['track', arguments, Date.now()]); };
+    w.karrotPixel = k;
+    var s = d.createElement('script');
+    s.async = true;
+    s.src = 'https://karrot-pixel.business.daangn.com/karrot-pixel.js';
+    var f = d.getElementsByTagName('script')[0];
+    f && f.parentNode ? f.parentNode.insertBefore(s, f) : d.head.appendChild(s);
+  })(window, document);
+  window.karrotPixel.init('1796030731978565001');
+  window.karrotPixel.track('ViewPage');
+  </script>
+  <!-- End Danggeun Market Code -->
   <style>
     .dg-hero { background: linear-gradient(135deg, #fff6ef 0%, #ffffff 100%); border: 1px solid #ffd8be; border-radius: 16px; padding: 22px; margin-bottom: 20px; }
     .dg-pill { display: inline-block; background: #ff6f0f; color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
