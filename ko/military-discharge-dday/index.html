@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>군 전역일·복무율 디데이 계산기 (육군·해군·공군) — 생활계산서</title>
+<meta name="description" content="입대일과 복무 형태(육군 18개월·해군 20개월·공군 21개월)로 전역 예정일, 남은 일수, 현재 복무율(%)을 계산합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://biojuho.github.io/life-calculator/ko/military-discharge-dday/">
+<meta property="og:title" content="군 전역일·복무율 디데이 계산기 — 생활계산서">
+<meta property="og:description" content="입대일 기준으로 전역 예정일, 남은 날(D-day), 복무율을 브라우저에서 바로 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://biojuho.github.io/life-calculator/ko/military-discharge-dday/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/life-calculator/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/life-calculator/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"군 전역일·복무율 디데이 계산기","url":"https://biojuho.github.io/life-calculator/ko/military-discharge-dday/","applicationCategory":"UtilityApplication","operatingSystem":"Web"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"군 전역일·복무율 디데이 계산기","item":"https://biojuho.github.io/life-calculator/ko/military-discharge-dday/"}]}]}</script>
+<script src="/life-calculator/js/track.js" defer></script>
+<script src="/life-calculator/js/share.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
+<style>
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fld input,.fld select{padding:10px 12px;border:1px solid #d7d0c3;border-radius:8px;font-size:16px;background:#fff}
+.pseo-box{background:#fff;border:1px solid #e6dfd1;border-radius:14px;padding:22px;margin:18px 0}
+.out-box{background:#f8f5ee;border-left:4px solid #2b5b4e;padding:16px;border-radius:10px;margin-top:16px}
+.big{font-size:28px;font-weight:700;margin:4px 0;color:#1d3f35}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;border:1px solid #2b5b4e;color:#2b5b4e;font-weight:600;margin-right:8px;margin-top:8px;cursor:pointer}
+.btn.primary{background:#2b5b4e;color:#fff}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap hbar">
+    <a class="brand" href="/life-calculator/ko/">
+      <span class="seal">計</span>
+      <span><strong>생활계산서</strong><small>바로 쓰는 생활 계산기</small></span>
+    </a>
+    <nav class="top">
+      <a href="/life-calculator/">Home</a>
+      <a href="/life-calculator/ko/">KR 계산기</a>
+      <a href="/life-calculator/tools/dday/">D-day</a>
+      <a href="/life-calculator/en/">EN Global</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" style="max-width:860px;margin:24px auto;padding:0 16px">
+  <h1>군 전역일·복무율 디데이 계산기</h1>
+  <p>입대일과 군별 복무기간(육군·해병대 18개월, 해군 20개월, 공군·사회복무요원 21개월)을 입력하면 전역 예정일과 남은 일수, 현재 복무율을 즉시 계산합니다.</p>
+  <section class="pseo-box">
+    <form id="calcForm">
+      <label class="fld"><span>입대일</span><input id="in_enlist" type="date" value="2025-07-01"></label>
+      <label class="fld"><span>복무 구분</span><select id="in_branch"><option value="18">육군 · 해병대 · 의경 (18개월)</option><option value="20">해군 (20개월)</option><option value="21">공군 · 사회복무요원 (21개월)</option></select></label>
+      <button class="btn primary" type="submit">전역일 계산하기</button>
+    </form>
+    <div id="out" class="out-box"></div>
+  </section>
+  <section class="pseo-box guide" id="lc-editorial-guide">
+    <h2>군 전역일·복무율 산정 기준 안내</h2>
+    <p>병역법상 현역병 복무기간 만료일은 입대일로부터 군별 규정 개월 수를 더한 날짜의 전날로 계산하는 것이 일반적입니다. 예컨대 18개월 복무 기준에서는 입대 월에 18개월을 더한 뒤 하루를 빼 전역 예정일을 구합니다. 말일 입대의 경우 달력 월말 보정이 적용되며, 개인별 조기진급·영창·복무단축 특례에 따라 실제 전역일은 병무청 또는 소속 부대 인사명령과 차이가 날 수 있습니다.</p>
+    <h3>전역 전후 함께 챙길 생활 계산 3단계</h3>
+    <ol class="steps">
+      <li><strong>D-day 캘린더 저장:</strong> 전역 예정일을 확인한 뒤 아래 공유 바나 캘린더(.ics) 저장 기능으로 복학·취업 일정을 맞춰 두세요.</li>
+      <li><strong>전역 후 알바·복직 시급 확인:</strong> 전역 직후 단기 근무를 계획 중이라면 2026년 최저임금(10,320원) 기준 <a href="/life-calculator/ko/hourly-to-monthly-wage/">시급·주휴수당 월급 계산기</a>로 예상 급여를 계산해 보세요.</li>
+      <li><strong>학자금·통신비 점검:</strong> 복학 전 기존 요금제 위약금이나 <a href="/life-calculator/ko/mobile-mvno-savings/">알뜰폰 vs 통신 3사 절약액</a>을 비교하면 고정비를 줄일 수 있습니다.</li>
+    </ol>
+    <p class="source">주의: 본 계산 결과는 일반 달력 계산 기준 참고용이며, 최종 전역일은 소속 부대 인사행정 시스템을 통해 확인하세요.</p>
+  </section>
+</main>
+<footer class="site"><div class="wrap"><p><strong>생활계산서</strong> · <a href="/life-calculator/privacy/">Privacy</a> · <a href="/life-calculator/disclosure/">Disclosure</a></p></div></footer>
+<script>
+function addMonthsEndMinus1(iso, months){
+  const p = String(iso||'').split('-').map(Number);
+  if(p.length!==3 || !p[0]) return null;
+  const d = new Date(Date.UTC(p[0], p[1]-1+months, p[2]));
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d;
+}
+function calc(){
+  const enlistStr = document.getElementById('in_enlist').value || '2025-07-01';
+  const months = Number(document.getElementById('in_branch').value) || 18;
+  const start = new Date(enlistStr + 'T00:00:00Z');
+  const end = addMonthsEndMinus1(enlistStr, months);
+  if(!end || Number.isNaN(start.getTime())) return {big:'날짜 확인', sub:'', verdict:'올바른 입대일을 선택해 주세요.'};
+  const now = new Date();
+  const todayUtc = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  const totalDays = Math.max(1, Math.round((end - start) / 86400000));
+  const doneDays = Math.min(totalDays, Math.max(0, Math.round((todayUtc - start) / 86400000)));
+  const leftDays = Math.max(0, Math.round((end - todayUtc) / 86400000));
+  const pct = (doneDays / totalDays * 100).toFixed(1);
+  const endIso = end.toISOString().slice(0,10);
+  return {
+    big: leftDays === 0 ? '전역 완료' : 'D-' + leftDays,
+    sub: '전역 예정일 ' + endIso + ' · 복무율 ' + pct + '%',
+    verdict: '전체 ' + totalDays + '일 중 ' + doneDays + '일 복무 완료 (' + leftDays + '일 남음)'
+  };
+}
+function render(e){
+  if(e) e.preventDefault();
+  const r = calc();
+  document.getElementById('out').innerHTML = `<p class="big">${r.big}</p><p class="sub">${r.sub}</p><p><strong>${r.verdict}</strong></p>`;
+}
+document.getElementById('calcForm').addEventListener('submit', render);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>생활계산서 (Life Calculator)</title>
+    <link>https://biojuho.github.io/life-calculator/</link>
+    <description>2026년 요율 기반 연봉·세금·이사·전역일·가성비 체크표 웹 도구</description>
+    <language>ko</language>
+    <atom:link href="https://biojuho.github.io/life-calculator/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>생활계산서 — 2026 생활 계산기 허브</title>
+      <link>https://biojuho.github.io/life-calculator/</link>
+      <guid>https://biojuho.github.io/life-calculator/</guid>
+      <description>2026년 법정 요율 기반 연봉·전기요금·대출·이사·전역일 무료 계산기 70+종 모음</description>
+    </item>
+    <item>
+      <title>가성비컷 구매 전 3단계 체크표 허브</title>
+      <link>https://biojuho.github.io/life-calculator/gaseongbicut/</link>
+      <guid>https://biojuho.github.io/life-calculator/gaseongbicut/</guid>
+      <description>유튜브 가성비컷 쇼츠 전 회차 실측 체크표 및 규격 확인 허브</description>
+    </item>
+    <item>
+      <title>군 전역일·복무율 디데이 계산기</title>
+      <link>https://biojuho.github.io/life-calculator/ko/military-discharge-dday/</link>
+      <guid>https://biojuho.github.io/life-calculator/ko/military-discharge-dday/</guid>
+      <description>육군 18개월·해군 20개월·공군 21개월 전역 예정일과 복무율 계산</description>
+    </item>
+    <item>
+      <title>만 나이·연 나이·띠 자동 계산기</title>
+      <link>https://biojuho.github.io/life-calculator/ko/korean-legal-age/</link>
+      <guid>https://biojuho.github.io/life-calculator/ko/korean-legal-age/</guid>
+      <description>법정 만 나이, 병역·청보법 연 나이, 12간지 띠 동시 확인</description>
+    </item>
+    <item>
+      <title>2026 시급·주휴수당 월급 계산기</title>
+      <link>https://biojuho.github.io/life-calculator/ko/hourly-to-monthly-wage/</link>
+      <guid>https://biojuho.github.io/life-calculator/ko/hourly-to-monthly-wage/</guid>
+      <description>2026 최저임금 10,320원 반영 주휴수당 포함 월급 계산</description>
+    </item>
+    <item>
+      <title>우리 동네 생활비·견적 10초 비교</title>
+      <link>https://biojuho.github.io/life-calculator/daangn-local/</link>
+      <guid>https://biojuho.github.io/life-calculator/daangn-local/</guid>
+      <description>이사·인터넷·렌탈·전기요금 추가금 방지 체크</description>
+    </item>
+  </channel>
+</rss>
