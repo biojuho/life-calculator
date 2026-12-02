@@ -97,6 +97,21 @@ test('카슐랭 장기렌트 랜딩: CTA 활성, 알바리치 링크, 만21~69�
   assert.doesNotMatch(h, /상담 연결 준비 중|len3jodu6a\.sens\.kr|dbsense_chadream/);
 });
 
+test('무촌철거 랜딩: CTA 활성, 알바리치 링크, 만20세·현장확정 고지, 금지어 없음', () => {
+  const h = read('tools/demolition/index.html') + read('js/demolition.mjs');
+  assert.match(h, /data-cta-enabled="true"/);
+  assert.match(h, /href="https:\/\/albarich\.com\/pt\/H8FyLRDP2j"/);
+  assert.match(h, /data-campaign="albarich_muchon_1001"/);
+  assert.match(h, /rel="sponsored nofollow noopener noreferrer"/);
+  assert.match(h, /js\/track\.js/);
+  assert.match(h, /js\/embed-mode\.js/);
+  assert.match(h, /광고 · 제휴/);
+  assert.match(h, /제휴 수수료/);
+  assert.match(h, /무촌철거/);
+  assert.match(h, /현장 확인 후 확정/);
+  assert.doesNotMatch(h, /200\s*만|상담 연결 준비 중|wd6qv2qmud\.sens\.kr|dbsense_muchon/);
+});
+
 test('코웨이 랜딩: CTA 활성, 햇살대리점 상호만, 대표자·업체 사업자번호 없음', () => {
   const h = read('tools/water-rental/index.html') + read('js/water-rental.mjs');
   assert.match(h, /data-cta-enabled="true"/);
@@ -126,7 +141,6 @@ test('홈·sitemap·위젯·평수 안내 박스에 두 계산기 연결, 미승
   assert.doesNotMatch(read('tools/area/index.html'), /u3suivhrep\.sens\.kr|albarich\.com\/pt\/FKNex47fnx/);
   const off = [
     ['tutoring', 'https://hhllsodpf3.sens.kr'],
-    ['demolition', 'https://wd6qv2qmud.sens.kr'],
     ['tire-rental', 'https://hfb9veh8mj.sens.kr'],
   ];
   for (const [slug, url] of off) {

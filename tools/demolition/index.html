@@ -94,17 +94,16 @@
   <div class="actions"><button type="submit">가늠 범위 보기</button></div>
     </form>
     <div class="out" id="out" hidden></div>
-    <section class="cta-box cta" id="cta" data-cta data-campaign="dbsense_muchon_wd6q" data-promo-url="https://wd6qv2qmud.sens.kr" data-cta-enabled="false">
-      <!-- 홍보 URL은 data-promo-url에만 보관합니다. 사전검수 통과 전까지 href로 연결하지 않습니다. -->
-      <p class="aff-label">광고 · 제휴 링크 · 디비센스</p>
+    <section class="cta-box cta" id="cta" data-cta data-campaign="albarich_muchon_1001" data-promo-url="https://albarich.com/pt/H8FyLRDP2j" data-cta-enabled="true">
+      <p class="aff-label">광고 · 제휴 링크 · 무촌철거</p>
       <p class="cta-headline">철거 견적, 평수와 철거 범위부터 가늠해 보세요</p>
       <div class="row" style="margin:8px 0 10px"><div><label for="age">만나이 (상담 대상 확인용, 서버로 보내지 않음)</label><input id="age" inputmode="numeric" placeholder="예: 40"></div><div></div></div>
       <p class="fine">계산 결과는 참고용 가늠이며, 견적 금액은 현장 확인 후 확정됩니다.</p>
       <p class="fine">만 20세 이상 대상</p>
       <p class="fine" id="ctaGate"></p>
-      <p class="fine">이 버튼을 통한 상담 신청 시 운영자는 제휴 수수료를 제공받습니다.</p>
+      <p class="fine">이 버튼을 통한 상담 신청 시 운영자(쥬라프)는 제휴 수수료를 제공받습니다.</p>
       <p class="fine">상담만 요청, 계약은 나중에</p>
-      <button type="button" class="cta-go" disabled aria-disabled="true">상담 연결 준비 중</button>
+      <a class="btn cta-go" id="ctaGo" href="https://albarich.com/pt/H8FyLRDP2j" target="_blank" rel="sponsored nofollow noopener noreferrer" data-campaign="albarich_muchon_1001">무촌철거 철거 견적 비교 신청 (광고)</a>
     </section>
     <p class="note" id="note"></p>
     <h2 style="margin-top:22px">자주 묻는 질문</h2>
@@ -140,9 +139,14 @@ bindWonInputs();
 $('#note').textContent='가늠 범위는 이용자가 넣은 평당 단가의 ±20%입니다. 층수, 접근, 폐기물, 철거 범위에 따라 달라지며, 견적 금액은 현장 확인 후 확정됩니다. 입력한 단가는 가상 예시일 수 있습니다.';
 $('#source').textContent='근거: 평수×단가. 1평 = 400/121㎡. 실제 견적은 현장 확인이 우선합니다.';
 function gate(){
-  const age=$('#age').value.trim(), el=$('#ctaGate');
-  if(age && !isDemolitionEligible({age:Number(age)})) el.textContent='이 상담은 만 20세 이상이 대상입니다.';
-  else el.textContent='';
+  const age=$('#age').value.trim(), el=$('#ctaGate'), go=$('#ctaGo');
+  if(age && !isDemolitionEligible({age:Number(age)})){
+    el.textContent='이 상담은 만 20세 이상이 대상입니다.';
+    if(go) go.hidden=true;
+  } else {
+    el.textContent='';
+    if(go) go.hidden=false;
+  }
 }
 $('#age').addEventListener('input', gate);
 function run(e){ e?.preventDefault();

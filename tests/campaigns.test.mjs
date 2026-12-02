@@ -10,7 +10,6 @@ const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 
 const DISABLED_PAGES = [
   { slug: 'tutoring', promo: 'https://hhllsodpf3.sens.kr', campaign: 'dbsense_ivyedu_hhll' },
-  { slug: 'demolition', promo: 'https://wd6qv2qmud.sens.kr', campaign: 'dbsense_muchon_wd6q' },
   { slug: 'tire-rental', promo: 'https://hfb9veh8mj.sens.kr', campaign: 'dbsense_nexen_winter_hfb9' },
 ];
 const ALL_SLUGS = ['car-lease', 'tutoring', 'demolition', 'tire-rental'];
@@ -66,17 +65,22 @@ test('윈터타이어: 제휴카드 사용시에만 할인, 30~65세', () => {
   assert.equal(isTireRentalEligible({ age: 66 }), false);
 });
 
-test('네 랜딩: 추적 스크립트, car-lease 활성·미승인 3종 CTA 비활성, 광고·수수료 표시', () => {
-  const lease = read('tools/car-lease/index.html');
-  assert.match(lease, /js\/track\.js/, 'car-lease');
-  assert.match(lease, /js\/embed-mode\.js/, 'car-lease');
-  assert.match(lease, /data-cta-enabled="true"/, 'car-lease');
-  assert.match(lease, /href="https:\/\/albarich\.com\/pt\/X2eOnRWvHu"/, 'car-lease');
-  assert.match(lease, /data-campaign="albarich_carchelin_412"/, 'car-lease');
-  assert.match(lease, /rel="sponsored nofollow noopener noreferrer"/, 'car-lease');
-  assert.doesNotMatch(lease, /상담 연결 준비 중|sens\.kr/, 'car-lease');
-  assert.match(lease, /광고 · 제휴/, 'car-lease');
-  assert.match(lease, /제휴 수수료/, 'car-lease');
+test('네 랜딩: 추적 스크립트, car-lease·demolition 활성 및 미승인 2종 CTA 비활성, 광고·수수료 표시', () => {
+  for (const active of [
+    { slug: 'car-lease', url: 'https://albarich.com/pt/X2eOnRWvHu', campaign: 'albarich_carchelin_412' },
+    { slug: 'demolition', url: 'https://albarich.com/pt/H8FyLRDP2j', campaign: 'albarich_muchon_1001' },
+  ]) {
+    const h = read(`tools/${active.slug}/index.html`);
+    assert.match(h, /js\/track\.js/, active.slug);
+    assert.match(h, /js\/embed-mode\.js/, active.slug);
+    assert.match(h, /data-cta-enabled="true"/, active.slug);
+    assert.match(h, new RegExp(`href="${active.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`), active.slug);
+    assert.match(h, new RegExp(`data-campaign="${active.campaign}"`), active.slug);
+    assert.match(h, /rel="sponsored nofollow noopener noreferrer"/, active.slug);
+    assert.doesNotMatch(h, /상담 연결 준비 중|sens\.kr/, active.slug);
+    assert.match(h, /광고 · 제휴/, active.slug);
+    assert.match(h, /제휴 수수료/, active.slug);
+  }
 
   for (const p of DISABLED_PAGES) {
     const h = read(`tools/${p.slug}/index.html`);
