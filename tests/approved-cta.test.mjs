@@ -64,19 +64,37 @@ test('코웨이 상담은 평일만, 공휴일 제외', () => {
   assert.equal(isCowayConsultOpen(xmas), false);
 });
 
-test('이사방 랜딩: CTA 활성, 디비센스 링크, 금지 표현 없음, 추적·공유', () => {
+test('포장이사 24번가 랜딩: CTA 활성, 알바리치 링크, 제외 조건·금지 표현·추적·공유', () => {
   const h = read('tools/moving/index.html') + read('js/moving.mjs');
   assert.match(h, /data-cta-enabled="true"/);
-  assert.match(h, /href="https:\/\/u3suivhrep\.sens\.kr"/);
-  assert.match(h, /data-campaign="dbsense_isabang_u3su"/);
+  assert.match(h, /href="https:\/\/albarich\.com\/pt\/FKNex47fnx"/);
+  assert.match(h, /data-campaign="albarich_24bunga_671"/);
+  assert.match(h, /rel="sponsored nofollow noopener noreferrer"/);
   assert.match(h, /js\/track\.js/);
   assert.match(h, /js\/share\.js/);
   assert.match(h, /js\/embed-mode\.js/);
   assert.match(h, /광고 · 제휴/);
   assert.match(h, /제휴 수수료/);
-  assert.match(h, /착한 비교견적/);
+  assert.match(h, /포장이사 24번가/);
+  assert.match(h, /제주 지역 및 손 없는날/);
+  assert.doesNotMatch(h, /u3suivhrep\.sens\.kr|dbsense_isabang/);
   assert.doesNotMatch(h, /최저가|최저 견적/);
   assert.doesNotMatch(h, /위매치|모두이사|짐싸/);
+});
+
+test('카슐랭 장기렌트 랜딩: CTA 활성, 알바리치 링크, 만21~69세·단기 제외 고지, 추적', () => {
+  const h = read('tools/car-lease/index.html') + read('js/car-lease.mjs');
+  assert.match(h, /data-cta-enabled="true"/);
+  assert.match(h, /href="https:\/\/albarich\.com\/pt\/X2eOnRWvHu"/);
+  assert.match(h, /data-campaign="albarich_carchelin_412"/);
+  assert.match(h, /rel="sponsored nofollow noopener noreferrer"/);
+  assert.match(h, /js\/track\.js/);
+  assert.match(h, /js\/embed-mode\.js/);
+  assert.match(h, /광고 · 제휴/);
+  assert.match(h, /제휴 수수료/);
+  assert.match(h, /카슐랭/);
+  assert.match(h, /24개월 미만/);
+  assert.doesNotMatch(h, /상담 연결 준비 중|len3jodu6a\.sens\.kr|dbsense_chadream/);
 });
 
 test('코웨이 랜딩: CTA 활성, 햇살대리점 상호만, 대표자·업체 사업자번호 없음', () => {
@@ -105,9 +123,8 @@ test('홈·sitemap·위젯·평수 안내 박스에 두 계산기 연결, 미승
     assert.match(read(`tools/${slug}/index.html`), /aria-current="page"/);
   }
   assert.match(read('tools/area/index.html'), /tools\/moving\//);
-  assert.doesNotMatch(read('tools/area/index.html'), /u3suivhrep\.sens\.kr/);
+  assert.doesNotMatch(read('tools/area/index.html'), /u3suivhrep\.sens\.kr|albarich\.com\/pt\/FKNex47fnx/);
   const off = [
-    ['car-lease', 'https://len3jodu6a.sens.kr'],
     ['tutoring', 'https://hhllsodpf3.sens.kr'],
     ['demolition', 'https://wd6qv2qmud.sens.kr'],
     ['tire-rental', 'https://hfb9veh8mj.sens.kr'],

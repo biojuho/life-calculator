@@ -8,12 +8,12 @@ import { tireRentalCompare, isTireRentalEligible } from '../js/tire-rental.mjs';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 
-const PAGES = [
-  { slug: 'car-lease', promo: 'https://len3jodu6a.sens.kr', campaign: 'dbsense_chadream_len3' },
+const DISABLED_PAGES = [
   { slug: 'tutoring', promo: 'https://hhllsodpf3.sens.kr', campaign: 'dbsense_ivyedu_hhll' },
   { slug: 'demolition', promo: 'https://wd6qv2qmud.sens.kr', campaign: 'dbsense_muchon_wd6q' },
   { slug: 'tire-rental', promo: 'https://hfb9veh8mj.sens.kr', campaign: 'dbsense_nexen_winter_hfb9' },
 ];
+const ALL_SLUGS = ['car-lease', 'tutoring', 'demolition', 'tire-rental'];
 
 test('장기렌트: 이자 0%일 때 할부 총액은 차량가, 렌트는 월 납입×기간', () => {
   const r = carLeaseCompare({ leaseMonthly: 450000, months: 36, price: 30000000, annualRatePct: 0 });
@@ -66,8 +66,19 @@ test('윈터타이어: 제휴카드 사용시에만 할인, 30~65세', () => {
   assert.equal(isTireRentalEligible({ age: 66 }), false);
 });
 
-test('네 랜딩: 추적 스크립트, CTA 비활성, 홍보 URL은 속성에만, 광고·수수료 표시', () => {
-  for (const p of PAGES) {
+test('네 랜딩: 추적 스크립트, car-lease 활성·미승인 3종 CTA 비활성, 광고·수수료 표시', () => {
+  const lease = read('tools/car-lease/index.html');
+  assert.match(lease, /js\/track\.js/, 'car-lease');
+  assert.match(lease, /js\/embed-mode\.js/, 'car-lease');
+  assert.match(lease, /data-cta-enabled="true"/, 'car-lease');
+  assert.match(lease, /href="https:\/\/albarich\.com\/pt\/X2eOnRWvHu"/, 'car-lease');
+  assert.match(lease, /data-campaign="albarich_carchelin_412"/, 'car-lease');
+  assert.match(lease, /rel="sponsored nofollow noopener noreferrer"/, 'car-lease');
+  assert.doesNotMatch(lease, /상담 연결 준비 중|sens\.kr/, 'car-lease');
+  assert.match(lease, /광고 · 제휴/, 'car-lease');
+  assert.match(lease, /제휴 수수료/, 'car-lease');
+
+  for (const p of DISABLED_PAGES) {
     const h = read(`tools/${p.slug}/index.html`);
     assert.match(h, /js\/track\.js/, p.slug);
     assert.match(h, /js\/embed-mode\.js/, p.slug);
@@ -100,10 +111,10 @@ test('철거 페이지·모듈에 금지된 지원 금액 문구 없음', () => 
 test('홈·sitemap·메뉴에 네 계산기 링크', () => {
   const home = read('index.html');
   const map = read('sitemap.xml');
-  for (const p of PAGES) {
-    assert.match(home, new RegExp(`href="tools/${p.slug}/"`));
-    assert.match(map, new RegExp(`life-calculator/tools/${p.slug}/`));
-    assert.match(read(`tools/${p.slug}/index.html`), new RegExp(`aria-current="page"`));
+  for (const slug of ALL_SLUGS) {
+    assert.match(home, new RegExp(`href="tools/${slug}/"`));
+    assert.match(map, new RegExp(`life-calculator/tools/${slug}/`));
+    assert.match(read(`tools/${slug}/index.html`), new RegExp(`aria-current="page"`));
   }
   assert.match(read('widget.js'), /car-lease/);
 });
