@@ -106,6 +106,36 @@
       <a class="btn cta-go" id="ctaGo" href="https://albarich.com/pt/H8FyLRDP2j" target="_blank" rel="sponsored nofollow noopener noreferrer" data-campaign="albarich_muchon_1001">무촌철거 철거 견적 비교 신청 (광고)</a>
     </section>
     <p class="note" id="note"></p>
+    <section class="card" style="margin-top:18px;padding:16px;border:1px solid #d6cfc2;border-radius:12px;background:#faf7f0">
+      <h2 style="margin:0 0 8px;font-size:1.1rem">상가 원상복구 분쟁 방지 5대 체크 비교표</h2>
+      <p class="fine" style="margin:0 0 10px">평당 단가 외에 폐기물·전기·소방 범위에서 가장 많이 발생하는 현장 추가금 항목입니다.</p>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:.9rem">
+          <thead>
+            <tr style="border-bottom:2px solid #c9bfae;text-align:left">
+              <th style="padding:8px 6px">확인 영역</th>
+              <th style="padding:8px 6px">추가금·분쟁 위험</th>
+              <th style="padding:8px 6px">실사 전 방어 기준</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #e7dfd1"><td style="padding:7px 6px">임대차 원상복구 선</td><td style="padding:7px 6px">바닥 노출·기존 시설 승계 범위 해석 차이</td><td style="padding:7px 6px">임대인 서면·특약 기준선 먼저 확정</td></tr>
+            <tr style="border-bottom:1px solid #e7dfd1"><td style="padding:7px 6px">폐기물 처리·반출</td><td style="padding:7px 6px">혼합 폐기물·톤수 초과 현장 추가 청구</td><td style="padding:7px 6px">반출 차량 대수·인허가 처리 포함 명시</td></tr>
+            <tr style="border-bottom:1px solid #e7dfd1"><td style="padding:7px 6px">바닥·벽체 마감재</td><td style="padding:7px 6px">타일·에폭시·조적벽 파쇄 공수 급증</td><td style="padding:7px 6px">마감 재질별 단가 분리 기재 요청</td></tr>
+            <tr style="border-bottom:1px solid #e7dfd1"><td style="padding:7px 6px">전기·가스·소방·닥트</td><td style="padding:7px 6px">철거 전 단전·폐쇄 미신고 시 작업 지연</td><td style="padding:7px 6px">가스 폐쇄·소방 감지기 원위치 여부 사전 점검</td></tr>
+            <tr><td style="padding:7px 6px">반출 동선·주차</td><td style="padding:7px 6px">엘리베이터 불가·야간 작업 할증</td><td style="padding:7px 6px">매장 입구·복도·화물 엘리베이터 사진 4장 준비</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin:16px 0 6px;font-size:1rem">현장 실사·견적 전 그대로 묻는 필수 질문 5선</h3>
+      <pre id="dlQuestionsText" style="white-space:pre-wrap;background:#fff;border:1px solid #e2ddd2;border-radius:8px;padding:10px;font-size:.86rem;line-height:1.55;margin:0 0 8px">1. 안내 견적에 폐기물 운반·인허가 처리비까지 모두 포함인가요?
+2. 바닥(타일·데코타일·에폭시)과 천장 텍스·조명 철거 범위가 어디까지인가요?
+3. 전기 배선 정리·소방 설비 마감·가스 차단 작업은 별도인지 포함인지 알려주세요.
+4. 현장 방문 확인 후 확정된 견적서 기준으로 당일 추가금 없는 조건인가요?
+5. 작업 예상 소요일과 폐기물 반출 확인 증빙 제공이 가능한가요?</pre>
+      <button type="button" class="btn" id="dlCopyQuestions" data-copy-questions style="margin-right:8px">질문지 5줄 한 번에 복사하기</button>
+      <span class="fine" id="dlCopyStatus" role="status" aria-live="polite"></span>
+    </section>
     <h2 style="margin-top:22px">자주 묻는 질문</h2>
     <details><summary>이 숫자가 견적인가요?</summary><p>아닙니다. 이용자가 넣은 평당 단가의 ±20% 범위이며, 견적 금액은 현장 확인 후 확정됩니다.</p></details><details><summary>평수와 ㎡를 같이 넣으면?</summary><p>평수를 우선합니다. 평수가 비어 있으면 ㎡를 1평 = 400/121㎡로 바꿔 계산합니다.</p></details><details><summary>단가는 어디서 가져오나요?</summary><p>이 계산기는 시세를 단정하지 않습니다. 본인이 참고하려는 가늠 단가를 직접 넣습니다.</p></details>
     <p class="source" id="source"></p>
@@ -156,6 +186,23 @@ function run(e){ e?.preventDefault();
   gate();
 }
 $('#f').addEventListener('submit',run);
+document.getElementById('dlCopyQuestions')?.addEventListener('click', async () => {
+  const txt = document.getElementById('dlQuestionsText')?.textContent || '';
+  const st = document.getElementById('dlCopyStatus');
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(txt);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+    }
+    if (st) st.textContent = '질문지 5줄이 복사됐습니다. 현장 실사 전 그대로 문의해 보세요.';
+    window.__lcTrack?.('cta_click', 'copy_questions_demolition');
+  } catch (_) {
+    if (st) st.textContent = '복사가 차단된 환경입니다. 위 질문지 박스를 길게 눌러 복사해 주세요.';
+  }
+});
 </script>
 </body>
 </html>

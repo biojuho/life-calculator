@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
   <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"이사 당일 사다리차 추가 비용은 언제 발생하나요?","acceptedAnswer":{"@type":"Answer","text":"방문 또는 사전 상담 때 아파트 단지 진입폭, 주차 거리, 층수, 엘리베이터 사용 제한 조건을 누락하면 당일 사다리차나 인원 충원으로 추가금이 생깁니다."}},{"@type":"Question","name":"가전·가구 분해와 폐기물은 기본 견적에 포함되나요?","acceptedAnswer":{"@type":"Answer","text":"벽걸이 TV, 시스템 에어컨, 붙박이장과 대형 폐기물 반출은 업체·계약 범위에 따라 별도 비용일 수 있으므로 견적서에 항목별로 분리 기재해야 합니다."}},{"@type":"Question","name":"어떤 경우가 포장이사 24번가 무료 비교견적 제외 대상인가요?","acceptedAnswer":{"@type":"Answer","text":"이사 예정일 60일 초과 또는 미정, 원룸·단순 용달 운반, 제주 지역, 손 없는날 지정 건은 제외됩니다."}},{"@type":"Question","name":"개인정보를 남기지 않고 조건만 먼저 볼 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 위 3가지 조건 확인은 브라우저 안에서만 동작하며 전화번호·이름·주소를 저장하거나 외부로 보내지 않습니다."}}]}</script>
   <script src="../js/track.js" defer></script>
   <!-- Danggeun Market Code -->
   <script>
@@ -62,8 +63,19 @@
     .dm-checklist { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
     .dm-checklist h2, .dm-guide h2 { font-size: 17px; margin: 0 0 8px; color: #111827; }
     .dm-checklist ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6; color: #374151; }
-    .dm-guide { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 16px; font-size: 13.5px; line-height: 1.65; color: #374151; }
+    .dm-guide { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 16px; font-size: 13.5px; line-height: 1.65; color: #374151; margin-bottom: 14px; }
     .dm-guide h3 { font-size: 15px; margin: 12px 0 6px; color: #111827; }
+    .dm-table-wrap { overflow-x: auto; margin-top: 8px; }
+    .dm-table { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.45; }
+    .dm-table th, .dm-table td { border-bottom: 1px solid #e5e7eb; padding: 8px 6px; text-align: left; vertical-align: top; word-break: keep-all; }
+    .dm-table th { border-bottom: 2px solid #cbd5e1; color: #111827; font-weight: 700; }
+    .dm-qpre { white-space: pre-wrap; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.55; margin: 8px 0 10px; color: #1e293b; font-family: inherit; }
+    .dm-copy-btn { appearance: none; border: 1.5px solid #2b5b4e; background: #2b5b4e; color: #fff; font-size: 13.5px; font-weight: 700; border-radius: 10px; padding: 10px 14px; cursor: pointer; width: 100%; }
+    .dm-copy-status { display: block; margin-top: 6px; font-size: 12.5px; color: #065f46; min-height: 18px; }
+    .dm-faq details { border-top: 1px solid #e5e7eb; padding: 10px 0; }
+    .dm-faq details:last-of-type { border-bottom: 1px solid #e5e7eb; }
+    .dm-faq summary { font-weight: 700; cursor: pointer; color: #111827; }
+    .dm-faq p { margin: 6px 0 0; }
   </style>
 </head>
 <body>
@@ -127,20 +139,45 @@
   </section>
 
   <section class="dm-checklist">
-    <h2>견적 전 반드시 맞춰 물어볼 추가 비용 체크 3가지</h2>
-    <ul>
-      <li><strong>사다리차·엘리베이터 조건:</strong> 출발지와 도착지 층수, 관리사무소 예약 및 양중 방식에 따라 현장 변동비가 달라집니다.</li>
-      <li><strong>가전·가구 분해 및 이전 설치:</strong> 벽걸이 TV, 시스템 에어컨, 붙박이장 등 전문 분해 작업 포함 여부를 견적서에 적어야 합니다.</li>
-      <li><strong>폐기물 처리 범위:</strong> 처분할 대형 가구나 가전이 있을 때 사전 반출 여부를 분리해 확인하면 당일 분쟁을 줄일 수 있습니다.</li>
-    </ul>
+    <h2>현장 추가금 5대 함정 vs 사전 확인 비교표</h2>
+    <p style="font-size:13px;color:#4b5563;margin:0 0 6px;">대형 플랫폼이나 전화 상담만 믿고 넘어가면 이사 당일 현장 변동비가 붙기 쉽습니다. 아래 5가지를 먼저 적어 두세요.</p>
+    <div class="dm-table-wrap">
+      <table class="dm-table">
+        <thead>
+          <tr><th>확인 항목</th><th>당일 추가금 위험</th><th>계약 전 방어 기준</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>사다리차·주차 거리</td><td>진입폭 협소·고가 사다리 전환 시 작업비 변동</td><td>출발·도착지 동호수·주차 위치·사다리차 가능 여부 사전 고지</td></tr>
+          <tr><td>가전·가구 분해</td><td>시스템 에어컨·붙박이장·대형 세탁기 별도 청구</td><td>전문 탈부착 및 가스 충전 포함 여부 견적서 분리 기재</td></tr>
+          <tr><td>짐량·계절 박스</td><td>베란다·팬트리·창고 누락으로 톤수·인원 증차</td><td>방문·사진 기준 박스 수량과 작업 인원 명수 확정</td></tr>
+          <tr><td>폐기물·사전 정리</td><td>불용 가구 당일 처분 요청 시 인력·운반비 가산</td><td>폐가전 무상수거·대형 폐기물 스티커 사전 분리</td></tr>
+          <tr><td>특약·결제 조건</td><td>구두 약속만 있고 당일 추가 청구 분쟁 발생</td><td>사전 고지 외 현장 추가 요금 없음 특약 문구 명시</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
-  <section class="dm-guide">
-    <h2>포장이사 비교견적 진행 기준 및 이용 안내</h2>
+  <section class="dm-checklist">
+    <h2>견적 통화 때 그대로 읽는 필수 질문지 5선</h2>
+    <pre class="dm-qpre" id="dmQuestionsText">1. 출발지·도착지 층수 기준으로 사다리차 또는 엘리베이터 비용이 견적에 포함인가요?
+2. 벽걸이 TV·붙박이장·대형 가전 분해 설치 비용이 포함된 총액인가요?
+3. 작업 인원 구성과 예상 작업 차량 규모(예: 가정이사 기준)가 견적서에 명시되나요?
+4. 사전에 안내한 짐 외 변동이 없을 때 당일 추가 청구가 없다는 특약을 넣을 수 있나요?
+5. 파손 보상을 위한 적재물 배상책임보험 가입과 관허업체 확인이 가능한가요?</pre>
+    <button type="button" class="dm-copy-btn" id="dmCopyQuestions" data-copy-questions>질문지 5줄 한 번에 복사하기</button>
+    <span class="dm-copy-status" id="dmCopyStatus" role="status" aria-live="polite"></span>
+  </section>
+
+  <section class="dm-guide dm-faq">
+    <h2>포장이사 비교견적 진행 기준 및 자주 묻는 질문</h2>
     <p>본 안내는 <strong>포장이사 24번가</strong> 공식 제휴 캠페인 기준에 따라, 상담이 실제로 가능한 고객만 연결되도록 돕는 사전 점검 페이지입니다. 동일한 짐량과 작업 조건을 여러 업체에 같은 기준으로 제시해야 견적 비교의 정확도가 높아집니다.</p>
     <h3>제외 조건 및 유의사항</h3>
     <p>이사 예정일이 오늘 기준 60일을 넘겼거나 날짜가 아직 확정되지 않은 경우, 원룸·단순 용달 운반 건, 제주 지역 이동 및 손 없는날 지정 건은 상담 연결 대상에서 제외됩니다. 최종 이사 비용은 방문 또는 상세 확인 후 업체가 안내하며, 본 사이트는 임의 가격을 단정하지 않습니다.</p>
-    <p>모든 선택 값은 사용자 브라우저 안에서만 동작하며 전화번호·이름·주소 등 개인 식별 정보를 저장하거나 외부로 전송하지 않습니다.</p>
+    <p>함께 확인하면 좋은 계산기: <a href="../tools/moving/">이사 준비 계산기</a> · <a href="../tools/area/">평수 ↔ ㎡ 환산</a> · <a href="../tools/vat/">부가세 계산기</a></p>
+    <details><summary>이사 당일 사다리차 추가 비용은 언제 발생하나요?</summary><p>출발지·도착지 진입폭, 주차 거리, 층수, 엘리베이터 사용 가능 여부를 사전에 빠뜨리면 현장에서 사다리차·인력 추가 비용이 발생할 수 있습니다.</p></details>
+    <details><summary>가전·가구 분해와 폐기물은 기본 견적에 포함되나요?</summary><p>에어컨 탈부착, 붙박이장 분해, 대형 폐기물 처분은 조건마다 다르므로 견적서에 포함·별도 항목을 나누어 적는 것이 안전합니다.</p></details>
+    <details><summary>어떤 경우가 포장이사 24번가 무료 비교견적 제외 대상인가요?</summary><p>이사일 60일 초과 또는 미정, 원룸·단순 용달 운반, 제주 지역, 손 없는날 지정 건은 대상에서 제외됩니다.</p></details>
+    <details><summary>개인정보를 남기지 않고 조건만 먼저 볼 수 있나요?</summary><p>네. 위 3가지 조건 체크는 브라우저 안에서만 동작하며 전화번호·이름·주소를 저장하거나 외부로 보내지 않습니다.</p></details>
   </section>
 </main>
 
@@ -201,6 +238,38 @@
       }
       if (window.__lcTrack) {
         window.__lcTrack('cta_click', 'albarich_24bunga_671@albarich.com/pt/FKNex47fnx');
+      }
+    });
+  }
+  var copyBtn = document.getElementById('dmCopyQuestions');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var qText = (document.getElementById('dmQuestionsText') || {}).textContent || '';
+      var stEl = document.getElementById('dmCopyStatus');
+      function done(msg) {
+        if (stEl) stEl.textContent = msg;
+        if (window.__lcTrack) {
+          window.__lcTrack('cta_click', 'copy_questions_daangn_moving');
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(qText).then(function () {
+          done('질문지 5줄이 복사됐습니다. 견적 상담 시 그대로 붙여넣어 물어보세요.');
+        }).catch(function () {
+          done('질문지 5줄을 확인해 상담 시 그대로 물어보세요.');
+        });
+      } else {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = qText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          done('질문지 5줄이 복사됐습니다. 견적 상담 시 그대로 붙여넣어 물어보세요.');
+        } catch (e) {
+          done('질문지 5줄을 길게 눌러 복사해 주세요.');
+        }
       }
     });
   }
