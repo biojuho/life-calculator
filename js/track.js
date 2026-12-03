@@ -27,7 +27,7 @@
   var MIRROR = 'https://abacus.jasoncameron.dev/hit/joolife.io.kr/';
   var ENABLE_MIRROR = (location.hostname === 'joolife.io.kr' || location.hostname.endsWith('.joolife.io.kr') || location.hostname === 'biojuho.github.io' || location.hostname.endsWith('.biojuho.github.io'));
   var SRC_OK = { naver: 1, daangn: 1, daangn_ads: 1, threads: 1, blogspot: 1, tistory: 1, x: 1, google: 1,
-                 kakao: 1, toss: 1, youtube: 1, meta: 1, email: 1, direct: 1, other: 1 };
+                 kakao: 1, toss: 1, youtube: 1, meta: 1, email: 1, direct: 1, widget: 1, blog: 1, other: 1 };
   var SCROLLS = [50, 90], DWELLS = [15, 60, 180];
   var MAX = 40, sent = 0;
 
@@ -66,6 +66,13 @@
 
   var src = clean(qs('utm_source'), 20);
   if (src && src.indexOf('daangn') === 0) src = 'daangn';
+  else if (src && src.indexOf('tistory') === 0) src = 'tistory';
+  else if (src && (src.indexOf('blogger') === 0 || src.indexOf('blogspot') === 0)) src = 'blogspot';
+  else if (src && src.indexOf('naver') === 0) src = 'naver';
+  else if (src && src.indexOf('youtube') === 0) src = 'youtube';
+  else if (src && src.indexOf('threads') === 0) src = 'threads';
+  else if (src && src.indexOf('blog') === 0) src = 'blog';
+  else if (src && src.indexOf('widget') === 0) src = 'widget';
   var hasSrc = !!(qs('utm_source') || '').length;
   if (!src || !SRC_OK[src]) src = hasSrc ? 'other' : (refHost() ? 'other' : 'none');
   var base = {
@@ -100,6 +107,9 @@
     if (/\/life-calculator\/daangn-local\/?$/.test(path)) return 'lc-daangn-local';
     if (/\/life-calculator\/tools\/moving\/?$/.test(path)) return 'lc-moving';
     if (/\/life-calculator\/tools\/internet\/?$/.test(path)) return 'lc-internet';
+    if (/\/life-calculator\/tools\/car-lease\/?$/.test(path)) return 'lc-car-lease';
+    if (/\/life-calculator\/tools\/demolition\/?$/.test(path)) return 'lc-demolition';
+    if (/\/life-calculator\/tools\/water-rental\/?$/.test(path)) return 'lc-water-rental';
     if (/\/life-calculator\/gaseongbicut\/?$/.test(path)) return 'lc-gaseongbicut';
     var m = /^\/go\/([a-z0-9-]+)\//.exec(path);
     if (m) return m[1];

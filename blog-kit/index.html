@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>블로그 2-Hop 계산기 카드 키트 — 생활계산서</title>
+<meta name="description" content="티스토리·구글 블로그 본문 하단 및 스킨 가젯에 안전하게 연결하는 생활계산서 2-Hop 카드 위젯 안내 페이지입니다.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://biojuho.github.io/life-calculator/blog-kit/">
+<meta property="og:title" content="블로그 2-Hop 계산기 카드 키트 — 생활계산서">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#f3efe6">
+<link rel="icon" href="/life-calculator/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script src="/life-calculator/js/track.js" defer></script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap hbar">
+    <a class="brand" href="../">
+      <span class="seal">計</span>
+      <span><strong>생활계산서</strong><small>블로그 2-Hop 카드 키트</small></span>
+    </a>
+    <nav class="top">
+      <a href="../">처음</a>
+      <a href="../daangn-moving/">포장이사 체크</a>
+      <a href="../tools/car-lease/">장기렌트</a>
+      <a href="../tools/demolition/">철거 가늠</a>
+      <a href="../tools/internet/">인터넷 요금</a>
+      <a href="../tools/water-rental/">정수기 렌탈</a>
+      <a href="../partners/">업체 위젯</a>
+    </nav>
+    <button class="hamb" type="button" aria-expanded="false" aria-controls="mnav">메뉴</button>
+  </div>
+  <div class="wrap"><nav class="drawer" id="mnav">
+    <a href="../">처음</a>
+    <a href="../daangn-moving/">포장이사 체크</a>
+    <a href="../tools/car-lease/">장기렌트</a>
+    <a href="../tools/demolition/">철거 가늠</a>
+    <a href="../tools/internet/">인터넷 요금</a>
+    <a href="../tools/water-rental/">정수기 렌탈</a>
+    <a href="../partners/">업체 위젯</a>
+  </nav></div>
+</header>
+<main class="wrap layout">
+  <article class="panel doc">
+    <h1>블로그 2-Hop 계산기 카드 키트</h1>
+    <p class="desc">티스토리·구글 블로그 본문이나 스킨 가젯에 코드 두 줄을 넣으면 방문 블로그 도메인(`tistory` · `blogspot`)을 자동 인식해 안전한 계산기 퍼널로 연결합니다.</p>
+
+    <h2>1. 복사용 2-Hop 카드 코드 (티스토리 · 구글 블로그 공통)</h2>
+    <p class="fine">제휴 직링크 없이 생활계산서 계산 도구로만 이동하며, 제휴 안내는 계산기 페이지 안에서 투명하게 고지됩니다.</p>
+    <pre style="overflow-x:auto;padding:14px;border-radius:12px;background:#191f28;color:#f8fafc;font-size:13px;">&lt;div data-lc-card="moving" data-lc-campaign="blog_bottom"&gt;&lt;/div&gt;
+&lt;script src="https://biojuho.github.io/life-calculator/widget.js" async&gt;&lt;/script&gt;</pre>
+    <div class="actions">
+      <button type="button" id="copy-kit-btn">티스토리·블로거 카드 코드 복사</button>
+      <span class="fine" id="copy-kit-status" role="status"></span>
+    </div>
+
+    <h2>2. 실화면 카드 미리보기 (5대 고수익 테마)</h2>
+    <div data-lc-card="moving" data-lc-campaign="blog_kit_preview"></div>
+    <div data-lc-card="car-lease" data-lc-campaign="blog_kit_preview"></div>
+    <div data-lc-card="demolition" data-lc-campaign="blog_kit_preview"></div>
+    <div data-lc-card="internet" data-lc-campaign="blog_kit_preview"></div>
+    <div data-lc-card="water-rental" data-lc-campaign="blog_kit_preview"></div>
+  </article>
+  <aside>
+    <div class="box">
+      <p class="pill">블로그 2-Hop 원칙</p>
+      <p class="fine" style="margin-top:10px">1) 본문에 외부 CPA 단축 직링크 금지<br>2) `tistory`·`blogspot`·`naver` UTM 자동 분리 계측<br>3) 모바일 첫 화면 CTA 가독성 유지</p>
+    </div>
+  </aside>
+</main>
+<footer class="site"><div class="wrap">
+  <p><strong>생활계산서</strong> · 운영: 쥬라프 (개인사업자 266-31-02086) · 문의 <a href="mailto:biojuho@gmail.com">biojuho@gmail.com</a></p>
+  <nav class="foot-links" aria-label="사이트 정보"><a href="../about/">운영자 정보</a><a href="../methodology/">계산 기준·출처</a><a href="../privacy/">개인정보처리방침</a><a href="../disclosure/">광고·제휴 안내</a></nav>
+</div></footer>
+<script>
+document.querySelector('.hamb')?.addEventListener('click', (e)=>{
+  const d=document.getElementById('mnav');
+  d.classList.toggle('open');
+  e.currentTarget.setAttribute('aria-expanded', d.classList.contains('open')?'true':'false');
+});
+document.getElementById('copy-kit-btn')?.addEventListener('click', async ()=>{
+  const snippet = '<div data-lc-card="moving" data-lc-campaign="blog_bottom"></div>\n<script src="https://biojuho.github.io/life-calculator/widget.js" async><\/script>';
+  const out = document.getElementById('copy-kit-status');
+  try { await navigator.clipboard.writeText(snippet); if (out) out.textContent = '복사 완료'; }
+  catch (_) { if (out) out.textContent = '위 코드 상자를 선택해 복사해 주세요.'; }
+});
+</script>
+<script src="../widget.js" async></script>
+</body>
+</html>
