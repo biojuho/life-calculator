@@ -248,6 +248,7 @@ function run(e){
   o.innerHTML=`<p class="sub">전용 ${m2.toLocaleString('ko-KR')}㎡</p><p class="big">${py.toLocaleString('ko-KR',{maximumFractionDigits:2})}평</p><p class="sub">${dayLine}</p>${verdict}${facts}${table}`;
   gate();
 }
+let vcSent=false;
 function gate(){
   const q60=document.querySelector('input[name="q60"]:checked')?.value;
   const qtype=document.querySelector('input[name="qtype"]:checked')?.value;
@@ -274,8 +275,34 @@ function gate(){
   }
   if(isIsabangCtaReady({dateWithin60:q60==='yes', isFamilyMove:qtype==='family'})){
     btn.hidden=false;
+    if(!vcSent && window.karrotPixel && typeof window.karrotPixel.track==='function'){
+      vcSent=true;
+      window.karrotPixel.track('ViewContent');
+    }
   }
 }
+$('#ctaGo')?.addEventListener('click',()=>{
+  if(window.karrotPixel && typeof window.karrotPixel.track==='function'){
+    window.karrotPixel.track('Lead');
+  }
+});
+(function initDaangnPixel(){
+  try{
+    var s=(new URLSearchParams(location.search).get('utm_source')||'').toLowerCase();
+    if(!s.startsWith('daangn')) return;
+    if(!window.karrotPixel){
+      var k={stub:true,queue:[]};
+      k.init=function(){k.queue.push(['init',arguments,Date.now()]);};
+      k.track=function(){k.queue.push(['track',arguments,Date.now()]);};
+      window.karrotPixel=k;
+      var sc=document.createElement('script');sc.async=true;
+      sc.src='https://karrot-pixel.business.daangn.com/karrot-pixel.js';
+      document.head.appendChild(sc);
+      window.karrotPixel.init('1796030731978565001');
+      window.karrotPixel.track('ViewPage');
+    }
+  }catch(_){}
+})();
 $('#f').addEventListener('submit',run);
 document.querySelectorAll('input[name="q60"],input[name="qtype"]').forEach(el=>el.addEventListener('change',gate));
 $('#moveDate').addEventListener('change',gate);

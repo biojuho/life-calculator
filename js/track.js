@@ -18,13 +18,15 @@
     var dnt = n.doNotTrack == '1' || w.doNotTrack == '1' || n.msDoNotTrack == '1' || n.globalPrivacyControl === true;
     if (dnt) return;
     var host = location.hostname;
-    if (!/(^|\.)biojuho\.github\.io$|(^|\.)joolife\.io\.kr$/.test(host)) return; // 로컬·미리보기 제외
+    var isGh = host === 'biojuho.github.io' || host.endsWith('.biojuho.github.io');
+    var isJoo = host === 'joolife.io.kr' || host.endsWith('.joolife.io.kr');
+    if (!isGh && !isJoo) return; // 로컬·미리보기 제외
   } catch (e) { return; }
 
   var SUPABASE = 'https://oeoboplyxfnuiireeoiy.supabase.co/functions/v1/lc-track';
   var MIRROR = 'https://abacus.jasoncameron.dev/hit/joolife.io.kr/';
-  var ENABLE_MIRROR = /(^|\.)joolife\.io\.kr$/.test(location.hostname);
-  var SRC_OK = { naver: 1, daangn: 1, threads: 1, blogspot: 1, tistory: 1, x: 1, google: 1,
+  var ENABLE_MIRROR = (location.hostname === 'joolife.io.kr' || location.hostname.endsWith('.joolife.io.kr') || location.hostname === 'biojuho.github.io' || location.hostname.endsWith('.biojuho.github.io'));
+  var SRC_OK = { naver: 1, daangn: 1, daangn_ads: 1, threads: 1, blogspot: 1, tistory: 1, x: 1, google: 1,
                  kakao: 1, toss: 1, youtube: 1, meta: 1, email: 1, direct: 1, other: 1 };
   var SCROLLS = [50, 90], DWELLS = [15, 60, 180];
   var MAX = 40, sent = 0;
@@ -63,6 +65,7 @@
   }
 
   var src = clean(qs('utm_source'), 20);
+  if (src && src.indexOf('daangn') === 0) src = 'daangn';
   var hasSrc = !!(qs('utm_source') || '').length;
   if (!src || !SRC_OK[src]) src = hasSrc ? 'other' : (refHost() ? 'other' : 'none');
   var base = {
@@ -92,9 +95,15 @@
     return '' + t.getUTCFullYear() + p(t.getUTCMonth() + 1) + p(t.getUTCDate());
   }
   function pageSlug() {
-    var m = /^\/go\/([a-z0-9-]+)\//.exec(location.pathname);
+    var path = location.pathname;
+    if (/\/life-calculator\/daangn-moving\/?$/.test(path)) return 'lc-daangn-moving';
+    if (/\/life-calculator\/daangn-local\/?$/.test(path)) return 'lc-daangn-local';
+    if (/\/life-calculator\/tools\/moving\/?$/.test(path)) return 'lc-moving';
+    if (/\/life-calculator\/tools\/internet\/?$/.test(path)) return 'lc-internet';
+    if (/\/life-calculator\/gaseongbicut\/?$/.test(path)) return 'lc-gaseongbicut';
+    var m = /^\/go\/([a-z0-9-]+)\//.exec(path);
     if (m) return m[1];
-    return /^\/go\/?$/.test(location.pathname) ? 'go-index' : null;   // /go/ 목록은 따로
+    return /^\/go\/?$/.test(path) ? 'go-index' : null;   // /go/ 목록은 따로
   }
   function hit(key) {
     if (!ENABLE_MIRROR || !key) return;
@@ -104,7 +113,7 @@
       var im = new Image(1, 1); im.src = url;
     } catch (e) {}
   }
-  var EVKEY = { pageview: 'pv', scroll: 'c', dwell: 'dw', cta_click: 'cta', phone_click: 'tel', form_submit: 'sub' };
+  var EVKEY = { pageview: 'pv', calc_done: 'cd', scroll: 'c', dwell: 'dw', cta_click: 'cta', phone_click: 'tel', form_submit: 'sub' };
   function counter(ev, target) {
     var slug = pageSlug(), k0 = EVKEY[ev];
     if (!slug || !k0) return;
@@ -114,6 +123,8 @@
     var withSrc = (ev === 'pageview' || ev === 'cta_click');
     var k = day + '-' + slug + '-' + ev2 + (withSrc ? '-' + src : '');
     if (ev === 'pageview') hit(day + '-' + slug + '-pvtot');   // 소스 무관 합계(리포트 1단계)
+    if (ev === 'cta_click') hit(day + '-' + slug + '-ctatot');
+    if (ev === 'calc_done') hit(day + '-' + slug + '-cdtot');
     hit(k);
     if (ev === 'cta_click') {
       var c = clean(base.utm_content, 24);

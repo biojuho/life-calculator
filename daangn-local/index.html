@@ -48,9 +48,10 @@
       <article class="dg-card">
         <div>
           <h2>1. 포장이사 추가금 체크</h2>
-          <p>전용면적·짐량·사다리차·주말 여부에 따라 당일 추가금이 20~40만 원까지 차이 납니다. 먼저 적정 견적을 계산해 보세요.</p>
+          <p>전용면적·짐량·사다리차·에어컨 조건을 3번 탭으로 확인하고 비교견적 가능 여부까지 바로 점검하세요.</p>
         </div>
-        <a class="btn primary dg-utm-link" href="../tools/moving/">포장이사 비용 계산하기 →</a>
+        <a class="btn primary dg-utm-link" href="../daangn-moving/">포장이사 10초 조건 확인 →</a>
+        <a style="margin-top:8px;font-size:13px;color:#4b5563;" class="dg-utm-link" href="../tools/moving/">평수·견적 상세 계산기 보기 →</a>
       </article>
 
       <article class="dg-card">
@@ -100,6 +101,13 @@
           });
           a.setAttribute('href', u.toString());
         } catch (_) {}
+      });
+      document.querySelectorAll('a.dg-utm-link').forEach(function(a){
+        a.addEventListener('click', function(){
+          if (window.karrotPixel && typeof window.karrotPixel.track === 'function') {
+            window.karrotPixel.track('ViewContent');
+          }
+        });
       });
     })();
   </script>
