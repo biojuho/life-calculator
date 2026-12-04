@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>여름철 에어컨 하루 전기요금 계산기 — 생활계산서</title>
-<meta name="description" content="소비전력과 하루 가동시간으로 월 추가 전기요금 상승분을 추정합니다.">
+<meta name="description" content="에어컨 소비전력(kW)·하루 가동시간·kWh 단가를 곱해 한 달 사용량과 추가 전기요금을 추정합니다. 누진 구간이 바뀌는지 함께 확인하세요.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://biojuho.github.io/life-calculator/ko/aircon-electric-bill/">
 <link rel="alternate" hreflang="ko" href="https://biojuho.github.io/life-calculator/ko/aircon-electric-bill/">
 <link rel="alternate" hreflang="x-default" href="https://biojuho.github.io/life-calculator/en/">
 <meta property="og:title" content="여름철 에어컨 하루 전기요금 계산기">
-<meta property="og:description" content="소비전력과 하루 가동시간으로 월 추가 전기요금 상승분을 추정합니다.">
+<meta property="og:description" content="에어컨 소비전력(kW)·하루 가동시간·kWh 단가를 곱해 한 달 사용량과 추가 전기요금을 추정합니다. 누진 구간이 바뀌는지 함께 확인하세요.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://biojuho.github.io/life-calculator/ko/aircon-electric-bill/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/life-calculator/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/life-calculator/css/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "여름철 에어컨 하루 전기요금 계산기", "url": "https://biojuho.github.io/life-calculator/ko/aircon-electric-bill/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "여름철 에어컨 하루 전기요금 계산기 결과는 실제 고지서·세무서와 같나요?", "acceptedAnswer": {"@type": "Answer", "text": "입력하신 조건 기반 참고용 계산이며 실제 세율·우대조건에 따라 달라질 수 있습니다."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://biojuho.github.io/life-calculator/"}, {"@type": "ListItem", "position": 2, "name": "여름철 에어컨 하루 전기요금 계산기", "item": "https://biojuho.github.io/life-calculator/ko/aircon-electric-bill/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"여름철 에어컨 하루 전기요금 계산기","url":"https://biojuho.github.io/life-calculator/ko/aircon-electric-bill/","applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"인버터 에어컨도 라벨 소비전력 그대로 넣으면 되나요?","acceptedAnswer":{"@type":"Answer","text":"라벨 값은 최대 출력에 가까운 정격값이라 실제보다 많게 계산되는 편입니다. 실사용 기준이 궁금하면 스마트 플러그나 한전 앱의 일별 사용량으로 하루 kWh를 확인해 넣는 방법이 더 정확합니다."}},{"@type":"Question","name":"단가는 어떤 숫자를 넣어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"평소 월 사용량에 에어컨 사용량을 더한 합계가 걸리는 누진 구간의 kWh당 단가를 넣습니다. 구간이 걸쳐 있다면 높은 쪽 단가로 한 번, 낮은 쪽 단가로 한 번 계산해 범위를 잡아 두면 편합니다."}},{"@type":"Question","name":"하루 가동시간을 줄이면 요금은 그대로 줄어드나요?","acceptedAnswer":{"@type":"Answer","text":"이 계산식은 시간에 비례하므로 가동시간을 절반으로 줄이면 결과도 절반이 됩니다. 실제로는 처음 켤 때 출력이 가장 높아서 짧게 자주 켜고 끄는 방식은 기대만큼 줄지 않을 수 있습니다."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"여름철 에어컨 하루 전기요금 계산기","item":"https://biojuho.github.io/life-calculator/ko/aircon-electric-bill/"}]}]}</script>
 <script src="/life-calculator/js/track.js" defer></script>
 <script src="/life-calculator/js/share.js" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
@@ -63,8 +63,10 @@
     <div><a class="btn primary" href="/life-calculator/">17종 핵심 계산기 홈</a> <a class="btn" href="/life-calculator/ko/">한국어 상세 계산기 전체 보기</a></div>
   </section>
   <section class="pseo-box">
-    <h2>FAQ</h2>
-    <details open><summary><strong>여름철 에어컨 하루 전기요금 계산기 결과는 실제 고지서·세무서와 같나요?</strong></summary><p>입력하신 조건 기반 참고용 계산이며 실제 세율·우대조건에 따라 달라질 수 있습니다.</p></details>
+    <h2>자주 묻는 질문</h2>
+    <details open><summary><strong>인버터 에어컨도 라벨 소비전력 그대로 넣으면 되나요?</strong></summary><p>라벨 값은 최대 출력에 가까운 정격값이라 실제보다 많게 계산되는 편입니다. 실사용 기준이 궁금하면 스마트 플러그나 한전 앱의 일별 사용량으로 하루 kWh를 확인해 넣는 방법이 더 정확합니다.</p></details>
+    <details><summary><strong>단가는 어떤 숫자를 넣어야 하나요?</strong></summary><p>평소 월 사용량에 에어컨 사용량을 더한 합계가 걸리는 누진 구간의 kWh당 단가를 넣습니다. 구간이 걸쳐 있다면 높은 쪽 단가로 한 번, 낮은 쪽 단가로 한 번 계산해 범위를 잡아 두면 편합니다.</p></details>
+    <details><summary><strong>하루 가동시간을 줄이면 요금은 그대로 줄어드나요?</strong></summary><p>이 계산식은 시간에 비례하므로 가동시간을 절반으로 줄이면 결과도 절반이 됩니다. 실제로는 처음 켤 때 출력이 가장 높아서 짧게 자주 켜고 끄는 방식은 기대만큼 줄지 않을 수 있습니다.</p></details>
   </section>
   <section class="pseo-box">
     <h3>함께 많이 쓰는 계산기</h3>
@@ -75,18 +77,14 @@
 
 <!-- LC_ADSENSE_GUIDE_START -->
   <section class="pseo-box guide" id="lc-editorial-guide">
-    <h2>여름철 에어컨 하루 전기요금 계산기 계산 기준 및 활용 가이드</h2>
-    <p>이 계산기는 <strong>여름철 에어컨 하루 전기요금 계산기</strong> 조건을 빠르게 비교해 합리적인 의사결정을 돕기 위해 제작되었습니다. 생활·건강 지표 계산은 단발성 숫자보다 2~4주 간격의 변화 추이와 개인 컨디션을 함께 살펴보는 것이 정확합니다. 입력한 값은 사용자의 브라우저 기기 안에서만 즉시 연산되며 외부 서버로 전송·저장되지 않아 부담 없이 조건을 바꿔 가며 비교할 수 있습니다.</p>
-    <h3>입력 전 체크리스트 3단계</h3>
-    <ol class="steps">
-      <li><strong>기준일·단위 통일:</strong> 원 단위·개월 수·세전/세후 구분을 계약서나 급여명세서와 동일하게 맞춥니다.</li>
-      <li><strong>부대 비용 포함:</strong> 수수료·세금·옵션 차액을 함께 넣어 실제 총지출이나 순수령액 기준으로 확인합니다.</li>
-      <li><strong>경계값 비교:</strong> 기준치 앞뒤 두 가지 조건을 연속 입력해 유리한 구간을 기록해 두세요.</li>
-    </ol>
-    <h3>자주 묻는 질문</h3>
-    <p><strong>Q1. 계산 결과는 공식 기관 안내와 같나요?</strong><br>입력값 기반 참고용 시뮬레이션이며 개별 감면·우대 조건에 따라 차이가 날 수 있어 실제 계약·고지서 안내가 우선합니다.</p>
-    <p><strong>Q2. 입력한 금액이나 개인정보가 저장되나요?</strong><br>모든 수식은 브라우저 내부 JavaScript로만 실행되며 개인 식별 정보나 입력 수치를 서버에 저장하지 않습니다.</p>
-    <p class="source">기준 안내: 2026년 공개 법정 요율 및 생활계산서 산식 · <a href="/life-calculator/methodology/#principles">계산 기준·출처</a></p>
+    <h2>여름철 에어컨 하루 전기요금 계산기 계산 방법</h2>
+    <p>월 사용량은 소비전력(kW) × 하루 가동시간 × 30일로 구하고, 여기에 입력한 kWh당 단가를 곱해 한 달 추가 요금을 냅니다. 소비전력은 제품 라벨이나 설명서의 냉방 소비전력(정격) 값을 넣으면 되며, 인버터 에어컨은 설정 온도에 도달한 뒤 출력이 줄어 실제 사용량이 이 값보다 적게 나오는 일이 많습니다. 단가는 우리 집이 이미 쓰고 있는 사용량에 더해졌을 때 걸리는 누진 구간 단가를 넣어야 실제 고지서와 가까워집니다.</p>
+    <h3>입력칸 기본값으로 계산한 예시</h3>
+    <table class="kv"><tbody><tr><th scope="row">소비전력(kW)</th><td>1.1</td></tr><tr><th scope="row">하루 가동(시간)</th><td>8</td></tr><tr><th scope="row">구간 단가(원/kWh)</th><td>215</td></tr><tr><th scope="row">결과</th><td><strong>56,760원/월</strong></td></tr><tr><th scope="row">세부</th><td>월 사용량 264 kWh</td></tr></tbody></table>
+    <p class="note">위 숫자는 입력칸에 미리 넣어 둔 값을 이 페이지 계산식에 그대로 넣은 결과이며, 특정인의 실제 사례가 아닙니다.</p>
+    <h3>결과를 볼 때 확인할 점</h3>
+    <p>주택용 전기요금은 사용량 구간에 따라 단가가 올라가는 누진제라서, 에어컨 사용량이 더해져 상위 구간으로 넘어가면 기존 사용분까지 포함한 고지 금액이 크게 달라질 수 있습니다. 기본요금, 부가가치세, 전력산업기반기금, 기후환경요금 같은 항목은 이 계산에 들어 있지 않으니 한국전력 고지서의 구간별 단가와 대조해 보세요.</p>
+    <p class="source">기준 안내: 이 페이지의 계산식과 공개 법령·기관 안내 · <a href="/life-calculator/methodology/#principles">계산 기준·출처</a></p>
   </section>
 <!-- LC_ADSENSE_GUIDE_END -->
 </main>
