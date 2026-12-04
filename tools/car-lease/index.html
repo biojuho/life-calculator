@@ -109,7 +109,7 @@
       <p class="fine" id="ctaGate"></p>
       <p class="fine">이 버튼을 통한 상담 신청 시 운영자(쥬라프)는 제휴 수수료를 제공받습니다.</p>
       <p class="fine">상담만 요청, 계약은 나중에</p>
-      <a class="btn cta-go" id="ctaGo" href="https://albarich.com/pt/X2eOnRWvHu" target="_blank" rel="sponsored nofollow noopener noreferrer" data-campaign="albarich_carchelin_412">카슐랭 장기렌트 비교 상담 신청 (광고)</a>
+      <a class="btn cta-go" id="ctaGo" href="https://albarich.com/pt/X2eOnRWvHu" target="_self" rel="sponsored nofollow" data-campaign="albarich_carchelin_412">카슐랭 장기렌트 비교 상담 신청 (광고)</a>
     </section>
     <p class="note" id="note"></p>
     <section class="card" style="margin-top:18px;padding:16px;border:1px solid #d6cfc2;border-radius:12px;background:#faf7f0">
@@ -201,8 +201,8 @@ function run(e){ e?.preventDefault();
   let r; try{ r=carLeaseCompare({leaseMonthly:num($('#leaseMonthly')),months:+$('#months').value,leaseDown:num($('#leaseDown')),residual:num($('#residual')),leaseExtra:num($('#leaseExtra')),insuranceMonthly:num($('#insurance')),price:num($('#price')),installmentDown:num($('#installmentDown')),annualRatePct:Number(String($('#rate').value).replace(/,/g,''))||0,installmentExtra:num($('#installmentExtra'))}); }catch(err){ const o=$('#out'); o.hidden=false; o.textContent=err.message; return; }
   let cmp='';
   if(r.installment!==null){
-    cmp = r.diff>0 ? `<p class="sub">할부 총비용 ${won(r.installment)} (월 납입 약 ${won(r.installmentMonthly)}, 이자 합계 ${won(r.installmentInterest)}) → 렌트가 <strong>${won(r.diff)}</strong> 더 많습니다.</p>`
-      : `<p class="sub">할부 총비용 ${won(r.installment)} (월 납입 약 ${won(r.installmentMonthly)}, 이자 합계 ${won(r.installmentInterest)}) → 렌트가 <strong>${won(-r.diff)}</strong> 더 적습니다.</p>`;
+    cmp = r.diff>0 ? `<p class="sub">할부 총비용 ${won(r.installment)} (월 납입 약 ${won(r.installmentMonthly)}, 이자 합계 ${won(r.installmentInterest)}) 대비 렌트가 <strong>${won(r.diff)}</strong> 더 많습니다.</p>`
+      : `<p class="sub">할부 총비용 ${won(r.installment)} (월 납입 약 ${won(r.installmentMonthly)}, 이자 합계 ${won(r.installmentInterest)}) 대비 렌트가 <strong>${won(-r.diff)}</strong> 더 적습니다.</p>`;
   }
   const o=$('#out'); o.hidden=false;
   o.innerHTML=`<p class="sub">${r.months}개월 장기렌트·리스 총비용</p><p class="big">${won(r.lease)}</p><p class="sub">한 달 평균 ${won(r.leaseMonthlyAvg)}</p><p class="verdict">하루로 치면 약 ${won(Math.round(r.leaseMonthlyAvg/30))}이에요.</p>${cmp}`;
