@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>체중별 하루 단백질 섭취량 계산기 — 생활계산서</title>
-<meta name="description" content="운동 목적(유지·감량·근비대)에 맞는 일일 권장 단백질(g)을 계산합니다.">
+<meta name="description" content="몸무게에 목적 계수(g/kg)를 곱해 하루 단백질 섭취 목표를 구하고 끼니 수로 나눠 한 끼 목표량을 계산합니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://biojuho.github.io/life-calculator/ko/protein-daily-target/">
 <link rel="alternate" hreflang="ko" href="https://biojuho.github.io/life-calculator/ko/protein-daily-target/">
 <link rel="alternate" hreflang="x-default" href="https://biojuho.github.io/life-calculator/en/">
 <meta property="og:title" content="체중별 하루 단백질 섭취량 계산기">
-<meta property="og:description" content="운동 목적(유지·감량·근비대)에 맞는 일일 권장 단백질(g)을 계산합니다.">
+<meta property="og:description" content="몸무게에 목적 계수(g/kg)를 곱해 하루 단백질 섭취 목표를 구하고 끼니 수로 나눠 한 끼 목표량을 계산합니다.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://biojuho.github.io/life-calculator/ko/protein-daily-target/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/life-calculator/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/life-calculator/css/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "체중별 하루 단백질 섭취량 계산기", "url": "https://biojuho.github.io/life-calculator/ko/protein-daily-target/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "체중별 하루 단백질 섭취량 계산기 결과는 실제 고지서·세무서와 같나요?", "acceptedAnswer": {"@type": "Answer", "text": "입력하신 조건 기반 참고용 계산이며 실제 세율·우대조건에 따라 달라질 수 있습니다."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://biojuho.github.io/life-calculator/"}, {"@type": "ListItem", "position": 2, "name": "체중별 하루 단백질 섭취량 계산기", "item": "https://biojuho.github.io/life-calculator/ko/protein-daily-target/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"체중별 하루 단백질 섭취량 계산기","url":"https://biojuho.github.io/life-calculator/ko/protein-daily-target/","applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"목적 계수는 무엇을 넣어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"운동을 거의 하지 않으면 0.8~1.0, 규칙적으로 운동하면 1.2~1.6, 근력 운동으로 근육을 늘리는 중이면 1.6~2.0 범위에서 고르는 경우가 많습니다."}},{"@type":"Question","name":"단백질 보충제가 꼭 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"식사로 목표량을 채울 수 있다면 필요하지 않습니다. 끼니당 목표를 채우기 어려울 때 보조로 쓰는 식품입니다."}},{"@type":"Question","name":"체중 감량 중에도 같은 계수를 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"감량 중에는 근육 손실을 줄이려고 계수를 조금 높게 잡는 경우가 많습니다. 현재 몸무게 대신 목표 체중을 넣어 계산하는 방법도 있습니다."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"체중별 하루 단백질 섭취량 계산기","item":"https://biojuho.github.io/life-calculator/ko/protein-daily-target/"}]}]}</script>
 <script src="/life-calculator/js/track.js" defer></script>
 <script src="/life-calculator/js/share.js" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
@@ -63,8 +63,10 @@
     <div><a class="btn primary" href="/life-calculator/">17종 핵심 계산기 홈</a> <a class="btn" href="/life-calculator/ko/">한국어 상세 계산기 전체 보기</a></div>
   </section>
   <section class="pseo-box">
-    <h2>FAQ</h2>
-    <details open><summary><strong>체중별 하루 단백질 섭취량 계산기 결과는 실제 고지서·세무서와 같나요?</strong></summary><p>입력하신 조건 기반 참고용 계산이며 실제 세율·우대조건에 따라 달라질 수 있습니다.</p></details>
+    <h2>자주 묻는 질문</h2>
+    <details open><summary><strong>목적 계수는 무엇을 넣어야 하나요?</strong></summary><p>운동을 거의 하지 않으면 0.8~1.0, 규칙적으로 운동하면 1.2~1.6, 근력 운동으로 근육을 늘리는 중이면 1.6~2.0 범위에서 고르는 경우가 많습니다.</p></details>
+    <details><summary><strong>단백질 보충제가 꼭 필요한가요?</strong></summary><p>식사로 목표량을 채울 수 있다면 필요하지 않습니다. 끼니당 목표를 채우기 어려울 때 보조로 쓰는 식품입니다.</p></details>
+    <details><summary><strong>체중 감량 중에도 같은 계수를 쓰나요?</strong></summary><p>감량 중에는 근육 손실을 줄이려고 계수를 조금 높게 잡는 경우가 많습니다. 현재 몸무게 대신 목표 체중을 넣어 계산하는 방법도 있습니다.</p></details>
   </section>
   <section class="pseo-box">
     <h3>함께 많이 쓰는 계산기</h3>
@@ -75,18 +77,14 @@
 
 <!-- LC_ADSENSE_GUIDE_START -->
   <section class="pseo-box guide" id="lc-editorial-guide">
-    <h2>체중별 하루 단백질 섭취량 계산기 계산 기준 및 활용 가이드</h2>
-    <p>이 계산기는 <strong>체중별 하루 단백질 섭취량 계산기</strong> 조건을 빠르게 비교해 합리적인 의사결정을 돕기 위해 제작되었습니다. 생활·건강 지표 계산은 단발성 숫자보다 2~4주 간격의 변화 추이와 개인 컨디션을 함께 살펴보는 것이 정확합니다. 입력한 값은 사용자의 브라우저 기기 안에서만 즉시 연산되며 외부 서버로 전송·저장되지 않아 부담 없이 조건을 바꿔 가며 비교할 수 있습니다.</p>
-    <h3>입력 전 체크리스트 3단계</h3>
-    <ol class="steps">
-      <li><strong>기준일·단위 통일:</strong> 원 단위·개월 수·세전/세후 구분을 계약서나 급여명세서와 동일하게 맞춥니다.</li>
-      <li><strong>부대 비용 포함:</strong> 수수료·세금·옵션 차액을 함께 넣어 실제 총지출이나 순수령액 기준으로 확인합니다.</li>
-      <li><strong>경계값 비교:</strong> 기준치 앞뒤 두 가지 조건을 연속 입력해 유리한 구간을 기록해 두세요.</li>
-    </ol>
-    <h3>자주 묻는 질문</h3>
-    <p><strong>Q1. 계산 결과는 공식 기관 안내와 같나요?</strong><br>입력값 기반 참고용 시뮬레이션이며 개별 감면·우대 조건에 따라 차이가 날 수 있어 실제 계약·고지서 안내가 우선합니다.</p>
-    <p><strong>Q2. 입력한 금액이나 개인정보가 저장되나요?</strong><br>모든 수식은 브라우저 내부 JavaScript로만 실행되며 개인 식별 정보나 입력 수치를 서버에 저장하지 않습니다.</p>
-    <p class="source">기준 안내: 2026년 공개 법정 요율 및 생활계산서 산식 · <a href="/life-calculator/methodology/#principles">계산 기준·출처</a></p>
+    <h2>체중별 하루 단백질 섭취량 계산기 계산 방법</h2>
+    <p>하루 목표량은 몸무게(kg) × 목적 계수(g/kg)입니다. 성인 일반 권장 수준은 체중 1kg당 약 0.8~0.9g이고, 근력 운동을 꾸준히 하면서 근육을 늘리려는 사람에게는 1.6g 안팎이 흔히 쓰입니다. 끼니당 목표는 하루 목표 ÷ 끼니 수로 나눕니다. 한 번에 많이 먹기보다 여러 끼에 나눠 먹는 편이 근육 합성에 유리하다는 연구가 있어 끼니당 양을 함께 보여 줍니다.</p>
+    <h3>입력칸 기본값으로 계산한 예시</h3>
+    <table class="kv"><tbody><tr><th scope="row">몸무게(kg)</th><td>68</td></tr><tr><th scope="row">목적 계수(1.0~2.0)</th><td>1.6</td></tr><tr><th scope="row">하루 끼니 수</th><td>3</td></tr><tr><th scope="row">결과</th><td><strong>109 g/일</strong></td></tr><tr><th scope="row">세부</th><td>끼니당 약 36 g</td></tr></tbody></table>
+    <p class="note">위 숫자는 입력칸에 미리 넣어 둔 값을 이 페이지 계산식에 그대로 넣은 결과이며, 특정인의 실제 사례가 아닙니다.</p>
+    <h3>결과를 볼 때 확인할 점</h3>
+    <p>콩팥 질환이 있으면 단백질 섭취를 제한해야 할 수 있으니 의사와 상의하세요. 음식 100g이 곧 단백질 100g은 아니어서, 닭가슴살 100g에는 단백질이 대략 20g대, 달걀 1개에는 6g 안팎이 들어 있습니다. 식품 포장의 영양성분표에서 단백질 g을 확인해 하루 합계를 맞춰 보세요.</p>
+    <p class="source">기준 안내: 이 페이지의 계산식과 공개 법령·기관 안내 · <a href="/life-calculator/methodology/#principles">계산 기준·출처</a></p>
   </section>
 <!-- LC_ADSENSE_GUIDE_END -->
 </main>
