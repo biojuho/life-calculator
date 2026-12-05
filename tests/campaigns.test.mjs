@@ -86,7 +86,8 @@ test('네 랜딩: 추적 스크립트, car-lease·demolition 활성 및 미승�
     const h = read(`tools/${p.slug}/index.html`);
     assert.match(h, /js\/track\.js/, p.slug);
     assert.match(h, /js\/embed-mode\.js/, p.slug);
-    assert.match(h, /상담 연결 준비 중/, p.slug);
+    assert.match(h, /id="cta" hidden/, p.slug);
+    assert.doesNotMatch(h, /상담 연결 준비 중/, p.slug);
     assert.match(h, /disabled/, p.slug);
     assert.match(h, /data-cta-enabled="false"/, p.slug);
     assert.match(h, new RegExp(`data-promo-url="${p.promo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`), p.slug);
