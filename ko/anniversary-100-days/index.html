@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100일·1000일 기념일 계산기 (커플·아기 백일) — 생활계산서</title>
+<meta name="description" content="사귄 날이나 아기가 태어난 날을 넣으면 100일, 200일, 300일, 500일, 1000일과 1·2·3주년 날짜와 요일을 한 번에 보여 줍니다. 시작일을 1일째로 셉니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://biojuho.github.io/life-calculator/ko/anniversary-100-days/">
+<meta property="og:title" content="100일·1000일 기념일 계산기 (커플·아기 백일) — 생활계산서">
+<meta property="og:description" content="사귄 날이나 아기가 태어난 날을 넣으면 100일, 200일, 300일, 500일, 1000일과 1·2·3주년 날짜와 요일을 한 번에 보여 줍니다. 시작일을 1일째로 셉니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://biojuho.github.io/life-calculator/ko/anniversary-100-days/">
+<meta property="og:image" content="https://biojuho.github.io/life-calculator/assets/og/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/life-calculator/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/life-calculator/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"100일·1000일 기념일 계산기 (커플·아기 백일)","description":"사귄 날이나 아기가 태어난 날을 넣으면 100일, 200일, 300일, 500일, 1000일과 1·2·3주년 날짜와 요일을 한 번에 보여 줍니다. 시작일을 1일째로 셉니다.","url":"https://biojuho.github.io/life-calculator/ko/anniversary-100-days/","inLanguage":"ko","applicationCategory":"UtilityApplication","operatingSystem":"Web"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"생활계산서","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"KR 계산기","item":"https://biojuho.github.io/life-calculator/ko/"},{"@type":"ListItem","position":3,"name":"100일·1000일 기념일 계산기 (커플·아기 백일)","item":"https://biojuho.github.io/life-calculator/ko/anniversary-100-days/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"100일은 시작일에 100일을 더한 날인가요?","acceptedAnswer":{"@type":"Answer","text":"시작일을 1일째로 세는 관습에서는 99일을 더한 날이 100일입니다. 이 계산기는 그 방식을 씁니다."}},{"@type":"Question","name":"1000일은 몇 년쯤인가요?","acceptedAnswer":{"@type":"Answer","text":"약 2년 9개월입니다. 정확한 날짜는 시작일을 넣으면 나옵니다."}},{"@type":"Question","name":"음력 기념일도 되나요?","acceptedAnswer":{"@type":"Answer","text":"양력 기준입니다. 음력 날짜는 한국천문연구원 음양력 변환으로 확인하세요."}}]}</script>
+<script src="/life-calculator/js/track.js" defer></script>
+<script src="/life-calculator/js/share.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
+<style>
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fld input,.fld select{padding:10px 12px;border:1px solid #d7d0c3;border-radius:8px;font-size:16px;background:#fff}
+.pseo-box{background:#fff;border:1px solid #e6dfd1;border-radius:14px;padding:22px;margin:18px 0}
+.out-box{background:#f8f5ee;border-left:4px solid #2b5b4e;padding:16px;border-radius:10px;margin-top:16px}
+.big{font-size:28px;font-weight:700;margin:4px 0;color:#1d3f35}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;border:1px solid #2b5b4e;color:#2b5b4e;font-weight:600;margin-right:8px;margin-top:8px;cursor:pointer}
+.btn.primary{background:#2b5b4e;color:#fff}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap hbar">
+    <a class="brand" href="/life-calculator/ko/">
+      <span class="seal">計</span>
+      <span><strong>생활계산서</strong><small>바로 쓰는 생활 계산기</small></span>
+    </a>
+    <nav class="top">
+      <a href="/life-calculator/">Home</a>
+      <a href="/life-calculator/ko/">KR 계산기</a>
+      <a href="/life-calculator/methodology/">계산 기준</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" style="max-width:860px;margin:24px auto;padding:0 16px">
+  <nav class="crumbs" aria-label="이동 경로"><a href="/life-calculator/">생활계산서</a> › <a href="/life-calculator/ko/">KR 계산기</a> › 100일·1000일 기념일 계산기 (커플·아기 백일)</nav>
+  <h1>100일·200일·1000일 기념일 계산기</h1>
+  <p>커플 100일과 아기 백일은 시작한 날을 1일째로 세는 것이 일반적이라, 단순히 100일을 더하면 하루 늦어집니다. 시작일만 넣으면 주요 기념일과 오늘 기준 며칠째인지 함께 확인할 수 있습니다.</p>
+  <section class="pseo-box">
+    <form id="calcForm">
+<label class="fld"><span>시작일(사귄 날·태어난 날)</span><input id="a" type="date" value="2026-06-01"></label>
+      <button class="btn primary" type="submit">계산하기</button>
+    </form>
+    <div id="out" class="out-box" aria-live="polite"></div>
+  </section>
+  <section class="pseo-box guide">
+    <h2>기념일 날짜 세는 방법</h2>
+    <p>시작일을 1일째로 세면 N일째 날짜는 시작일 + (N − 1)일입니다. 그래서 6월 1일에 시작했다면 100일째는 9월 8일입니다. 주년은 같은 월·일로 계산하고, 2월 29일에 시작한 경우 윤년이 아닌 해는 2월 28일로 맞춥니다. 오늘이 며칠째인지는 기기의 오늘 날짜로 계산합니다.</p>
+    <h3>아기 백일과 돌</h3>
+    <p>아기 백일도 태어난 날을 1일째로 세는 방식이 널리 쓰입니다. 돌은 태어난 지 1년이 되는 날로 1주년과 같습니다. 집안이나 지역에 따라 음력으로 챙기는 경우가 있는데, 이 계산기는 양력 기준입니다.</p>
+    <p class="source">근거: <a href="https://www.law.go.kr/법령/민법/제157조" rel="noopener" target="_blank">민법 제157조(기간의 기산점, 참고)</a> · 확인일 2026-12-05 · <a href="/life-calculator/methodology/">계산 기준·출처</a></p>
+  </section>
+  <section class="pseo-box">
+    <h2>함께 쓰는 계산기</h2>
+    <ul class="steps">
+      <li><a href="/life-calculator/ko/date-add-subtract/">날짜 더하기·빼기 계산기</a></li>
+      <li><a href="/life-calculator/ko/pregnancy-due-date/">출산 예정일 계산기</a></li>
+      <li><a href="/life-calculator/ko/korean-legal-age/">만 나이 계산기</a></li>
+    </ul>
+  </section>
+  <section class="pseo-box">
+    <h2>자주 묻는 질문</h2>
+    <details open><summary><strong>100일은 시작일에 100일을 더한 날인가요?</strong></summary><p>시작일을 1일째로 세는 관습에서는 99일을 더한 날이 100일입니다. 이 계산기는 그 방식을 씁니다.</p></details>
+    <details><summary><strong>1000일은 몇 년쯤인가요?</strong></summary><p>약 2년 9개월입니다. 정확한 날짜는 시작일을 넣으면 나옵니다.</p></details>
+    <details><summary><strong>음력 기념일도 되나요?</strong></summary><p>양력 기준입니다. 음력 날짜는 한국천문연구원 음양력 변환으로 확인하세요.</p></details>
+  </section>
+  <p class="fine">계산 결과는 참고용입니다. 입력값은 서버로 보내지 않고 이 기기 브라우저에서만 계산합니다.</p>
+</main>
+<footer class="site"><div class="wrap"><p><strong>생활계산서</strong> · <a href="/life-calculator/about/">운영자 소개</a> · <a href="/life-calculator/privacy/">Privacy</a> · <a href="/life-calculator/disclosure/">Disclosure</a></p></div></footer>
+<script src="/life-calculator/js/calc-r2.js"></script>
+<script>
+const C = (typeof CALCR2 !== 'undefined') ? CALCR2 : globalThis.CALCR2;
+const v = (id) => document.getElementById(id).value;
+const won = (x) => Math.round(x).toLocaleString('ko-KR') + '원';
+function calc(){
+const a=v('a'); const t=new Date(); const today=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+const list=C.anniversaries(a); const nth=C.diffDays(a,today)+1; const next=list.find(x=>x.date>=today);
+return {big:(nth>0?nth+'일째':'D-'+(1-nth)),sub:list.map(x=>x.label+' '+x.date+'('+C.weekday(x.date)+')').join(' · '),
+verdict:next?('다음 기념일은 '+next.label+', '+next.date+'('+C.weekday(next.date)+')입니다.'):'표의 기념일이 모두 지났습니다.'};
+}
+function render(e){
+  if(e) e.preventDefault();
+  const r = calc();
+  document.getElementById('out').innerHTML = '<p class="big">'+r.big+'</p><p class="sub">'+r.sub+'</p><p><strong>'+r.verdict+'</strong></p>';
+}
+document.getElementById('calcForm').addEventListener('submit', render);
+render();
+</script>
+</body>
+</html>
