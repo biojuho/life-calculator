@@ -17,7 +17,7 @@
       nextSlug: 'loan',
       nextLabel: '할부 금리·이자 함께 계산하기 →',
       bridgeUrl: 'https://biojuho.github.io/joolife-go/go/autolease/',
-      bridgeLabel: '내 조건으로 장기렌트·리스 무료 비교하기 →'
+      bridgeLabel: '내 조건으로 장기렌트·리스 비교하기 →'
     },
     'internet': {
       title: '인터넷 약정·현금 지원금 10초 체크',
@@ -68,7 +68,7 @@
       nextSlug: 'area',
       nextLabel: '평수·제곱미터 환산하기 →',
       bridgeUrl: 'https://albarich.com/pt/FKNex47fnx',
-      bridgeLabel: '포장이사 24번가 무료 비교견적 확인하기 (광고) →'
+      bridgeLabel: '포장이사 24번가 비교견적 확인하기 (광고) →'
     },
     'salary': {
       title: '연봉·세금 환급 가능성 빠른 체크',
@@ -277,7 +277,7 @@
         ${isDaangn ? '<span>✓ 당근 이웃 맞춤 비교</span>' : ''}
         <span>✓ 2026 공시 요율</span>
         <span>✓ 개인정보 미저장</span>
-        <span>✓ 10초 무료 진단</span>
+        <span>✓ 10초 진단</span>
       </div>
       <h3>${cfg.title}</h3>
       ${cfg.lossBadge ? `<div class="lc-loss-badge">⚠ ${cfg.lossBadge}</div>` : ''}
