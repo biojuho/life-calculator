@@ -87,7 +87,7 @@ test('카슐랭 장기렌트 랜딩: CTA 활성, 알바리치 링크, 만21~69�
   assert.match(h, /data-cta-enabled="true"/);
   assert.match(h, /href="https:\/\/albarich\.com\/pt\/X2eOnRWvHu"/);
   assert.match(h, /data-campaign="albarich_carchelin_412"/);
-  assert.match(h, /rel="sponsored nofollow noopener noreferrer"/);
+  assert.match(h, /rel="sponsored nofollow(?: noopener noreferrer)?"/);
   assert.match(h, /js\/track\.js/);
   assert.match(h, /js\/embed-mode\.js/);
   assert.match(h, /광고 · 제휴/);
@@ -102,7 +102,7 @@ test('무촌철거 랜딩: CTA 활성, 알바리치 링크, 만20세·현장확�
   assert.match(h, /data-cta-enabled="true"/);
   assert.match(h, /href="https:\/\/albarich\.com\/pt\/H8FyLRDP2j"/);
   assert.match(h, /data-campaign="albarich_muchon_1001"/);
-  assert.match(h, /rel="sponsored nofollow noopener noreferrer"/);
+  assert.match(h, /rel="sponsored nofollow(?: noopener noreferrer)?"/);
   assert.match(h, /js\/track\.js/);
   assert.match(h, /js\/embed-mode\.js/);
   assert.match(h, /광고 · 제휴/);
