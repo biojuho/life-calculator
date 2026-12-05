@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>시급·주휴수당 포함 월급 계산기 — 생활계산서</title>
-<meta name="description" content="2026년 기준 시급과 주 근무시간으로 주휴수당 포함 월급을 계산합니다.">
+<meta name="description" content="시급과 주 근무시간으로 주휴수당을 더한 주급을 구하고 한 달 평균 4.345주를 곱해 세전·세후 월급을 계산합니다. 2026년 최저시급 10,320원 기본값.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://biojuho.github.io/life-calculator/ko/hourly-to-monthly-wage/">
 <link rel="alternate" hreflang="ko" href="https://biojuho.github.io/life-calculator/ko/hourly-to-monthly-wage/">
 <link rel="alternate" hreflang="x-default" href="https://biojuho.github.io/life-calculator/en/">
 <meta property="og:title" content="시급·주휴수당 포함 월급 계산기">
-<meta property="og:description" content="2026년 기준 시급과 주 근무시간으로 주휴수당 포함 월급을 계산합니다.">
+<meta property="og:description" content="시급과 주 근무시간으로 주휴수당을 더한 주급을 구하고 한 달 평균 4.345주를 곱해 세전·세후 월급을 계산합니다. 2026년 최저시급 10,320원 기본값.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://biojuho.github.io/life-calculator/ko/hourly-to-monthly-wage/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/life-calculator/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/life-calculator/css/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "시급·주휴수당 포함 월급 계산기", "url": "https://biojuho.github.io/life-calculator/ko/hourly-to-monthly-wage/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "시급·주휴수당 포함 월급 계산기 결과는 실제 고지서·세무서와 같나요?", "acceptedAnswer": {"@type": "Answer", "text": "입력하신 조건 기반 참고용 계산이며 실제 세율·우대조건에 따라 달라질 수 있습니다."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://biojuho.github.io/life-calculator/"}, {"@type": "ListItem", "position": 2, "name": "시급·주휴수당 포함 월급 계산기", "item": "https://biojuho.github.io/life-calculator/ko/hourly-to-monthly-wage/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"시급·주휴수당 포함 월급 계산기","url":"https://biojuho.github.io/life-calculator/ko/hourly-to-monthly-wage/","applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"주 14시간 일하면 주휴수당이 없나요?","acceptedAnswer":{"@type":"Answer","text":"1주 소정근로시간이 15시간 미만이면 주휴수당 지급 대상이 아닙니다. 계산기에서도 15시간 미만은 주휴시간을 0으로 처리합니다."}},{"@type":"Question","name":"209시간 월급과 결과가 조금 달라요.","acceptedAnswer":{"@type":"Answer","text":"209시간은 주 40시간 기준 월 소정근로시간을 반올림한 값이고, 이 계산기는 4.345주를 그대로 곱해 약간 차이가 날 수 있습니다."}},{"@type":"Question","name":"4대보험 가입자는 공제율을 얼마로 넣나요?","acceptedAnswer":{"@type":"Answer","text":"근로자 부담분 4대보험이 9%대이고 여기에 소득세가 더해집니다. 정확한 금액은 급여명세서의 공제 합계를 세전 월급으로 나눠 넣으세요."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"시급·주휴수당 포함 월급 계산기","item":"https://biojuho.github.io/life-calculator/ko/hourly-to-monthly-wage/"}]}]}</script>
 <script src="/life-calculator/js/track.js" defer></script>
 <script src="/life-calculator/js/share.js" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
@@ -63,8 +63,10 @@
     <div><a class="btn primary" href="/life-calculator/">17종 핵심 계산기 홈</a> <a class="btn" href="/life-calculator/ko/">한국어 상세 계산기 전체 보기</a></div>
   </section>
   <section class="pseo-box">
-    <h2>FAQ</h2>
-    <details open><summary><strong>시급·주휴수당 포함 월급 계산기 결과는 실제 고지서·세무서와 같나요?</strong></summary><p>입력하신 조건 기반 참고용 계산이며 실제 세율·우대조건에 따라 달라질 수 있습니다.</p></details>
+    <h2>자주 묻는 질문</h2>
+    <details open><summary><strong>주 14시간 일하면 주휴수당이 없나요?</strong></summary><p>1주 소정근로시간이 15시간 미만이면 주휴수당 지급 대상이 아닙니다. 계산기에서도 15시간 미만은 주휴시간을 0으로 처리합니다.</p></details>
+    <details><summary><strong>209시간 월급과 결과가 조금 달라요.</strong></summary><p>209시간은 주 40시간 기준 월 소정근로시간을 반올림한 값이고, 이 계산기는 4.345주를 그대로 곱해 약간 차이가 날 수 있습니다.</p></details>
+    <details><summary><strong>4대보험 가입자는 공제율을 얼마로 넣나요?</strong></summary><p>근로자 부담분 4대보험이 9%대이고 여기에 소득세가 더해집니다. 정확한 금액은 급여명세서의 공제 합계를 세전 월급으로 나눠 넣으세요.</p></details>
   </section>
   <section class="pseo-box">
     <h3>함께 많이 쓰는 계산기</h3>
@@ -75,18 +77,14 @@
 
 <!-- LC_ADSENSE_GUIDE_START -->
   <section class="pseo-box guide" id="lc-editorial-guide">
-    <h2>시급·주휴수당 포함 월급 계산기 계산 기준 및 활용 가이드</h2>
-    <p>이 계산기는 <strong>시급·주휴수당 포함 월급 계산기</strong> 조건을 빠르게 비교해 합리적인 의사결정을 돕기 위해 제작되었습니다. 2026년 고용노동부 고시 최저시급은 10,320원이며, 1주 40시간 근무에 주휴수당 8시간을 더한 월 환산 209시간 기준 세전 월급은 2,156,880원입니다. 주 15시간 이상 개근 시 주휴수당(주 소정근로시간 ÷ 5 × 시급)이 발생하며, 결과 카드 공유 버튼으로 동료나 급여 담당자와 계산 기준을 간편하게 맞춰 볼 수 있습니다.</p>
-    <h3>입력 전 체크리스트 3단계</h3>
-    <ol class="steps">
-      <li><strong>기준일·단위 통일:</strong> 원 단위·개월 수·세전/세후 구분을 계약서나 급여명세서와 동일하게 맞춥니다.</li>
-      <li><strong>부대 비용 포함:</strong> 수수료·세금·옵션 차액을 함께 넣어 실제 총지출이나 순수령액 기준으로 확인합니다.</li>
-      <li><strong>경계값 비교:</strong> 기준치 앞뒤 두 가지 조건을 연속 입력해 유리한 구간을 기록해 두세요.</li>
-    </ol>
-    <h3>자주 묻는 질문</h3>
-    <p><strong>Q1. 계산 결과는 공식 기관 안내와 같나요?</strong><br>입력값 기반 참고용 시뮬레이션이며 개별 감면·우대 조건에 따라 차이가 날 수 있어 실제 계약·고지서 안내가 우선합니다.</p>
-    <p><strong>Q2. 입력한 금액이나 개인정보가 저장되나요?</strong><br>모든 수식은 브라우저 내부 JavaScript로만 실행되며 개인 식별 정보나 입력 수치를 서버에 저장하지 않습니다.</p>
-    <p class="source">기준 안내: 2026년 공개 법정 요율 및 생활계산서 산식 · <a href="/life-calculator/methodology/#principles">계산 기준·출처</a></p>
+    <h2>시급·주휴수당 포함 월급 계산기 계산 방법</h2>
+    <p>주 15시간 이상 일하면 주휴수당이 생기며, 이 계산기는 주휴시간을 주 근무시간 ÷ 5로 잡습니다(주 40시간이면 8시간). 주급은 (주 근무시간 + 주휴시간) × 시급이고, 월급은 주급 × 4.345주입니다. 4.345는 365일 ÷ 7일 ÷ 12개월로 구한 한 달 평균 주수입니다. 세후 금액은 입력한 공제율을 뺀 값이라 3.3% 사업소득 처리인지, 4대보험 가입 근로자인지에 따라 공제율을 바꿔 넣어야 합니다.</p>
+    <h3>입력칸 기본값으로 계산한 예시</h3>
+    <table class="kv"><tbody><tr><th scope="row">시급(원)</th><td>10,320</td></tr><tr><th scope="row">주 근무시간</th><td>40</td></tr><tr><th scope="row">세금공제(%)</th><td>3.3</td></tr><tr><th scope="row">결과</th><td><strong>2,081,312원</strong></td></tr><tr><th scope="row">세부</th><td>세전 월급 2,152,339원 (주휴 포함)</td></tr></tbody></table>
+    <p class="note">위 숫자는 입력칸에 미리 넣어 둔 값을 이 페이지 계산식에 그대로 넣은 결과이며, 특정인의 실제 사례가 아닙니다.</p>
+    <h3>결과를 볼 때 확인할 점</h3>
+    <p>2026년 최저시급은 10,320원이며 주 40시간 기준 월 209시간으로 계산한 월 환산액은 2,156,880원입니다. 4대보험 가입 근로자는 국민연금, 건강보험, 장기요양, 고용보험과 근로소득세가 빠지므로 3.3%보다 공제가 커질 수 있습니다. 주휴수당은 소정근로일을 개근해야 생기니 결근이 있던 주는 빼고 보세요.</p>
+    <p class="source">기준 안내: 이 페이지의 계산식과 공개 법령·기관 안내 · <a href="/life-calculator/methodology/#principles">계산 기준·출처</a></p>
   </section>
 <!-- LC_ADSENSE_GUIDE_END -->
 </main>

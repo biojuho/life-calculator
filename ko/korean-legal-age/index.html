@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>만 나이·연 나이·띠 자동 계산기 — 생활계산서</title>
-<meta name="description" content="생년월일과 기준일로 법정 만 나이, 연 나이(병역법·청소년보호법 기준), 12간지 띠를 한 번에 계산합니다.">
+<meta name="description" content="생년월일을 넣으면 오늘 날짜 기준 만 나이, 연 나이, 띠를 계산합니다. 2023년 6월부터 법령·계약의 나이는 만 나이가 원칙입니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://biojuho.github.io/life-calculator/ko/korean-legal-age/">
 <meta property="og:title" content="만 나이·연 나이·띠 자동 계산기 — 생활계산서">
-<meta property="og:description" content="생년월일만으로 법정 만 나이, 연 나이, 12간지 띠를 즉시 계산하고 결과를 공유할 수 있습니다.">
+<meta property="og:description" content="생년월일을 넣으면 오늘 날짜 기준 만 나이, 연 나이, 띠를 계산합니다. 2023년 6월부터 법령·계약의 나이는 만 나이가 원칙입니다.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://biojuho.github.io/life-calculator/ko/korean-legal-age/">
@@ -28,6 +28,7 @@
 .btn{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;border:1px solid #2b5b4e;color:#2b5b4e;font-weight:600;margin-right:8px;margin-top:8px;cursor:pointer}
 .btn.primary{background:#2b5b4e;color:#fff}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"연 나이는 어디에 쓰이나요?","acceptedAnswer":{"@type":"Answer","text":"병역 의무 판단, 청소년보호법의 술·담배 구매 연령 같은 일부 법률이 연 나이를 씁니다."}},{"@type":"Question","name":"1월생인데 띠가 다르게 나와요.","acceptedAnswer":{"@type":"Answer","text":"띠는 원래 음력 설이나 입춘을 기준으로 바뀌어서, 설 전에 태어났다면 전년도 띠로 보는 경우가 많습니다. 계산기는 양력 연도 기준입니다."}},{"@type":"Question","name":"생일 당일에는 나이가 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"생일 당일부터 만 나이가 한 살 올라갑니다."}}]}</script>
 </head>
 <body>
 <header class="site">
@@ -64,6 +65,30 @@
       <li><a href="/life-calculator/ko/military-discharge-dday/">군 전역일·복무율 디데이 계산기</a> — 입대·전역 일정 연계 계산</li>
     </ul>
     <p class="source">기준 안내: 민법상 만 나이 산정 원칙 반영 · 입력 정보는 이 기기 브라우저에만 유지됩니다.</p>
+  </section>
+<!-- LC_ADSENSE_GUIDE_START -->
+  <section class="pseo-box guide" id="lc-method-guide">
+    <h2>만 나이·연 나이·띠 자동 계산기 계산 방법</h2>
+    <p>만 나이는 올해 연도 − 출생 연도로 구한 뒤 올해 생일이 아직 지나지 않았다면 1을 빼서 계산합니다. 연 나이는 생일과 관계없이 올해 연도 − 출생 연도입니다. 띠는 출생 연도를 12로 나눈 나머지로 정하며, 음력 설 전에 태어났다면 실제로는 전년도 띠인 경우가 있어 양력 연도 기준 결과와 다를 수 있습니다. 2023년 6월 28일부터 행정기본법과 민법 개정으로 법령, 계약, 공문서의 나이는 특별한 규정이 없으면 만 나이로 셉니다.</p>
+    <h3>결과를 볼 때 확인할 점</h3>
+    <p>병역법, 청소년보호법처럼 법에서 연 나이를 따로 정한 경우에는 연 나이가 쓰입니다. 결과는 기기의 오늘 날짜를 기준으로 계산하므로 휴대폰이나 컴퓨터의 날짜 설정이 맞는지 확인하세요.</p>
+    <p class="source">기준 안내: 이 페이지의 계산식과 공개 법령·기관 안내 · <a href="/life-calculator/methodology/#principles">계산 기준·출처</a></p>
+  </section>
+<!-- LC_ADSENSE_GUIDE_END -->
+  <section class="pseo-box">
+    <h2>검산 예시</h2>
+    <p>이 페이지는 기준 연도에서 출생 연도를 뺀 뒤, 기준 월일이 생일보다 이르면 만 나이에서 1을 뺍니다. 연 나이는 빼지 않습니다. 띠는 출생 연도를 12로 나눈 나머지로 고릅니다. 1995를 12로 나누면 나머지가 3이고, 페이지의 표에서 그 칸은 돼지띠입니다. 아래는 생일이 1995-05-15인 경우입니다.</p>
+    <table class="kv"><tbody>
+      <tr><th>기준일</th><td>만 나이</td><td>연 나이</td><td>화면 표시</td></tr>
+      <tr><th>2026-05-14</th><td>30세</td><td>31세</td><td>올해 생일 전</td></tr>
+      <tr><th>2026-05-15</th><td>31세</td><td>31세</td><td>올해 생일 지남</td></tr>
+      <tr><th>2026-05-16</th><td>31세</td><td>31세</td><td>올해 생일 지남</td></tr>
+    </tbody></table>
+    <p>생일 당일인 2026-05-15부터 만 나이가 30세에서 31세로 바뀌고, 연 나이는 31세로 같습니다. 2000-02-29생은 같은 표에서 용띠입니다. 윤년이 아닌 2025-02-28은 생일 전이라 만 24세, 연 25세이고, 2025-03-01은 생일 뒤로 보아 만 25세, 연 25세입니다. 윤년인 2024-02-29 당일은 만 24세, 연 24세입니다. 화면의 오늘 날짜가 바뀌면 결과도 바뀝니다.</p>
+    <h2>자주 묻는 질문</h2>
+    <details open><summary><strong>연 나이는 어디에 쓰이나요?</strong></summary><p>병역 의무 판단, 청소년보호법의 술·담배 구매 연령 같은 일부 법률이 연 나이를 씁니다.</p></details>
+    <details><summary><strong>1월생인데 띠가 다르게 나와요.</strong></summary><p>띠는 원래 음력 설이나 입춘을 기준으로 바뀌어서, 설 전에 태어났다면 전년도 띠로 보는 경우가 많습니다. 계산기는 양력 연도 기준입니다.</p></details>
+    <details><summary><strong>생일 당일에는 나이가 바뀌나요?</strong></summary><p>생일 당일부터 만 나이가 한 살 올라갑니다.</p></details>
   </section>
 </main>
 <footer class="site"><div class="wrap"><p><strong>생활계산서</strong> · <a href="/life-calculator/privacy/">Privacy</a> · <a href="/life-calculator/contact/">Contact</a> · <a href="/life-calculator/terms/">Terms</a> · <a href="/life-calculator/disclosure/">Disclosure</a></p></div></footer>

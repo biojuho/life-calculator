@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>기초대사량(BMR) · 일일 권장칼로리(TDEE) 계산기 — 생활계산서</title>
-<meta name="description" content="다이어트·근성장에 필요한 하루 유지 칼로리와 감량 목표 칼로리를 계산합니다.">
+<meta name="description" content="Mifflin-St Jeor 공식으로 기초대사량(BMR)을 구하고 활동계수를 곱해 하루 유지 칼로리(TDEE)와 400kcal 감량 목표치를 계산합니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://biojuho.github.io/life-calculator/ko/bmr-tdee-calorie/">
 <link rel="alternate" hreflang="ko" href="https://biojuho.github.io/life-calculator/ko/bmr-tdee-calorie/">
 <link rel="alternate" hreflang="x-default" href="https://biojuho.github.io/life-calculator/en/">
 <meta property="og:title" content="기초대사량(BMR) · 일일 권장칼로리(TDEE) 계산기">
-<meta property="og:description" content="다이어트·근성장에 필요한 하루 유지 칼로리와 감량 목표 칼로리를 계산합니다.">
+<meta property="og:description" content="Mifflin-St Jeor 공식으로 기초대사량(BMR)을 구하고 활동계수를 곱해 하루 유지 칼로리(TDEE)와 400kcal 감량 목표치를 계산합니다.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://biojuho.github.io/life-calculator/ko/bmr-tdee-calorie/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/life-calculator/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/life-calculator/css/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "기초대사량(BMR) · 일일 권장칼로리(TDEE) 계산기", "url": "https://biojuho.github.io/life-calculator/ko/bmr-tdee-calorie/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "기초대사량(BMR) · 일일 권장칼로리(TDEE) 계산기 결과는 실제 고지서·세무서와 같나요?", "acceptedAnswer": {"@type": "Answer", "text": "입력하신 조건 기반 참고용 계산이며 실제 세율·우대조건에 따라 달라질 수 있습니다."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://biojuho.github.io/life-calculator/"}, {"@type": "ListItem", "position": 2, "name": "기초대사량(BMR) · 일일 권장칼로리(TDEE) 계산기", "item": "https://biojuho.github.io/life-calculator/ko/bmr-tdee-calorie/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"기초대사량(BMR) · 일일 권장칼로리(TDEE) 계산기","url":"https://biojuho.github.io/life-calculator/ko/bmr-tdee-calorie/","applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"여성인데 결과를 그대로 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"현재 계산식은 남성 보정값을 쓰기 때문에 여성은 결과에서 약 166kcal를 빼서 보시면 공식 값과 같아집니다."}},{"@type":"Question","name":"활동계수는 무엇을 골라야 하나요?","acceptedAnswer":{"@type":"Answer","text":"운동 시간보다 하루 전체 움직임을 기준으로 고릅니다. 사무직이면서 주 2~3회 운동한다면 1.375 정도에서 시작하고 체중 변화를 보며 조정하는 방식이 무난합니다."}},{"@type":"Question","name":"하루 400kcal를 줄이면 얼마나 빠지나요?","acceptedAnswer":{"@type":"Answer","text":"지방 1kg을 약 7,700kcal로 보는 통상 계산에 따르면 400kcal씩 줄일 때 3주 가까이에 1kg 정도입니다. 초기에는 수분 변화가 섞여 더 빨리 빠지는 것처럼 보일 수 있습니다."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"기초대사량(BMR) · 일일 권장칼로리(TDEE) 계산기","item":"https://biojuho.github.io/life-calculator/ko/bmr-tdee-calorie/"}]}]}</script>
 <script src="/life-calculator/js/track.js" defer></script>
 <script src="/life-calculator/js/share.js" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
@@ -63,8 +63,10 @@
     <div><a class="btn primary" href="/life-calculator/">17종 핵심 계산기 홈</a> <a class="btn" href="/life-calculator/ko/">한국어 상세 계산기 전체 보기</a></div>
   </section>
   <section class="pseo-box">
-    <h2>FAQ</h2>
-    <details open><summary><strong>기초대사량(BMR) · 일일 권장칼로리(TDEE) 계산기 결과는 실제 고지서·세무서와 같나요?</strong></summary><p>입력하신 조건 기반 참고용 계산이며 실제 세율·우대조건에 따라 달라질 수 있습니다.</p></details>
+    <h2>자주 묻는 질문</h2>
+    <details open><summary><strong>여성인데 결과를 그대로 써도 되나요?</strong></summary><p>현재 계산식은 남성 보정값을 쓰기 때문에 여성은 결과에서 약 166kcal를 빼서 보시면 공식 값과 같아집니다.</p></details>
+    <details><summary><strong>활동계수는 무엇을 골라야 하나요?</strong></summary><p>운동 시간보다 하루 전체 움직임을 기준으로 고릅니다. 사무직이면서 주 2~3회 운동한다면 1.375 정도에서 시작하고 체중 변화를 보며 조정하는 방식이 무난합니다.</p></details>
+    <details><summary><strong>하루 400kcal를 줄이면 얼마나 빠지나요?</strong></summary><p>지방 1kg을 약 7,700kcal로 보는 통상 계산에 따르면 400kcal씩 줄일 때 3주 가까이에 1kg 정도입니다. 초기에는 수분 변화가 섞여 더 빨리 빠지는 것처럼 보일 수 있습니다.</p></details>
   </section>
   <section class="pseo-box">
     <h3>함께 많이 쓰는 계산기</h3>
@@ -75,18 +77,14 @@
 
 <!-- LC_ADSENSE_GUIDE_START -->
   <section class="pseo-box guide" id="lc-editorial-guide">
-    <h2>기초대사량(BMR) · 일일 권장칼로리(TDEE) 계산기 계산 기준 및 활용 가이드</h2>
-    <p>이 계산기는 <strong>기초대사량(BMR) · 일일 권장칼로리(TDEE) 계산기</strong> 조건을 빠르게 비교해 합리적인 의사결정을 돕기 위해 제작되었습니다. 생활·건강 지표 계산은 단발성 숫자보다 2~4주 간격의 변화 추이와 개인 컨디션을 함께 살펴보는 것이 정확합니다. 입력한 값은 사용자의 브라우저 기기 안에서만 즉시 연산되며 외부 서버로 전송·저장되지 않아 부담 없이 조건을 바꿔 가며 비교할 수 있습니다.</p>
-    <h3>입력 전 체크리스트 3단계</h3>
-    <ol class="steps">
-      <li><strong>기준일·단위 통일:</strong> 원 단위·개월 수·세전/세후 구분을 계약서나 급여명세서와 동일하게 맞춥니다.</li>
-      <li><strong>부대 비용 포함:</strong> 수수료·세금·옵션 차액을 함께 넣어 실제 총지출이나 순수령액 기준으로 확인합니다.</li>
-      <li><strong>경계값 비교:</strong> 기준치 앞뒤 두 가지 조건을 연속 입력해 유리한 구간을 기록해 두세요.</li>
-    </ol>
-    <h3>자주 묻는 질문</h3>
-    <p><strong>Q1. 계산 결과는 공식 기관 안내와 같나요?</strong><br>입력값 기반 참고용 시뮬레이션이며 개별 감면·우대 조건에 따라 차이가 날 수 있어 실제 계약·고지서 안내가 우선합니다.</p>
-    <p><strong>Q2. 입력한 금액이나 개인정보가 저장되나요?</strong><br>모든 수식은 브라우저 내부 JavaScript로만 실행되며 개인 식별 정보나 입력 수치를 서버에 저장하지 않습니다.</p>
-    <p class="source">기준 안내: 2026년 공개 법정 요율 및 생활계산서 산식 · <a href="/life-calculator/methodology/#principles">계산 기준·출처</a></p>
+    <h2>기초대사량(BMR) · 일일 권장칼로리(TDEE) 계산기 계산 방법</h2>
+    <p>기초대사량은 Mifflin-St Jeor 공식(10 × 체중kg + 6.25 × 키cm − 5 × 나이 + 5)으로 계산합니다. 현재 이 계산기는 나이 30세, 남성 보정값(+5)으로 고정돼 있습니다. 하루 유지 칼로리(TDEE)는 BMR에 활동계수를 곱한 값이며, 활동계수는 보통 거의 앉아서 생활하면 1.2, 주 1~3회 가벼운 운동은 1.375, 주 3~5회 운동은 1.55, 매일 강도 높은 운동은 1.725를 씁니다. 감량 목표는 TDEE에서 400kcal를 뺀 값으로 보여 줍니다.</p>
+    <h3>입력칸 기본값으로 계산한 예시</h3>
+    <table class="kv"><tbody><tr><th scope="row">키(cm)</th><td>170</td></tr><tr><th scope="row">몸무게(kg)</th><td>65</td></tr><tr><th scope="row">활동계수(1.2~1.7)</th><td>1.375</td></tr><tr><th scope="row">결과</th><td><strong>2155 kcal/일</strong></td></tr><tr><th scope="row">세부</th><td>기초대사량(BMR) 1568 kcal · 감량목표 1755 kcal</td></tr></tbody></table>
+    <p class="note">위 숫자는 입력칸에 미리 넣어 둔 값을 이 페이지 계산식에 그대로 넣은 결과이며, 특정인의 실제 사례가 아닙니다.</p>
+    <h3>결과를 볼 때 확인할 점</h3>
+    <p>여성은 같은 공식에서 +5 대신 −161을 쓰므로 이 결과보다 하루 166kcal 정도 낮게 잡아야 하고, 30세보다 나이가 많으면 10살마다 약 50kcal씩 줄어듭니다. 공식 값은 집단 평균에서 나온 추정치라 개인차가 있으니 2~3주 동안 체중 변화를 보며 섭취량을 조정하세요.</p>
+    <p class="source">기준 안내: 이 페이지의 계산식과 공개 법령·기관 안내 · <a href="/life-calculator/methodology/#principles">계산 기준·출처</a></p>
   </section>
 <!-- LC_ADSENSE_GUIDE_END -->
 </main>

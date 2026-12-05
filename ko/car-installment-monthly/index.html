@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>신차 할부 월 납입금 계산기 — 생활계산서</title>
-<meta name="description" content="선수금 제외 할부원금과 연이율·개월별 월 할부금을 계산합니다.">
+<meta name="description" content="차량가에서 선수금을 뺀 할부원금에 원리금균등 공식을 적용해 60개월 기준 월 납입금을 계산합니다. 금리 차이가 총이자에 주는 영향을 비교해 보세요.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://biojuho.github.io/life-calculator/ko/car-installment-monthly/">
 <link rel="alternate" hreflang="ko" href="https://biojuho.github.io/life-calculator/ko/car-installment-monthly/">
 <link rel="alternate" hreflang="x-default" href="https://biojuho.github.io/life-calculator/en/">
 <meta property="og:title" content="신차 할부 월 납입금 계산기">
-<meta property="og:description" content="선수금 제외 할부원금과 연이율·개월별 월 할부금을 계산합니다.">
+<meta property="og:description" content="차량가에서 선수금을 뺀 할부원금에 원리금균등 공식을 적용해 60개월 기준 월 납입금을 계산합니다. 금리 차이가 총이자에 주는 영향을 비교해 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://biojuho.github.io/life-calculator/ko/car-installment-monthly/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/life-calculator/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/life-calculator/css/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "신차 할부 월 납입금 계산기", "url": "https://biojuho.github.io/life-calculator/ko/car-installment-monthly/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "신차 할부 월 납입금 계산기 결과는 실제 고지서·세무서와 같나요?", "acceptedAnswer": {"@type": "Answer", "text": "입력하신 조건 기반 참고용 계산이며 실제 세율·우대조건에 따라 달라질 수 있습니다."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://biojuho.github.io/life-calculator/"}, {"@type": "ListItem", "position": 2, "name": "신차 할부 월 납입금 계산기", "item": "https://biojuho.github.io/life-calculator/ko/car-installment-monthly/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"신차 할부 월 납입금 계산기","url":"https://biojuho.github.io/life-calculator/ko/car-installment-monthly/","applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"36개월 할부는 계산할 수 없나요?","acceptedAnswer":{"@type":"Answer","text":"현재 계산식은 60개월로 고정돼 있습니다. 36개월 결과가 필요하면 신용대출 원리금균등 계산기에서 같은 원금과 금리, 36개월을 넣으면 같은 공식으로 계산됩니다."}},{"@type":"Question","name":"선수금을 많이 낼수록 항상 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"이자는 줄지만 그 돈을 다른 곳에 쓰거나 예금에 넣었을 때의 수익을 포기하는 셈입니다. 할부 금리가 예금 금리보다 높다면 선수금을 늘리는 쪽이 대체로 유리합니다."}},{"@type":"Question","name":"무이자 할부도 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"금리 칸에 0을 넣으면 할부원금을 60으로 나눈 금액이 나옵니다. 무이자 조건이라도 차량가 할인이 줄어드는지 함께 확인하세요."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"신차 할부 월 납입금 계산기","item":"https://biojuho.github.io/life-calculator/ko/car-installment-monthly/"}]}]}</script>
 <script src="/life-calculator/js/track.js" defer></script>
 <script src="/life-calculator/js/share.js" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
@@ -63,8 +63,10 @@
     <div><a class="btn primary" href="/life-calculator/">17종 핵심 계산기 홈</a> <a class="btn" href="/life-calculator/ko/">한국어 상세 계산기 전체 보기</a></div>
   </section>
   <section class="pseo-box">
-    <h2>FAQ</h2>
-    <details open><summary><strong>신차 할부 월 납입금 계산기 결과는 실제 고지서·세무서와 같나요?</strong></summary><p>입력하신 조건 기반 참고용 계산이며 실제 세율·우대조건에 따라 달라질 수 있습니다.</p></details>
+    <h2>자주 묻는 질문</h2>
+    <details open><summary><strong>36개월 할부는 계산할 수 없나요?</strong></summary><p>현재 계산식은 60개월로 고정돼 있습니다. 36개월 결과가 필요하면 신용대출 원리금균등 계산기에서 같은 원금과 금리, 36개월을 넣으면 같은 공식으로 계산됩니다.</p></details>
+    <details><summary><strong>선수금을 많이 낼수록 항상 유리한가요?</strong></summary><p>이자는 줄지만 그 돈을 다른 곳에 쓰거나 예금에 넣었을 때의 수익을 포기하는 셈입니다. 할부 금리가 예금 금리보다 높다면 선수금을 늘리는 쪽이 대체로 유리합니다.</p></details>
+    <details><summary><strong>무이자 할부도 계산되나요?</strong></summary><p>금리 칸에 0을 넣으면 할부원금을 60으로 나눈 금액이 나옵니다. 무이자 조건이라도 차량가 할인이 줄어드는지 함께 확인하세요.</p></details>
   </section>
   <section class="pseo-box">
     <h3>함께 많이 쓰는 계산기</h3>
@@ -75,18 +77,14 @@
 
 <!-- LC_ADSENSE_GUIDE_START -->
   <section class="pseo-box guide" id="lc-editorial-guide">
-    <h2>신차 할부 월 납입금 계산기 계산 기준 및 활용 가이드</h2>
-    <p>이 계산기는 <strong>신차 할부 월 납입금 계산기</strong> 조건을 빠르게 비교해 합리적인 의사결정을 돕기 위해 제작되었습니다. 정기 구독·렌탈·차량·통신 고정비는 월 납입액만 보면 작아 보이지만 36~60개월 의무기간 합산 총비용으로 비교하면 차이가 큽니다. 기존 약정 잔여 위약금과 제휴 조건을 한 화면에서 빼 본 뒤 총지출이 실제로 줄어드는지 확인하고 결정하시기 바랍니다.</p>
-    <h3>입력 전 체크리스트 3단계</h3>
-    <ol class="steps">
-      <li><strong>기준일·단위 통일:</strong> 원 단위·개월 수·세전/세후 구분을 계약서나 급여명세서와 동일하게 맞춥니다.</li>
-      <li><strong>부대 비용 포함:</strong> 수수료·세금·옵션 차액을 함께 넣어 실제 총지출이나 순수령액 기준으로 확인합니다.</li>
-      <li><strong>경계값 비교:</strong> 기준치 앞뒤 두 가지 조건을 연속 입력해 유리한 구간을 기록해 두세요.</li>
-    </ol>
-    <h3>자주 묻는 질문</h3>
-    <p><strong>Q1. 계산 결과는 공식 기관 안내와 같나요?</strong><br>입력값 기반 참고용 시뮬레이션이며 개별 감면·우대 조건에 따라 차이가 날 수 있어 실제 계약·고지서 안내가 우선합니다.</p>
-    <p><strong>Q2. 입력한 금액이나 개인정보가 저장되나요?</strong><br>모든 수식은 브라우저 내부 JavaScript로만 실행되며 개인 식별 정보나 입력 수치를 서버에 저장하지 않습니다.</p>
-    <p class="source">기준 안내: 2026년 공개 법정 요율 및 생활계산서 산식 · <a href="/life-calculator/methodology/#principles">계산 기준·출처</a></p>
+    <h2>신차 할부 월 납입금 계산기 계산 방법</h2>
+    <p>할부원금은 차량가 − 선수금입니다. 월 납입금은 원리금균등상환 공식 P × r × (1+r)^n ÷ ((1+r)^n − 1)로 구하며, P는 할부원금, r은 연 금리를 12로 나눈 월 금리, n은 할부 개월 수입니다. 현재 계산기는 할부 기간을 60개월로 고정해 계산합니다. 같은 차량가라도 선수금을 늘리면 원금과 이자가 함께 줄고, 금리 1%p 차이는 60개월 동안 누적돼 총이자에서 꽤 큰 차이를 만듭니다.</p>
+    <h3>입력칸 기본값으로 계산한 예시</h3>
+    <table class="kv"><tbody><tr><th scope="row">차량가(만원)</th><td>3,500</td></tr><tr><th scope="row">선수금(만원)</th><td>1,000</td></tr><tr><th scope="row">할부금리(%)</th><td>5.8</td></tr><tr><th scope="row">결과</th><td><strong>480,999원/월</strong></td></tr><tr><th scope="row">세부</th><td>할부원금 25,000,000원 · 60개월 기준</td></tr></tbody></table>
+    <p class="note">위 숫자는 입력칸에 미리 넣어 둔 값을 이 페이지 계산식에 그대로 넣은 결과이며, 특정인의 실제 사례가 아닙니다.</p>
+    <h3>결과를 볼 때 확인할 점</h3>
+    <p>차량가에는 옵션, 탁송료가 들어간 실구매가를 넣고 취득세(승용차 7%), 공채, 보험료처럼 할부에 포함되지 않는 초기 비용은 따로 준비해야 합니다. 캐피탈 상품은 금리 외에 취급 수수료나 중도상환수수료가 붙을 수 있으니 견적서의 총 상환액과 맞춰 보세요.</p>
+    <p class="source">기준 안내: 이 페이지의 계산식과 공개 법령·기관 안내 · <a href="/life-calculator/methodology/#principles">계산 기준·출처</a></p>
   </section>
 <!-- LC_ADSENSE_GUIDE_END -->
 </main>
