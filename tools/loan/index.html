@@ -103,6 +103,35 @@
     <div class="out" id="out" hidden></div>
     <p class="note" id="note"></p>
     <p class="source" id="source"></p>
+
+    <section class="explain" id="how">
+      <h2 class="faq-h">계산 방법</h2>
+      <p>이 페이지의 계산식은 월 단위 상환 모형입니다. 월 이자율 r은 연이율을 12로 나눈 값입니다. 특정 법령이 모든 대출의 이자 일수를 이 식으로 정하지는 않습니다. 은행 약정의 일수 계산, 중도상환 수수료, 우대금리는 넣지 않습니다.</p>
+      <ul class="formula">
+        <li>원리금균등: 매월 납입 M = P × r × (1+r)^n ÷ ((1+r)^n − 1). P는 원금, n은 개월 수입니다. r이 0이면 M = P ÷ n.</li>
+        <li>매월 이자 = 직전 잔액 × r, 매월 원금 = 그달 납입 − 이자. 마지막 달은 남은 잔액을 원금으로 맞춥니다.</li>
+        <li>원금균등: 매월 원금 = P ÷ n, 그달 이자 = 잔액 × r, 납입 = 원금 + 이자.</li>
+      </ul>
+      <p>화면의 원 단위는 소수 첫째 자리에서 반올림한 표시입니다. 합계를 다시 더하면 반올림 때문에 1원 다를 수 있습니다.</p>
+      <h2 class="faq-h">검산 예시</h2>
+      <p>예를 들어 원금 10,000,000원, 연이율 5%, 12개월, 원금균등이면 매월 원금은 833,333.33…원이고 첫 달 이자는 10,000,000 × 0.05 ÷ 12 = 41,666.66…원입니다. 첫 달 납입을 반올림하면 875,000원입니다. 이자 합계를 반올림하면 270,833원입니다.</p>
+      <table class="kv"><tbody>
+        <tr><th>조건</th><td>원금 1,000만 원, 연 5%, 12개월, 원금균등</td></tr>
+        <tr><th>월 이자율</th><td>0.05 ÷ 12</td></tr>
+        <tr><th>첫 달 납입</th><td>875,000원 (화면 반올림)</td></tr>
+        <tr><th>마지막 달 납입</th><td>836,806원 (화면 반올림)</td></tr>
+        <tr><th>이자 합계</th><td>270,833원 (화면 반올림)</td></tr>
+      </tbody></table>
+      <p>같은 조건의 원리금균등 첫 달 납입은 856,074.82…원을 반올림한 856,075원입니다. 이 5%와 12개월은 식을 검산하려는 가상 숫자이며 상품 금리가 아닙니다. 입력칸의 초기값(1억 원, 3.5%, 30년)도 같은 식의 다른 예시일 뿐 권유 금리가 아닙니다.</p>
+      <h2 class="faq-h">결과를 읽는 법과 한계</h2>
+      <p>원리금균등은 매달 납입 합계가 거의 같고, 원금균등은 앞달이 더 큽니다. 이자 합계를 원금으로 나눈 비율은 이 모형의 이자 비중입니다. 거치, 변동금리, 일수 계산(여신 관행), 중도상환 수수료는 반영하지 않습니다. 대출 약정과 금융회사 상환 스케줄이 우선합니다.</p>
+      <h2 class="faq-h">자주 묻는 질문</h2>
+      <details><summary>월 이자율은 왜 연이율을 12로 나누나요?</summary><p>이 페이지가 쓰는 월 복리 모형입니다. 실제 상품은 한 달의 날 수나 약정 회차일로 이자를 계산할 수 있어 금액이 달라집니다.</p></details>
+      <details><summary>원리금균등과 원금균등 중 이자가 적은 쪽은?</summary><p>같은 원금, 같은 이율, 같은 개월이면 원금균등의 이자 합계가 더 작습니다. 대신 첫 달 납입이 더 큽니다. 위 검산의 원금균등 이자 합계는 270,833원입니다.</p></details>
+      <details><summary>이 금리를 받으면 대출이 되나요?</summary><p>아닙니다. 이율은 이용자가 넣는 값입니다. 이 페이지는 금융 상품을 권하거나 한도를 계산하지 않습니다.</p></details>
+      <p class="source">기준일 2026-12-05. 출처: 이 페이지의 계산식(월 이자율 = 연이율 ÷ 12). 약정 이자 계산은 대출 계약이 우선합니다.</p>
+    </section>
+
   </article>
   <aside>
     <div class="box">
@@ -114,9 +143,9 @@
 
 <footer class="site"><div class="wrap">
   <p><strong>생활계산서</strong> · 계산 결과는 참고용입니다. 고지서, 홈택스, 근로계약, 대출 약정과 다를 수 있습니다.</p>
-  <p class="fine">2026년 공개 요율을 반영했습니다. 요율이 바뀌면 고지서나 공식 안내가 우선합니다. 개인정보는 서버에 보내지 않고 브라우저에서만 계산합니다. 개인을 식별하지 않는 방문 통계(페이지 조회·계산 실행·버튼 클릭 수)만 수집하며, 쿠키·IP·입력값은 저장하지 않습니다.</p>
+  <p class="fine">2026년 공개 요율을 반영했습니다. 요율이 바뀌면 고지서나 공식 안내가 우선합니다. 계산에 넣는 값은 서버로 보내지 않고 브라우저에서만 계산합니다. 사이트 자체 방문 통계는 쿠키를 쓰지 않습니다. Google 등 제3자 공급업체는 광고 쿠키를 사용할 수 있으며, 맞춤 광고는 Google 광고 설정에서 끌 수 있습니다.</p>
   <p class="fine foot-disclosure">일부 계산기의 상담 버튼은 광고(제휴) 링크입니다. 버튼을 통해 상담을 신청하면 운영자(쥬라프)는 제휴 수수료를 제공받으며, 계산식과 계산 결과는 제휴 여부와 관계없이 같습니다.</p>
-  <nav class="foot-links" aria-label="사이트 정보"><a href="/life-calculator/about/">운영자 정보</a><a href="/life-calculator/methodology/">계산 기준·출처</a><a href="/life-calculator/privacy/">개인정보처리방침</a><a href="/life-calculator/disclosure/">광고·제휴 안내</a></nav>
+  <nav class="foot-links" aria-label="사이트 정보"><a href="/life-calculator/about/">운영자 정보</a><a href="/life-calculator/methodology/">계산 기준·출처</a><a href="/life-calculator/privacy/">개인정보처리방침</a><a href="/life-calculator/contact/">문의</a><a href="/life-calculator/terms/">이용약관</a><a href="/life-calculator/disclosure/">광고·제휴 안내</a></nav>
   <p class="fine">운영: 쥬라프 (개인사업자 266-31-02086) · 문의 <a href="mailto:biojuho@gmail.com">biojuho@gmail.com</a> · GitHub Pages로 배포하는 정적 사이트입니다.</p>
 </div></footer>
 <script>

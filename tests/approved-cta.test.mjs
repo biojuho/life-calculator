@@ -146,7 +146,8 @@ test('홈·sitemap·위젯·평수 안내 박스에 두 계산기 연결, 미승
   for (const [slug, url] of off) {
     const h = read(`tools/${slug}/index.html`);
     assert.match(h, /data-cta-enabled="false"/, slug);
-    assert.match(h, /상담 연결 준비 중/, slug);
+    assert.match(h, /id="cta" hidden/, slug);
+    assert.doesNotMatch(h, /상담 연결 준비 중/, slug);
     assert.doesNotMatch(h, new RegExp(`href=["']${url.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&')}`), slug);
   }
 });
