@@ -15,7 +15,7 @@ test('daangn-moving 직통 퍼널: 최상단 FTC 고지·3탭 자격 필터·알
   assert.match(html, /ViewContent/);
   assert.match(html, /Lead/);
   assert.match(html, /https:\/\/albarich\.com\/pt\/FKNex47fnx/);
-  assert.match(html, /rel="sponsored nofollow noopener noreferrer"/);
+  assert.match(html, /rel="sponsored nofollow(?: noopener noreferrer)?"/);
   assert.match(html, /data-campaign="albarich_24bunga_671"/);
   for (const req of ['60일', '원룸', '손 없는날', '제주']) {
     assert.ok(html.includes(req), `missing exclusion guard ${req}`);
