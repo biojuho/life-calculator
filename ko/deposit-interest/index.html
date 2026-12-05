@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예금 이자 계산기 (단리·월복리, 세후) — 생활계산서</title>
+<meta name="description" content="맡길 금액, 연 이율, 기간을 넣으면 정기예금 단리와 월복리 이자, 이자소득세 15.4%를 뺀 세후 만기 금액을 나란히 계산합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://biojuho.github.io/life-calculator/ko/deposit-interest/">
+<meta property="og:title" content="예금 이자 계산기 (단리·월복리, 세후) — 생활계산서">
+<meta property="og:description" content="맡길 금액, 연 이율, 기간을 넣으면 정기예금 단리와 월복리 이자, 이자소득세 15.4%를 뺀 세후 만기 금액을 나란히 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://biojuho.github.io/life-calculator/ko/deposit-interest/">
+<meta property="og:image" content="https://biojuho.github.io/life-calculator/assets/og/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/life-calculator/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/life-calculator/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"예금 이자 계산기 (단리·월복리, 세후)","description":"맡길 금액, 연 이율, 기간을 넣으면 정기예금 단리와 월복리 이자, 이자소득세 15.4%를 뺀 세후 만기 금액을 나란히 계산합니다.","url":"https://biojuho.github.io/life-calculator/ko/deposit-interest/","inLanguage":"ko","applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"생활계산서","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"KR 계산기","item":"https://biojuho.github.io/life-calculator/ko/"},{"@type":"ListItem","position":3,"name":"예금 이자 계산기 (단리·월복리, 세후)","item":"https://biojuho.github.io/life-calculator/ko/deposit-interest/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"단리와 월복리 중 어느 쪽이 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"같은 연 이율이면 월복리가 조금 더 많습니다. 다만 상품마다 금리가 달라서 세후 만기 금액으로 비교하는 것이 정확합니다."}},{"@type":"Question","name":"세금우대나 비과세는 어떻게 넣나요?","acceptedAnswer":{"@type":"Answer","text":"비과세 계좌는 과세 구분에서 비과세를 고르면 됩니다. 저율과세 상품은 은행 안내 세율을 따로 확인하세요."}},{"@type":"Question","name":"개월 수 대신 일수로 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 월 단위입니다. 은행은 실제 예치 일수로 계산하기도 해서 몇 원 차이가 날 수 있습니다."}}]}</script>
+<script src="/life-calculator/js/track.js" defer></script>
+<script src="/life-calculator/js/share.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
+<style>
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fld input,.fld select{padding:10px 12px;border:1px solid #d7d0c3;border-radius:8px;font-size:16px;background:#fff}
+.pseo-box{background:#fff;border:1px solid #e6dfd1;border-radius:14px;padding:22px;margin:18px 0}
+.out-box{background:#f8f5ee;border-left:4px solid #2b5b4e;padding:16px;border-radius:10px;margin-top:16px}
+.big{font-size:28px;font-weight:700;margin:4px 0;color:#1d3f35}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;border:1px solid #2b5b4e;color:#2b5b4e;font-weight:600;margin-right:8px;margin-top:8px;cursor:pointer}
+.btn.primary{background:#2b5b4e;color:#fff}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap hbar">
+    <a class="brand" href="/life-calculator/ko/">
+      <span class="seal">計</span>
+      <span><strong>생활계산서</strong><small>바로 쓰는 생활 계산기</small></span>
+    </a>
+    <nav class="top">
+      <a href="/life-calculator/">Home</a>
+      <a href="/life-calculator/ko/">KR 계산기</a>
+      <a href="/life-calculator/methodology/">계산 기준</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" style="max-width:860px;margin:24px auto;padding:0 16px">
+  <nav class="crumbs" aria-label="이동 경로"><a href="/life-calculator/">생활계산서</a> › <a href="/life-calculator/ko/">KR 계산기</a> › 예금 이자 계산기 (단리·월복리, 세후)</nav>
+  <h1>정기예금 이자 계산기 (단리·월복리)</h1>
+  <p>목돈을 한 번에 맡기는 정기예금은 단리인지 월복리인지에 따라 같은 이율이어도 만기 이자가 달라집니다. 두 방식을 같은 조건으로 계산해 차이를 원 단위로 보여 줍니다.</p>
+  <section class="pseo-box">
+    <form id="calcForm">
+<label class="fld"><span>예치 금액(원)</span><input id="p" type="number" value="10000000" min="0" step="100000"></label>
+<label class="fld"><span>연 이율(%)</span><input id="r" type="number" value="3.0" min="0" step="0.05"></label>
+<label class="fld"><span>기간(개월)</span><input id="n" type="number" value="12" min="1" max="120"></label>
+<label class="fld"><span>과세 구분</span><select id="t"><option value="normal">일반과세 15.4%</option><option value="none">비과세</option></select></label>
+      <button class="btn primary" type="submit">계산하기</button>
+    </form>
+    <div id="out" class="out-box" aria-live="polite"></div>
+  </section>
+  <section class="pseo-box guide">
+    <h2>예금 이자 계산 방법</h2>
+    <p>단리 예금 이자는 원금 × 연 이율 × 개월 수 ÷ 12입니다. 월복리는 매달 붙은 이자에도 다음 달 이자가 붙어 원금 × ((1 + 연 이율 ÷ 12)^개월 수 − 1)로 계산합니다. 세금은 이자소득세 14%와 지방소득세 1.4%를 합친 15.4%이며 각각 10원 미만을 버립니다. 기간이 짧거나 금리가 낮을수록 단리와 월복리의 차이는 작아집니다.</p>
+    <h3>가입 전 확인할 점</h3>
+    <p>중도해지하면 약정 금리 대신 낮은 중도해지 이율이 적용되는 경우가 많습니다. 예금자보호는 한 금융회사당 원금과 이자를 합쳐 보호 한도가 정해져 있으므로 큰 금액은 예금보험공사 안내를 확인하세요. 실제 만기 금액은 은행의 일 단위 계산과 원 미만 처리 때문에 몇 원 차이가 날 수 있습니다.</p>
+    <p class="source">근거: <a href="https://www.law.go.kr/법령/소득세법/제129조" rel="noopener" target="_blank">소득세법 제129조(원천징수세율)</a> · <a href="https://www.kdic.or.kr/" rel="noopener" target="_blank">예금보험공사 예금자보호제도</a> · 확인일 2026-12-05 · <a href="/life-calculator/methodology/">계산 기준·출처</a></p>
+  </section>
+  <section class="pseo-box">
+    <h2>함께 쓰는 계산기</h2>
+    <ul class="steps">
+      <li><a href="/life-calculator/ko/installment-savings-interest/">적금 이자 계산기</a></li>
+      <li><a href="/life-calculator/ko/refinance-interest-saving/">대환대출 이자 절감 계산기</a></li>
+      <li><a href="/life-calculator/ko/early-repayment-fee/">중도상환수수료 계산기</a></li>
+    </ul>
+  </section>
+  <section class="pseo-box">
+    <h2>자주 묻는 질문</h2>
+    <details open><summary><strong>단리와 월복리 중 어느 쪽이 유리한가요?</strong></summary><p>같은 연 이율이면 월복리가 조금 더 많습니다. 다만 상품마다 금리가 달라서 세후 만기 금액으로 비교하는 것이 정확합니다.</p></details>
+    <details><summary><strong>세금우대나 비과세는 어떻게 넣나요?</strong></summary><p>비과세 계좌는 과세 구분에서 비과세를 고르면 됩니다. 저율과세 상품은 은행 안내 세율을 따로 확인하세요.</p></details>
+    <details><summary><strong>개월 수 대신 일수로 계산하나요?</strong></summary><p>이 계산기는 월 단위입니다. 은행은 실제 예치 일수로 계산하기도 해서 몇 원 차이가 날 수 있습니다.</p></details>
+  </section>
+  <p class="fine">계산 결과는 참고용입니다. 입력값은 서버로 보내지 않고 이 기기 브라우저에서만 계산합니다.</p>
+</main>
+<footer class="site"><div class="wrap"><p><strong>생활계산서</strong> · <a href="/life-calculator/about/">운영자 소개</a> · <a href="/life-calculator/privacy/">Privacy</a> · <a href="/life-calculator/disclosure/">Disclosure</a></p></div></footer>
+<script src="/life-calculator/js/calc-r2.js"></script>
+<script>
+const C = (typeof CALCR2 !== 'undefined') ? CALCR2 : globalThis.CALCR2;
+const v = (id) => document.getElementById(id).value;
+const won = (x) => Math.round(x).toLocaleString('ko-KR') + '원';
+function calc(){
+const p=+v('p'),r=+v('r'),n=+v('n'),t=v('t');
+const a=C.depositInterest({principal:p,ratePct:r,months:n,tax:t}), b=C.depositInterest({principal:p,ratePct:r,months:n,compound:'monthly',tax:t});
+return {big:won(a.net),sub:'단리 세후 기준 · 세전 이자 '+won(a.interest)+' · 세금 '+won(a.tax),
+verdict:'같은 조건의 월복리 상품이면 세후 '+won(b.net)+'(이자 '+won(b.interest)+')로 단리보다 '+won(b.net-a.net)+' 많습니다.'};
+}
+function render(e){
+  if(e) e.preventDefault();
+  const r = calc();
+  document.getElementById('out').innerHTML = '<p class="big">'+r.big+'</p><p class="sub">'+r.sub+'</p><p><strong>'+r.verdict+'</strong></p>';
+}
+document.getElementById('calcForm').addEventListener('submit', render);
+render();
+</script>
+</body>
+</html>
