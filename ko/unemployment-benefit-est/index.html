@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>실업급여 예상 수령액·기간 계산기 — 생활계산서</title>
-<meta name="description" content="퇴직 전 월급을 30으로 나눈 1일 평균임금의 60%에 구직급여 상·하한액을 적용하고 소정급여일수를 곱해 실업급여 총액을 가늠합니다.">
+<meta name="description" content="퇴직 전 평균임금의 60%에 2026년 구직급여 상한 68,100원과 최저임금 연동 하한(8시간 66,048원)을 적용하고 소정급여일수를 곱해 실업급여를 계산합니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://biojuho.github.io/life-calculator/ko/unemployment-benefit-est/">
 <link rel="alternate" hreflang="ko" href="https://biojuho.github.io/life-calculator/ko/unemployment-benefit-est/">
 <link rel="alternate" hreflang="x-default" href="https://biojuho.github.io/life-calculator/en/">
 <meta property="og:title" content="실업급여 예상 수령액·기간 계산기">
-<meta property="og:description" content="퇴직 전 월급을 30으로 나눈 1일 평균임금의 60%에 구직급여 상·하한액을 적용하고 소정급여일수를 곱해 실업급여 총액을 가늠합니다.">
+<meta property="og:description" content="퇴직 전 평균임금의 60%에 2026년 구직급여 상한 68,100원과 최저임금 연동 하한(8시간 66,048원)을 적용하고 소정급여일수를 곱해 실업급여를 계산합니다.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://biojuho.github.io/life-calculator/ko/unemployment-benefit-est/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/life-calculator/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/life-calculator/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"실업급여 예상 수령액·기간 계산기","url":"https://biojuho.github.io/life-calculator/ko/unemployment-benefit-est/","applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"소정급여일수는 어떻게 정해지나요?","acceptedAnswer":{"@type":"Answer","text":"퇴직 당시 나이(50세 미만, 50세 이상·장애인)와 고용보험 가입기간(1년 미만부터 10년 이상까지 구간)에 따라 120~270일로 정해집니다. 고용24의 표에서 내 조건을 찾아 넣으세요."}},{"@type":"Question","name":"자진 퇴사해도 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"원칙적으로 비자발적 이직이어야 하지만, 임금 체불이나 통근 곤란처럼 정당한 사유로 인정되는 자진 퇴사는 수급할 수 있습니다."}},{"@type":"Question","name":"수급 중에 아르바이트를 하면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"취업이나 소득이 생기면 반드시 신고해야 하고, 신고하지 않으면 부정수급으로 반환과 추가 징수가 될 수 있습니다."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"실업급여 예상 수령액·기간 계산기","item":"https://biojuho.github.io/life-calculator/ko/unemployment-benefit-est/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"실업급여 예상 수령액·기간 계산기","url":"https://biojuho.github.io/life-calculator/ko/unemployment-benefit-est/","applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"8시간 근무자는 최소 얼마를 받나요?","acceptedAnswer":{"@type":"Answer","text":"2026년에는 하루 66,048원이 하한입니다. 평균임금의 60%가 이보다 적어도 66,048원을 받습니다."}},{"@type":"Question","name":"작년 말에 퇴사했는데 상한이 66,000원으로 나와요.","acceptedAnswer":{"@type":"Answer","text":"상한액은 이직일 기준이라 2025년 12월 31일 이전 이직자는 66,000원, 2026년 1월 1일 이후 이직자는 68,100원이 적용됩니다."}},{"@type":"Question","name":"소정급여일수는 어떻게 정해지나요?","acceptedAnswer":{"@type":"Answer","text":"퇴직 당시 나이(50세 미만, 50세 이상·장애인)와 고용보험 가입기간 구간에 따라 120~270일로 정해집니다. 고용24 표에서 내 조건을 찾아 넣으세요."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"실업급여 예상 수령액·기간 계산기","item":"https://biojuho.github.io/life-calculator/ko/unemployment-benefit-est/"}]}]}</script>
 <script src="/life-calculator/js/track.js" defer></script>
 <script src="/life-calculator/js/share.js" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
@@ -50,9 +50,9 @@
   <p>퇴직 전 평균임금과 근속기간 기반 1일 구직급여 및 총액을 추정합니다.</p>
   <section class="pseo-box">
     <form id="calcForm">
-      <label class="fld"><span>퇴직전 월급(만원)</span><input id="in_avg" type="number" step="any" value="330"></label>
-<label class="fld"><span>총 수급일수(일)</span><input id="in_mos" type="number" step="any" value="180"></label>
-<label class="fld"><span>만 나이</span><input id="in_age" type="number" step="any" value="34"></label>
+      <label class="fld"><span>퇴직 전 월 평균임금(만원)</span><input id="in_avg" type="number" step="any" value="330"></label>
+<label class="fld"><span>소정급여일수(일)</span><input id="in_mos" type="number" step="any" value="180"></label>
+<label class="fld"><span>1일 소정근로시간</span><input id="in_hrs" type="number" step="any" value="8"></label>
       <button class="btn primary" type="submit">계산하기</button>
     </form>
     <div id="out" class="out-box"></div>
@@ -64,37 +64,39 @@
   </section>
   <section class="pseo-box">
     <h2>자주 묻는 질문</h2>
-    <details open><summary><strong>소정급여일수는 어떻게 정해지나요?</strong></summary><p>퇴직 당시 나이(50세 미만, 50세 이상·장애인)와 고용보험 가입기간(1년 미만부터 10년 이상까지 구간)에 따라 120~270일로 정해집니다. 고용24의 표에서 내 조건을 찾아 넣으세요.</p></details>
-    <details><summary><strong>자진 퇴사해도 받을 수 있나요?</strong></summary><p>원칙적으로 비자발적 이직이어야 하지만, 임금 체불이나 통근 곤란처럼 정당한 사유로 인정되는 자진 퇴사는 수급할 수 있습니다.</p></details>
-    <details><summary><strong>수급 중에 아르바이트를 하면 어떻게 되나요?</strong></summary><p>취업이나 소득이 생기면 반드시 신고해야 하고, 신고하지 않으면 부정수급으로 반환과 추가 징수가 될 수 있습니다.</p></details>
+    <details open><summary><strong>8시간 근무자는 최소 얼마를 받나요?</strong></summary><p>2026년에는 하루 66,048원이 하한입니다. 평균임금의 60%가 이보다 적어도 66,048원을 받습니다.</p></details>
+    <details><summary><strong>작년 말에 퇴사했는데 상한이 66,000원으로 나와요.</strong></summary><p>상한액은 이직일 기준이라 2025년 12월 31일 이전 이직자는 66,000원, 2026년 1월 1일 이후 이직자는 68,100원이 적용됩니다.</p></details>
+    <details><summary><strong>소정급여일수는 어떻게 정해지나요?</strong></summary><p>퇴직 당시 나이(50세 미만, 50세 이상·장애인)와 고용보험 가입기간 구간에 따라 120~270일로 정해집니다. 고용24 표에서 내 조건을 찾아 넣으세요.</p></details>
   </section>
   <section class="pseo-box">
     <h3>함께 많이 쓰는 계산기</h3>
-    <ul><li><a href="/life-calculator/ko/year-end-tax-credit/?utm_source=life_calc&utm_medium=pseo_loop&utm_campaign=unemployment-benefit-est">연말정산 카드·월세 세액공제 가늠기</a></li>
-<li><a href="/life-calculator/ko/startup-tax-reduction/?utm_source=life_calc&utm_medium=pseo_loop&utm_campaign=unemployment-benefit-est">청년·창업 중소기업 세액감면 계산기</a></li>
-<li><a href="/life-calculator/ko/jeonse-loan-monthly-interest/?utm_source=life_calc&utm_medium=pseo_loop&utm_campaign=unemployment-benefit-est">전세자금대출 월 이자 계산기</a></li></ul>
+    <ul><li><a href="/life-calculator/ko/freelancer-33-tax-refund/">프리랜서 3.3% 원천징수·환급 예상 계산기</a></li>
+<li><a href="/life-calculator/ko/year-end-tax-credit/">연말정산 카드·월세 세액공제 가늠기</a></li>
+<li><a href="/life-calculator/ko/salary-after-tax-2026/">2026 연봉 실수령액 정밀 계산기</a></li>
+<li><a href="/life-calculator/ko/hourly-to-monthly-wage/">시급·주휴수당 포함 월급 계산기</a></li></ul>
   </section>
 
 <!-- LC_ADSENSE_GUIDE_START -->
   <section class="pseo-box guide" id="lc-editorial-guide">
     <h2>실업급여 예상 수령액·기간 계산기 계산 방법</h2>
-    <p>1일 구직급여는 퇴직 전 3개월 평균임금(이 계산기에서는 월급 ÷ 30)의 60%입니다. 이 값이 상한액보다 크면 상한액, 하한액보다 작으면 하한액을 적용하고, 하루 금액에 소정급여일수를 곱해 총액을 구합니다. 소정급여일수는 퇴직 당시 나이와 고용보험 가입기간에 따라 120일에서 270일 사이로 정해지며, 직접 표를 보고 입력해야 합니다.</p>
+    <p>1일 구직급여는 퇴직 전 3개월 평균임금(이 계산기에서는 월 평균임금 ÷ 30)의 60%입니다. 2026년 1월 1일 이후 이직자는 상한액이 68,100원이고, 하한액은 2026년 최저임금 10,320원 × 1일 소정근로시간 × 80%라서 8시간이면 66,048원, 6시간이면 49,536원입니다. 하루 금액에 소정급여일수를 곱해 총액을 구하며, 소정급여일수는 퇴직 당시 나이와 고용보험 가입기간에 따라 120일에서 270일 사이로 정해집니다.</p>
     <h3>입력칸 기본값으로 계산한 예시</h3>
-    <table class="kv"><tbody><tr><th scope="row">퇴직전 월급(만원)</th><td>330</td></tr><tr><th scope="row">총 수급일수(일)</th><td>180</td></tr><tr><th scope="row">만 나이</th><td>34</td></tr><tr><th scope="row">결과</th><td><strong>11,880,000원</strong></td></tr><tr><th scope="row">세부</th><td>1일 구직급여 66,000원 × 180일</td></tr></tbody></table>
+    <table class="kv"><tbody><tr><th scope="row">퇴직 전 월 평균임금(만원)</th><td>330</td></tr><tr><th scope="row">소정급여일수(일)</th><td>180</td></tr><tr><th scope="row">1일 소정근로시간</th><td>8</td></tr><tr><th scope="row">결과</th><td><strong>11,888,640원</strong></td></tr><tr><th scope="row">세부</th><td>1일 구직급여 66,048원 × 180일 (2026년 상한 68,100원 · 하한 66,048원)</td></tr></tbody></table>
     <p class="note">위 숫자는 입력칸에 미리 넣어 둔 값을 이 페이지 계산식에 그대로 넣은 결과이며, 특정인의 실제 사례가 아닙니다.</p>
     <h3>결과를 볼 때 확인할 점</h3>
-    <p>현재 계산식의 상한 66,000원과 하한 63,104원은 갱신 전 값일 수 있습니다. 하한액은 그해 최저임금의 80% × 1일 소정근로시간으로 정해지고 상한액은 고시로 바뀌니, 신청 전 고용24에서 올해 금액을 확인하세요. 자발적 퇴사는 원칙적으로 수급 대상이 아니며, 나이 입력값은 현재 계산에 쓰이지 않습니다.</p>
+    <p>상한액은 2025년 12월 국무회의를 거친 고용보험법 시행령 개정으로 66,000원에서 68,100원으로 올랐습니다. 2025년 12월 31일 이전 이직자는 종전 상한 66,000원이 적용됩니다. 자발적 퇴사는 원칙적으로 수급 대상이 아니니 고용24에서 수급 자격을 먼저 확인하세요.</p>
     <p class="source">기준 안내: 이 페이지의 계산식과 공개 법령·기관 안내 · <a href="/life-calculator/methodology/#principles">계산 기준·출처</a></p>
   </section>
 <!-- LC_ADSENSE_GUIDE_END -->
 </main>
 <footer class="site"><div class="wrap"><p><strong>생활계산서</strong> · <a href="/life-calculator/privacy/">Privacy</a> · <a href="/life-calculator/disclosure/">Disclosure</a></p></div></footer>
+<script src="/life-calculator/js/kr2026.js"></script>
 <script>
 function v(k){ return Number(document.getElementById('in_'+k)?.value)||0; }
 function fmtUSD(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
 function fmtKRW(x){ return Math.round(x).toLocaleString('ko-KR') + '원'; }
 function calc(){
-  const d=Math.min(66000, Math.max(63104, (v('avg')*10000/30)*0.6)); const tot=d*v('mos'); return {big:fmtKRW(tot), sub:`1일 구직급여 ${fmtKRW(d)} × ${v('mos')}일`, verdict:`총 수급기간 ${v('mos')}일 동안 약 ${fmtKRW(tot)} 수령이 예상됩니다.`};
+  const u=KR2026.unemploymentDaily(v('avg')*10000, v('hrs')); const tot=u.daily*v('mos'); return {big:fmtKRW(tot), sub:`1일 구직급여 ${fmtKRW(u.daily)} × ${v('mos')}일 (2026년 상한 ${fmtKRW(u.cap)} · 하한 ${fmtKRW(u.floor)})`, verdict:`${v('mos')}일 동안 약 ${fmtKRW(tot)} 수령이 예상됩니다(2026.1.1 이후 이직자 기준).`};
 }
 function render(e){
   if(e) e.preventDefault();
