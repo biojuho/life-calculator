@@ -8,7 +8,7 @@
   'use strict';
   var ROOT_BASE = 'https://biojuho.github.io/life-calculator/';
   var BASE = ROOT_BASE + 'tools/';
-  var TOOLS = ['salary', 'loan', 'severance', 'vat', 'electricity', 'area', 'moving', 'dday', 'internet', 'internet-contract', 'rental', 'water-rental', 'counter', 'car-lease', 'tutoring', 'demolition', 'tire-rental'];
+  var TOOLS = ['salary', 'loan', 'severance', 'vat', 'electricity', 'area', 'moving', 'dday', 'internet', 'internet-contract', 'rental', 'water-rental', 'counter', 'car-lease', 'tutoring', 'demolition', 'tire-rental', 'taea-insurance', 'debt-relief'];
   var CARDS = {
     moving: {
       path: 'daangn-moving/',
