@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>아파트·주택 취득세 자동 계산기 — 생활계산서</title>
-<meta name="description" content="매매가와 보유 주택 수로 주택 취득세율을 정하고 지방교육세·농어촌특별세를 더해 취득세 합계를 계산합니다. 조정대상지역 여부는 따로 확인하세요.">
+<meta name="description" content="지방세법 제11조 주택 취득세율(6억 이하 1%, 6~9억 산식, 9억 초과 3%, 중과 8·12%)에 지방교육세·농어촌특별세를 더해 취득세 합계를 계산합니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://biojuho.github.io/life-calculator/ko/house-acquisition-tax/">
 <link rel="alternate" hreflang="ko" href="https://biojuho.github.io/life-calculator/ko/house-acquisition-tax/">
 <link rel="alternate" hreflang="x-default" href="https://biojuho.github.io/life-calculator/en/">
 <meta property="og:title" content="아파트·주택 취득세 자동 계산기">
-<meta property="og:description" content="매매가와 보유 주택 수로 주택 취득세율을 정하고 지방교육세·농어촌특별세를 더해 취득세 합계를 계산합니다. 조정대상지역 여부는 따로 확인하세요.">
+<meta property="og:description" content="지방세법 제11조 주택 취득세율(6억 이하 1%, 6~9억 산식, 9억 초과 3%, 중과 8·12%)에 지방교육세·농어촌특별세를 더해 취득세 합계를 계산합니다.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://biojuho.github.io/life-calculator/ko/house-acquisition-tax/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/life-calculator/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/life-calculator/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"아파트·주택 취득세 자동 계산기","url":"https://biojuho.github.io/life-calculator/ko/house-acquisition-tax/","applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"7억원 주택은 몇 퍼센트인가요?","acceptedAnswer":{"@type":"Answer","text":"법령상 6억원 초과 9억원 이하 구간은 (매매가 × 2/3억원 − 3) × 1/100 공식으로 세율을 구해 7억원이면 약 1.67%입니다. 이 계산기는 2%로 계산하므로 결과가 조금 많게 나옵니다."}},{"@type":"Question","name":"생애최초 감면은 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"반영되지 않았습니다. 요건을 충족하면 일정 한도 안에서 취득세가 감면되니 위택스나 관할 구청에 확인하세요."}},{"@type":"Question","name":"2주택인데 8%가 아닐 수도 있나요?","acceptedAnswer":{"@type":"Answer","text":"비조정대상지역 주택이나 일시적 2주택은 1주택 세율이 적용될 수 있습니다. 결과의 8%는 중과가 적용된다고 가정한 값입니다."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"아파트·주택 취득세 자동 계산기","item":"https://biojuho.github.io/life-calculator/ko/house-acquisition-tax/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"아파트·주택 취득세 자동 계산기","url":"https://biojuho.github.io/life-calculator/ko/house-acquisition-tax/","applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"7억원 주택은 몇 퍼센트인가요?","acceptedAnswer":{"@type":"Answer","text":"(7억 × 2 ÷ 3억 − 3) = 1.6667이라 취득세율은 약 1.67%입니다. 지방교육세는 그 1/10인 약 0.17%가 붙습니다."}},{"@type":"Question","name":"85㎡ 이하면 농어촌특별세가 없나요?","acceptedAnswer":{"@type":"Answer","text":"네. 전용면적 85㎡ 이하 주택은 농어촌특별세가 붙지 않습니다."}},{"@type":"Question","name":"2주택인데 8%가 아닐 수도 있나요?","acceptedAnswer":{"@type":"Answer","text":"비조정대상지역 주택이나 기존 집을 기한 안에 파는 일시적 2주택은 일반세율이 적용될 수 있습니다."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"아파트·주택 취득세 자동 계산기","item":"https://biojuho.github.io/life-calculator/ko/house-acquisition-tax/"}]}]}</script>
 <script src="/life-calculator/js/track.js" defer></script>
 <script src="/life-calculator/js/share.js" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
@@ -51,8 +51,8 @@
   <section class="pseo-box">
     <form id="calcForm">
       <label class="fld"><span>매매가(만원)</span><input id="in_price" type="number" step="any" value="60000"></label>
-<label class="fld"><span>보유주택수(1/2/3)</span><input id="in_cnt" type="number" step="any" value="1"></label>
-<label class="fld"><span>85㎡ 이하(1=예,0=아니오)</span><input id="in_area85" type="number" step="any" value="1"></label>
+<label class="fld"><span>취득 후 주택 수(1/2/3)</span><input id="in_cnt" type="number" step="any" value="1"></label>
+<label class="fld"><span>전용 85㎡ 이하(1=예, 0=아니오)</span><input id="in_area85" type="number" step="any" value="1"></label>
       <button class="btn primary" type="submit">계산하기</button>
     </form>
     <div id="out" class="out-box"></div>
@@ -64,37 +64,40 @@
   </section>
   <section class="pseo-box">
     <h2>자주 묻는 질문</h2>
-    <details open><summary><strong>7억원 주택은 몇 퍼센트인가요?</strong></summary><p>법령상 6억원 초과 9억원 이하 구간은 (매매가 × 2/3억원 − 3) × 1/100 공식으로 세율을 구해 7억원이면 약 1.67%입니다. 이 계산기는 2%로 계산하므로 결과가 조금 많게 나옵니다.</p></details>
-    <details><summary><strong>생애최초 감면은 반영되나요?</strong></summary><p>반영되지 않았습니다. 요건을 충족하면 일정 한도 안에서 취득세가 감면되니 위택스나 관할 구청에 확인하세요.</p></details>
-    <details><summary><strong>2주택인데 8%가 아닐 수도 있나요?</strong></summary><p>비조정대상지역 주택이나 일시적 2주택은 1주택 세율이 적용될 수 있습니다. 결과의 8%는 중과가 적용된다고 가정한 값입니다.</p></details>
+    <details open><summary><strong>7억원 주택은 몇 퍼센트인가요?</strong></summary><p>(7억 × 2 ÷ 3억 − 3) = 1.6667이라 취득세율은 약 1.67%입니다. 지방교육세는 그 1/10인 약 0.17%가 붙습니다.</p></details>
+    <details><summary><strong>85㎡ 이하면 농어촌특별세가 없나요?</strong></summary><p>네. 전용면적 85㎡ 이하 주택은 농어촌특별세가 붙지 않습니다.</p></details>
+    <details><summary><strong>2주택인데 8%가 아닐 수도 있나요?</strong></summary><p>비조정대상지역 주택이나 기존 집을 기한 안에 파는 일시적 2주택은 일반세율이 적용될 수 있습니다.</p></details>
   </section>
   <section class="pseo-box">
     <h3>함께 많이 쓰는 계산기</h3>
-    <ul><li><a href="/life-calculator/ko/real-estate-brokerage-fee/?utm_source=life_calc&utm_medium=pseo_loop&utm_campaign=house-acquisition-tax">부동산 중개보수(복비) 상한 계산기</a></li>
-<li><a href="/life-calculator/ko/capital-gains-tax-est/?utm_source=life_calc&utm_medium=pseo_loop&utm_campaign=house-acquisition-tax">부동산 양도소득세 간편 추산기</a></li>
-<li><a href="/life-calculator/ko/subscription-score-check/?utm_source=life_calc&utm_medium=pseo_loop&utm_campaign=house-acquisition-tax">청약 가점제 점수 계산기</a></li></ul>
+    <ul><li><a href="/life-calculator/ko/property-holding-tax/">재산세·보유세 연 예상액 가늠기</a></li>
+<li><a href="/life-calculator/ko/capital-gains-tax-est/">부동산 양도소득세 간편 추산기</a></li>
+<li><a href="/life-calculator/ko/real-estate-brokerage-fee/">부동산 중개보수(복비) 상한 계산기</a></li>
+<li><a href="/life-calculator/ko/mortgage-dsr-limit/">주담대 DSR 한도 역산 계산기</a></li></ul>
   </section>
 
 <!-- LC_ADSENSE_GUIDE_START -->
   <section class="pseo-box guide" id="lc-editorial-guide">
     <h2>아파트·주택 취득세 자동 계산기 계산 방법</h2>
-    <p>이 계산기는 1주택 기준으로 6억원 이하 1%, 9억원 이하 2%, 9억원 초과 3%를 적용하고, 2주택은 8%, 3주택 이상은 12%를 씁니다. 지방교육세는 취득세율의 10%로 더하고, 전용 85㎡를 넘는 주택은 농어촌특별세 0.2%를 추가합니다. 실제 법령에서 6억원 초과 9억원 이하 구간은 2% 고정이 아니라 매매가에 따라 1%와 3% 사이에서 비례하는 세율이라, 이 구간은 결과와 실제 세액이 다를 수 있습니다.</p>
+    <p>1주택 기준 세율은 6억원 이하 1%, 9억원 초과 3%이고, 6억원 초과 9억원 이하는 (취득가액 × 2 ÷ 3억원 − 3) × 1/100 산식으로 1.01~2.99% 사이에서 정해집니다. 예를 들어 7억5천만원이면 2%입니다. 지방교육세는 일반세율이면 취득세율의 1/10, 중과세율(8·12%)이면 0.4%입니다. 전용 85㎡를 넘는 주택은 농어촌특별세가 일반 0.2%, 8% 중과 0.6%, 12% 중과 1.0% 붙습니다. 취득 후 주택 수 2는 8%, 3 이상은 12%로 계산합니다.</p>
     <h3>입력칸 기본값으로 계산한 예시</h3>
-    <table class="kv"><tbody><tr><th scope="row">매매가(만원)</th><td>60,000</td></tr><tr><th scope="row">보유주택수(1/2/3)</th><td>1</td></tr><tr><th scope="row">85㎡ 이하(1=예,0=아니오)</th><td>1</td></tr><tr><th scope="row">결과</th><td><strong>6,600,000원</strong></td></tr><tr><th scope="row">세부</th><td>취득세율 1.0% + 부가세 포함</td></tr></tbody></table>
+    <table class="kv"><tbody><tr><th scope="row">매매가(만원)</th><td>60,000</td></tr><tr><th scope="row">취득 후 주택 수(1/2/3)</th><td>1</td></tr><tr><th scope="row">전용 85㎡ 이하(1=예, 0=아니오)</th><td>1</td></tr><tr><th scope="row">결과</th><td><strong>6,600,000원</strong></td></tr><tr><th scope="row">세부</th><td>취득세율 1.00% + 지방교육세 0.10% + 농어촌특별세 0.0%</td></tr></tbody></table>
     <p class="note">위 숫자는 입력칸에 미리 넣어 둔 값을 이 페이지 계산식에 그대로 넣은 결과이며, 특정인의 실제 사례가 아닙니다.</p>
     <h3>결과를 볼 때 확인할 점</h3>
-    <p>다주택 중과세율은 조정대상지역 여부, 일시적 2주택 해당 여부, 주택 공시가격 1억원 이하 같은 예외에 따라 달라집니다. 생애최초 주택 구입 감면도 반영되지 않았으니 잔금 전에 관할 시·군·구청 세무과나 위택스 계산 결과로 다시 확인하세요.</p>
+    <p>주택 수 2를 8%로 보는 것은 조정대상지역 주택을 가정한 값입니다. 비조정대상지역이거나 일시적 2주택이면 일반세율이 적용될 수 있고, 생애최초 주택 구입 감면(최대 200만원)도 반영하지 않았습니다. 잔금 전에 위택스나 관할 시·군·구청 세무과에서 다시 확인하세요.</p>
     <p class="source">기준 안내: 이 페이지의 계산식과 공개 법령·기관 안내 · <a href="/life-calculator/methodology/#principles">계산 기준·출처</a></p>
   </section>
 <!-- LC_ADSENSE_GUIDE_END -->
 </main>
 <footer class="site"><div class="wrap"><p><strong>생활계산서</strong> · <a href="/life-calculator/privacy/">Privacy</a> · <a href="/life-calculator/contact/">Contact</a> · <a href="/life-calculator/terms/">Terms</a> · <a href="/life-calculator/disclosure/">Disclosure</a></p></div></footer>
+<footer class="site"><div class="wrap"><p><strong>생활계산서</strong> · <a href="/life-calculator/privacy/">Privacy</a> · <a href="/life-calculator/disclosure/">Disclosure</a></p></div></footer>
+<script src="/life-calculator/js/kr2026.js"></script>
 <script>
 function v(k){ return Number(document.getElementById('in_'+k)?.value)||0; }
 function fmtUSD(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
 function fmtKRW(x){ return Math.round(x).toLocaleString('ko-KR') + '원'; }
 function calc(){
-  const p=v('price')*10000, c=v('cnt'); let r=c>=3?0.12:(c===2?0.08:(p<=600000000?0.01:(p<=900000000?0.02:0.03))); const edu=v('area85')?r*0.1:r*0.1+0.002; const tot=p*(r+edu); return {big:fmtKRW(tot), sub:`취득세율 ${(r*100).toFixed(1)}% + 부가세 포함`, verdict:`예상 취득세 합계는 약 ${fmtKRW(tot)}입니다.`};
+  const a=KR2026.acquisitionTax(v('price')*10000, Math.round(v('cnt')), !v('area85')); return {big:fmtKRW(a.total), sub:`취득세율 ${(a.rate*100).toFixed(2)}% + 지방교육세 ${(a.edu*100).toFixed(2)}% + 농어촌특별세 ${(a.rural*100).toFixed(1)}%`, verdict:`예상 취득세 합계는 약 ${fmtKRW(a.total)}입니다(생애최초 감면 전).`};
 }
 function render(e){
   if(e) e.preventDefault();

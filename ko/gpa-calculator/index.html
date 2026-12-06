@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학점 계산기 (4.5·4.3 만점 평균 평점) — 생활계산서</title>
+<meta name="description" content="과목별 학점과 성적 등급을 넣으면 4.5 만점 또는 4.3 만점 기준 평균 평점과 이수 학점을 계산합니다. P/F 과목은 평균에서 뺍니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://biojuho.github.io/life-calculator/ko/gpa-calculator/">
+<meta property="og:title" content="학점 계산기 (4.5·4.3 만점 평균 평점) — 생활계산서">
+<meta property="og:description" content="과목별 학점과 성적 등급을 넣으면 4.5 만점 또는 4.3 만점 기준 평균 평점과 이수 학점을 계산합니다. P/F 과목은 평균에서 뺍니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://biojuho.github.io/life-calculator/ko/gpa-calculator/">
+<meta property="og:image" content="https://biojuho.github.io/life-calculator/assets/og/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/life-calculator/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/life-calculator/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"학점 계산기 (4.5·4.3 만점 평균 평점)","description":"과목별 학점과 성적 등급을 넣으면 4.5 만점 또는 4.3 만점 기준 평균 평점과 이수 학점을 계산합니다. P/F 과목은 평균에서 뺍니다.","url":"https://biojuho.github.io/life-calculator/ko/gpa-calculator/","inLanguage":"ko","applicationCategory":"EducationalApplication","operatingSystem":"Web"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"생활계산서","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"KR 계산기","item":"https://biojuho.github.io/life-calculator/ko/"},{"@type":"ListItem","position":3,"name":"학점 계산기 (4.5·4.3 만점 평균 평점)","item":"https://biojuho.github.io/life-calculator/ko/gpa-calculator/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A0와 A는 같은가요?","acceptedAnswer":{"@type":"Answer","text":"같습니다. 등급만 적으면 A0, B0처럼 0 등급으로 처리합니다."}},{"@type":"Question","name":"P 과목은 왜 빠지나요?","acceptedAnswer":{"@type":"Answer","text":"P/F 과목은 등급 점수가 없어서 평균 평점 계산에서 빼는 것이 일반적입니다."}},{"@type":"Question","name":"4.5 만점을 4.3 만점으로 바꿀 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"학교마다 환산표가 달라서 이 계산기는 변환하지 않습니다. 입사·대학원 지원서의 환산 기준을 확인하세요."}}]}</script>
+<script src="/life-calculator/js/track.js" defer></script>
+<script src="/life-calculator/js/share.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
+<style>
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fld input,.fld select{padding:10px 12px;border:1px solid #d7d0c3;border-radius:8px;font-size:16px;background:#fff}
+.pseo-box{background:#fff;border:1px solid #e6dfd1;border-radius:14px;padding:22px;margin:18px 0}
+.out-box{background:#f8f5ee;border-left:4px solid #2b5b4e;padding:16px;border-radius:10px;margin-top:16px}
+.big{font-size:28px;font-weight:700;margin:4px 0;color:#1d3f35}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;border:1px solid #2b5b4e;color:#2b5b4e;font-weight:600;margin-right:8px;margin-top:8px;cursor:pointer}
+.btn.primary{background:#2b5b4e;color:#fff}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap hbar">
+    <a class="brand" href="/life-calculator/ko/">
+      <span class="seal">計</span>
+      <span><strong>생활계산서</strong><small>바로 쓰는 생활 계산기</small></span>
+    </a>
+    <nav class="top">
+      <a href="/life-calculator/">Home</a>
+      <a href="/life-calculator/ko/">KR 계산기</a>
+      <a href="/life-calculator/methodology/">계산 기준</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" style="max-width:860px;margin:24px auto;padding:0 16px">
+  <nav class="crumbs" aria-label="이동 경로"><a href="/life-calculator/">생활계산서</a> › <a href="/life-calculator/ko/">KR 계산기</a> › 학점 계산기 (4.5·4.3 만점 평균 평점)</nav>
+  <h1>학점 평균(GPA) 계산기</h1>
+  <p>성적표가 나오기 전에 이번 학기 평균 평점을 미리 계산하거나, 장학금·졸업 기준까지 몇 점이 필요한지 확인할 때 씁니다. 한 줄에 &quot;학점 등급&quot; 형식으로 과목을 적으면 됩니다.</p>
+  <section class="pseo-box">
+    <form id="calcForm">
+<label class="fld"><span>만점 기준</span><select id="s"><option value="4.5">4.5 만점</option><option value="4.3">4.3 만점</option></select></label>
+<label class="fld"><span>과목(한 줄에 "학점 등급", 예: 3 A+)</span><textarea id="l" rows="6" style="padding:10px;border:1px solid #d7d0c3;border-radius:8px;font-size:16px">3 A+
+3 B+
+2 A0
+3 B0
+1 P</textarea></label>
+      <button class="btn primary" type="submit">계산하기</button>
+    </form>
+    <div id="out" class="out-box" aria-live="polite"></div>
+  </section>
+  <section class="pseo-box guide">
+    <h2>평균 평점 계산 방법</h2>
+    <p>평균 평점은 (과목 학점 × 등급 점수)의 합을 평점 반영 학점의 합으로 나눈 값입니다. 4.5 만점은 A+ 4.5, A0 4.0, B+ 3.5, B0 3.0, C+ 2.5, C0 2.0, D+ 1.5, D0 1.0, F 0점을 씁니다. 4.3 만점은 A+ 4.3, A0 4.0, A- 3.7처럼 0.3점 간격의 마이너스 등급이 있습니다. P(통과)·NP 과목은 이수 학점에는 들어가도 평균에는 넣지 않는 것이 일반적이어서 계산에서 뺍니다. 결과는 소수 셋째 자리에서 버립니다.</p>
+    <h3>학교 규정과 다른 부분</h3>
+    <p>F 과목을 평균에 넣는지, 재수강 전 성적을 지우는지, 소수점을 반올림하는지 버리는지는 학교마다 다릅니다. 100점 환산 점수도 학교별 공식이 달라 이 계산기는 따로 보여 주지 않습니다. 장학금과 졸업 사정은 학사 시스템에 찍힌 공식 평점이 기준입니다.</p>
+    <p class="source">근거: 계산식 공개(이 페이지) · 확인일 2026-12-05 · <a href="/life-calculator/methodology/">계산 기준·출처</a></p>
+  </section>
+  <section class="pseo-box">
+    <h2>함께 쓰는 계산기</h2>
+    <ul class="steps">
+      <li><a href="/life-calculator/ko/student-loan-repay/">학자금 대출 상환 계산기</a></li>
+      <li><a href="/life-calculator/ko/date-add-subtract/">날짜 더하기·빼기 계산기</a></li>
+      <li><a href="/life-calculator/ko/hourly-to-monthly-wage/">시급·주휴수당 월급 계산기</a></li>
+    </ul>
+  </section>
+  <section class="pseo-box">
+    <h2>자주 묻는 질문</h2>
+    <details open><summary><strong>A0와 A는 같은가요?</strong></summary><p>같습니다. 등급만 적으면 A0, B0처럼 0 등급으로 처리합니다.</p></details>
+    <details><summary><strong>P 과목은 왜 빠지나요?</strong></summary><p>P/F 과목은 등급 점수가 없어서 평균 평점 계산에서 빼는 것이 일반적입니다.</p></details>
+    <details><summary><strong>4.5 만점을 4.3 만점으로 바꿀 수 있나요?</strong></summary><p>학교마다 환산표가 달라서 이 계산기는 변환하지 않습니다. 입사·대학원 지원서의 환산 기준을 확인하세요.</p></details>
+  </section>
+  <p class="fine">계산 결과는 참고용입니다. 입력값은 서버로 보내지 않고 이 기기 브라우저에서만 계산합니다.</p>
+</main>
+<footer class="site"><div class="wrap"><p><strong>생활계산서</strong> · <a href="/life-calculator/about/">운영자 소개</a> · <a href="/life-calculator/privacy/">Privacy</a> · <a href="/life-calculator/disclosure/">Disclosure</a></p></div></footer>
+<script src="/life-calculator/js/calc-r2.js"></script>
+<script>
+const C = (typeof CALCR2 !== 'undefined') ? CALCR2 : globalThis.CALCR2;
+const v = (id) => document.getElementById(id).value;
+const won = (x) => Math.round(x).toLocaleString('ko-KR') + '원';
+function calc(){
+const s=v('s'); const rows=v('l').split(/\n/).map(x=>x.trim().split(/\s+/)).filter(x=>x.length>=2).map(([c,g])=>({credit:+c,grade:g.toUpperCase().replace(/^([A-D])$/,'$10')}));
+const x=C.gpa(rows,s); const skipped=rows.filter(r=>!(r.grade in C.SCALES[s])).length;
+return {big:x.gpa.toFixed(2)+' / '+s,sub:'평점 반영 '+x.credits+'학점 · 평점 합 '+x.points+(skipped?' · 제외 '+skipped+'과목(P/F 등)':''),
+verdict:'학교마다 등급 점수와 소수점 처리 방식이 다를 수 있으니 학사 규정의 환산표로 한 번 더 확인하세요.'};
+}
+function render(e){
+  if(e) e.preventDefault();
+  const r = calc();
+  document.getElementById('out').innerHTML = '<p class="big">'+r.big+'</p><p class="sub">'+r.sub+'</p><p><strong>'+r.verdict+'</strong></p>';
+}
+document.getElementById('calcForm').addEventListener('submit', render);
+render();
+</script>
+</body>
+</html>

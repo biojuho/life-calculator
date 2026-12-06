@@ -263,7 +263,7 @@ test('CTA·진단 HTML: 계산 숫자와 필수 문구, enabled가 꺼지면 버
     live: true, diagnosis, won,
   });
   assert.match(live, /href="https:\/\/l7nopd392j\.sens\.kr"/);
-  assert.match(live, /target="_blank" rel="sponsored noopener"/);
+  assert.match(live, /target="_blank" rel="sponsored nofollow noopener"/);
   assert.match(live, /광고 · 제휴 링크/);
   assert.match(live, /이미지는 AI로 만든 예시입니다/);
   assert.match(live, /상담 받고 절약액 확인하기/);

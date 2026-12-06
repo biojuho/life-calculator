@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026 연봉 실수령액 정밀 계산기 — 생활계산서</title>
-<meta name="description" content="연봉을 12로 나눈 월급에서 비과세 월액을 뺀 금액에 4대보험 9.4%와 단순화한 소득세를 적용해 월 실수령액을 가늠합니다.">
+<meta name="description" content="2026년 4대보험 요율(국민연금 4.75%·건강 3.595% 등)과 근로소득공제·기본세율·근로소득세액공제로 연봉의 월 실수령액을 근사 계산합니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://biojuho.github.io/life-calculator/ko/salary-after-tax-2026/">
 <link rel="alternate" hreflang="ko" href="https://biojuho.github.io/life-calculator/ko/salary-after-tax-2026/">
 <link rel="alternate" hreflang="x-default" href="https://biojuho.github.io/life-calculator/en/">
 <meta property="og:title" content="2026 연봉 실수령액 정밀 계산기">
-<meta property="og:description" content="연봉을 12로 나눈 월급에서 비과세 월액을 뺀 금액에 4대보험 9.4%와 단순화한 소득세를 적용해 월 실수령액을 가늠합니다.">
+<meta property="og:description" content="2026년 4대보험 요율(국민연금 4.75%·건강 3.595% 등)과 근로소득공제·기본세율·근로소득세액공제로 연봉의 월 실수령액을 근사 계산합니다.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://biojuho.github.io/life-calculator/ko/salary-after-tax-2026/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/life-calculator/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/life-calculator/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"2026 연봉 실수령액 정밀 계산기","url":"https://biojuho.github.io/life-calculator/ko/salary-after-tax-2026/","applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"실제 급여명세서와 차이가 나요.","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 소득세를 간이세액표 대신 단순 공식으로 구하고 지방소득세를 따로 떼지 않습니다. 정확한 값은 국세청 홈택스의 근로소득 간이세액표 조회로 확인하세요."}},{"@type":"Question","name":"비과세 월액에는 무엇이 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"대표적으로 식대(월 20만원 한도), 자가운전보조금(월 20만원 한도), 일정 요건의 육아수당이 있습니다. 회사 급여명세서에 비과세로 표시된 금액을 더해 넣으세요."}},{"@type":"Question","name":"연말정산 환급은 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"반영되지 않습니다. 매달 떼는 세금은 추정치이고 다음 해 연말정산에서 실제 세액과 차이를 정산합니다."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"2026 연봉 실수령액 정밀 계산기","item":"https://biojuho.github.io/life-calculator/ko/salary-after-tax-2026/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"2026 연봉 실수령액 정밀 계산기","url":"https://biojuho.github.io/life-calculator/ko/salary-after-tax-2026/","applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"간이세액표 금액과 왜 다른가요?","acceptedAnswer":{"@type":"Answer","text":"간이세액표는 월급 구간별로 미리 계산해 둔 표이고, 이 계산기는 같은 법 조항으로 1년 세금을 구해 12로 나눈 값입니다. 차이는 연말정산 때 환급이나 추가 납부로 맞춰집니다."}},{"@type":"Question","name":"기본공제 인원에는 누구를 넣나요?","acceptedAnswer":{"@type":"Answer","text":"본인과 연 소득금액 100만원 이하인 배우자, 나이·소득 요건을 갖춘 부양가족을 더한 수입니다. 1명 늘 때마다 과세표준에서 150만원이 빠집니다."}},{"@type":"Question","name":"2027년에는 국민연금이 더 오르나요?","acceptedAnswer":{"@type":"Answer","text":"국민연금 보험료율은 2026년 9.5%에서 해마다 0.5%p씩 올라 2033년 13%가 됩니다. 근로자 부담은 해마다 0.25%p씩 늘어납니다."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"2026 연봉 실수령액 정밀 계산기","item":"https://biojuho.github.io/life-calculator/ko/salary-after-tax-2026/"}]}]}</script>
 <script src="/life-calculator/js/track.js" defer></script>
 <script src="/life-calculator/js/share.js" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
@@ -51,7 +51,7 @@
   <section class="pseo-box">
     <form id="calcForm">
       <label class="fld"><span>연봉(만원)</span><input id="in_sal" type="number" step="any" value="5000"></label>
-<label class="fld"><span>부양가족(본인포함)</span><input id="in_dep" type="number" step="any" value="1"></label>
+<label class="fld"><span>기본공제 인원(본인 포함)</span><input id="in_dep" type="number" step="any" value="1"></label>
 <label class="fld"><span>비과세 월액(만원)</span><input id="in_ntax" type="number" step="any" value="20"></label>
       <button class="btn primary" type="submit">계산하기</button>
     </form>
@@ -64,37 +64,40 @@
   </section>
   <section class="pseo-box">
     <h2>자주 묻는 질문</h2>
-    <details open><summary><strong>실제 급여명세서와 차이가 나요.</strong></summary><p>이 계산기는 소득세를 간이세액표 대신 단순 공식으로 구하고 지방소득세를 따로 떼지 않습니다. 정확한 값은 국세청 홈택스의 근로소득 간이세액표 조회로 확인하세요.</p></details>
-    <details><summary><strong>비과세 월액에는 무엇이 들어가나요?</strong></summary><p>대표적으로 식대(월 20만원 한도), 자가운전보조금(월 20만원 한도), 일정 요건의 육아수당이 있습니다. 회사 급여명세서에 비과세로 표시된 금액을 더해 넣으세요.</p></details>
-    <details><summary><strong>연말정산 환급은 반영되나요?</strong></summary><p>반영되지 않습니다. 매달 떼는 세금은 추정치이고 다음 해 연말정산에서 실제 세액과 차이를 정산합니다.</p></details>
+    <details open><summary><strong>간이세액표 금액과 왜 다른가요?</strong></summary><p>간이세액표는 월급 구간별로 미리 계산해 둔 표이고, 이 계산기는 같은 법 조항으로 1년 세금을 구해 12로 나눈 값입니다. 차이는 연말정산 때 환급이나 추가 납부로 맞춰집니다.</p></details>
+    <details><summary><strong>기본공제 인원에는 누구를 넣나요?</strong></summary><p>본인과 연 소득금액 100만원 이하인 배우자, 나이·소득 요건을 갖춘 부양가족을 더한 수입니다. 1명 늘 때마다 과세표준에서 150만원이 빠집니다.</p></details>
+    <details><summary><strong>2027년에는 국민연금이 더 오르나요?</strong></summary><p>국민연금 보험료율은 2026년 9.5%에서 해마다 0.5%p씩 올라 2033년 13%가 됩니다. 근로자 부담은 해마다 0.25%p씩 늘어납니다.</p></details>
   </section>
   <section class="pseo-box">
     <h3>함께 많이 쓰는 계산기</h3>
-    <ul><li><a href="/life-calculator/ko/freelancer-33-tax-refund/?utm_source=life_calc&utm_medium=pseo_loop&utm_campaign=salary-after-tax-2026">프리랜서 3.3% 원천징수·환급 예상 계산기</a></li>
-<li><a href="/life-calculator/ko/comprehensive-income-tax-est/?utm_source=life_calc&utm_medium=pseo_loop&utm_campaign=salary-after-tax-2026">종합소득세 예상 납부액 간편 계산기</a></li>
-<li><a href="/life-calculator/ko/hourly-to-monthly-wage/?utm_source=life_calc&utm_medium=pseo_loop&utm_campaign=salary-after-tax-2026">시급·주휴수당 포함 월급 계산기</a></li></ul>
+    <ul><li><a href="/life-calculator/ko/hourly-to-monthly-wage/">시급·주휴수당 포함 월급 계산기</a></li>
+<li><a href="/life-calculator/ko/annual-leave-allowance/">미사용 연차수당 계산기</a></li>
+<li><a href="/life-calculator/ko/unemployment-benefit-est/">실업급여 예상 수령액·기간 계산기</a></li>
+<li><a href="/life-calculator/ko/freelancer-33-tax-refund/">프리랜서 3.3% 원천징수·환급 예상 계산기</a></li></ul>
   </section>
 
 <!-- LC_ADSENSE_GUIDE_START -->
   <section class="pseo-box guide" id="lc-editorial-guide">
     <h2>2026 연봉 실수령액 정밀 계산기 계산 방법</h2>
-    <p>세전 월급은 연봉 ÷ 12이고, 비과세 월액(식대 월 20만원 등)을 뺀 금액을 과세 기준으로 씁니다. 4대보험은 과세 기준 금액의 9.4%로 잡고, 근로소득세는 과세 기준에서 150만원을 뺀 금액의 6%로 단순화해 계산합니다. 실수령액은 세전 월급 − 4대보험 − 소득세입니다. 실제 회사 급여는 국세청 근로소득 간이세액표에 부양가족 수를 넣어 소득세를 떼고, 지방소득세(소득세의 10%)도 함께 빠집니다.</p>
+    <p>세전 월급은 연봉 ÷ 12이고, 비과세 월액(식대 월 20만원 등)을 뺀 금액에 2026년 근로자 부담 4대보험을 적용합니다. 국민연금 4.75%(기준소득월액 41만~659만원), 건강보험 3.595%, 장기요양은 건강보험료 × 13.14%(0.9448 ÷ 7.19), 고용보험 0.9%입니다. 소득세는 연간 총급여에서 근로소득공제(소득세법 제47조), 기본공제 인원 × 150만원, 4대보험료 공제를 뺀 과세표준에 기본세율과 누진공제를 적용하고, 근로소득세액공제(제59조)를 뺀 결정세액을 12로 나눠 구합니다. 지방소득세는 그 10%입니다.</p>
     <h3>입력칸 기본값으로 계산한 예시</h3>
-    <table class="kv"><tbody><tr><th scope="row">연봉(만원)</th><td>5,000</td></tr><tr><th scope="row">부양가족(본인포함)</th><td>1</td></tr><tr><th scope="row">비과세 월액(만원)</th><td>20</td></tr><tr><th scope="row">결과</th><td><strong>3,645,800원</strong></td></tr><tr><th scope="row">세부</th><td>세전 월급 4,166,667원 · 공제 합계 520,867원</td></tr></tbody></table>
+    <table class="kv"><tbody><tr><th scope="row">연봉(만원)</th><td>5,000</td></tr><tr><th scope="row">기본공제 인원(본인 포함)</th><td>1</td></tr><tr><th scope="row">비과세 월액(만원)</th><td>20</td></tr><tr><th scope="row">결과</th><td><strong>3,553,749원/월</strong></td></tr><tr><th scope="row">세부</th><td>세전 월급 4,166,667원 · 4대보험 385,425원 · 소득세 206,811원 · 지방소득세 20,681원</td></tr></tbody></table>
     <p class="note">위 숫자는 입력칸에 미리 넣어 둔 값을 이 페이지 계산식에 그대로 넣은 결과이며, 특정인의 실제 사례가 아닙니다.</p>
     <h3>결과를 볼 때 확인할 점</h3>
-    <p>부양가족 수 입력은 현재 계산식에 반영되지 않습니다. 국민연금은 기준소득월액 상한이 있어 고소득자는 실제 공제가 9.4%보다 낮을 수 있고, 2026년 보험료율 조정분도 회사 급여 시스템과 다를 수 있으니 급여명세서의 공제 항목과 비교해 보세요.</p>
+    <p>회사는 국세청 근로소득 간이세액표로 매달 세금을 떼므로 이 결과와 월 몇천 원에서 몇만 원 차이가 날 수 있고, 차이는 다음 해 연말정산에서 정산됩니다. 자녀세액공제, 표준세액공제, 보험료·의료비 같은 특별공제는 넣지 않았습니다. 국민연금 상·하한은 2026년 7월부터 적용되는 값입니다.</p>
     <p class="source">기준 안내: 이 페이지의 계산식과 공개 법령·기관 안내 · <a href="/life-calculator/methodology/#principles">계산 기준·출처</a></p>
   </section>
 <!-- LC_ADSENSE_GUIDE_END -->
 </main>
 <footer class="site"><div class="wrap"><p><strong>생활계산서</strong> · <a href="/life-calculator/privacy/">Privacy</a> · <a href="/life-calculator/contact/">Contact</a> · <a href="/life-calculator/terms/">Terms</a> · <a href="/life-calculator/disclosure/">Disclosure</a></p></div></footer>
+<footer class="site"><div class="wrap"><p><strong>생활계산서</strong> · <a href="/life-calculator/privacy/">Privacy</a> · <a href="/life-calculator/disclosure/">Disclosure</a></p></div></footer>
+<script src="/life-calculator/js/kr2026.js"></script>
 <script>
 function v(k){ return Number(document.getElementById('in_'+k)?.value)||0; }
 function fmtUSD(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
 function fmtKRW(x){ return Math.round(x).toLocaleString('ko-KR') + '원'; }
 function calc(){
-  const sal=v('sal')*10000, m=sal/12, nt=v('ntax')*10000, taxBase=Math.max(0,m-nt); const ins=taxBase*0.094; const itax=Math.max(0,(taxBase-1500000)*0.06); const net=m-ins-itax; return {big:fmtKRW(net), sub:`세전 월급 ${fmtKRW(m)} · 공제 합계 ${fmtKRW(ins+itax)}`, verdict:`연봉 ${v('sal')}만원 기준 월 실수령액은 약 ${fmtKRW(net)}입니다.`};
+  const r=KR2026.salaryNet(v('sal')*10000, v('dep'), v('ntax')*10000); return {big:fmtKRW(r.net)+'/월', sub:`세전 월급 ${fmtKRW(r.gross)} · 4대보험 ${fmtKRW(r.ins.total)} · 소득세 ${fmtKRW(r.incomeTaxMonthly)} · 지방소득세 ${fmtKRW(r.localTax)}`, verdict:`연봉 ${v('sal')}만원, 공제 인원 ${v('dep')}명 기준 월 실수령액은 약 ${fmtKRW(r.net)}입니다(2026년 요율, 연간 결정세액 근사).`};
 }
 function render(e){
   if(e) e.preventDefault();

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>적금 이자 계산기 (단리·세후 15.4%) — 생활계산서</title>
+<meta name="description" content="매월 넣는 금액, 연 이율, 기간을 넣으면 정기적금 단리 이자와 이자소득세 15.4%를 뺀 세후 만기 수령액을 계산합니다. 비과세 계좌도 비교합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://biojuho.github.io/life-calculator/ko/installment-savings-interest/">
+<meta property="og:title" content="적금 이자 계산기 (단리·세후 15.4%) — 생활계산서">
+<meta property="og:description" content="매월 넣는 금액, 연 이율, 기간을 넣으면 정기적금 단리 이자와 이자소득세 15.4%를 뺀 세후 만기 수령액을 계산합니다. 비과세 계좌도 비교합니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://biojuho.github.io/life-calculator/ko/installment-savings-interest/">
+<meta property="og:image" content="https://biojuho.github.io/life-calculator/assets/og/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/life-calculator/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/life-calculator/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"적금 이자 계산기 (단리·세후 15.4%)","description":"매월 넣는 금액, 연 이율, 기간을 넣으면 정기적금 단리 이자와 이자소득세 15.4%를 뺀 세후 만기 수령액을 계산합니다. 비과세 계좌도 비교합니다.","url":"https://biojuho.github.io/life-calculator/ko/installment-savings-interest/","inLanguage":"ko","applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"생활계산서","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"KR 계산기","item":"https://biojuho.github.io/life-calculator/ko/"},{"@type":"ListItem","position":3,"name":"적금 이자 계산기 (단리·세후 15.4%)","item":"https://biojuho.github.io/life-calculator/ko/installment-savings-interest/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"적금 금리 3.5%면 이자가 3.5%인가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 매달 넣은 돈의 예치 기간이 달라서 12개월 단리 적금의 실제 이자는 원금 대비 약 1.9% 수준입니다(3.5% × 13 ÷ 24)."}},{"@type":"Question","name":"세금 15.4%는 어디서 나오나요?","acceptedAnswer":{"@type":"Answer","text":"이자소득세 14%와 그 10%인 지방소득세 1.4%를 더한 값입니다."}},{"@type":"Question","name":"월복리 적금도 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 단리 정기적금 기준입니다. 월복리 상품은 은행 상품설명서의 예시 금액을 함께 확인하세요."}}]}</script>
+<script src="/life-calculator/js/track.js" defer></script>
+<script src="/life-calculator/js/share.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
+<style>
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fld input,.fld select{padding:10px 12px;border:1px solid #d7d0c3;border-radius:8px;font-size:16px;background:#fff}
+.pseo-box{background:#fff;border:1px solid #e6dfd1;border-radius:14px;padding:22px;margin:18px 0}
+.out-box{background:#f8f5ee;border-left:4px solid #2b5b4e;padding:16px;border-radius:10px;margin-top:16px}
+.big{font-size:28px;font-weight:700;margin:4px 0;color:#1d3f35}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;border:1px solid #2b5b4e;color:#2b5b4e;font-weight:600;margin-right:8px;margin-top:8px;cursor:pointer}
+.btn.primary{background:#2b5b4e;color:#fff}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap hbar">
+    <a class="brand" href="/life-calculator/ko/">
+      <span class="seal">計</span>
+      <span><strong>생활계산서</strong><small>바로 쓰는 생활 계산기</small></span>
+    </a>
+    <nav class="top">
+      <a href="/life-calculator/">Home</a>
+      <a href="/life-calculator/ko/">KR 계산기</a>
+      <a href="/life-calculator/methodology/">계산 기준</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" style="max-width:860px;margin:24px auto;padding:0 16px">
+  <nav class="crumbs" aria-label="이동 경로"><a href="/life-calculator/">생활계산서</a> › <a href="/life-calculator/ko/">KR 계산기</a> › 적금 이자 계산기 (단리·세후 15.4%)</nav>
+  <h1>적금 이자 계산기 (세후 수령액)</h1>
+  <p>정기적금은 매달 넣은 돈마다 예치 기간이 달라서, 광고에 적힌 연 이율을 원금 전체에 곱하면 실제 이자보다 크게 나옵니다. 월 납입액과 기간을 넣어 회차별 이자를 합친 금액과 세금을 뺀 실제 수령액을 확인하세요.</p>
+  <section class="pseo-box">
+    <form id="calcForm">
+<label class="fld"><span>월 납입액(원)</span><input id="m" type="number" value="500000" min="0" step="10000"></label>
+<label class="fld"><span>연 이율(%)</span><input id="r" type="number" value="3.5" min="0" step="0.05"></label>
+<label class="fld"><span>기간(개월)</span><input id="n" type="number" value="12" min="1" max="120"></label>
+<label class="fld"><span>과세 구분</span><select id="t"><option value="normal">일반과세 15.4%</option><option value="none">비과세</option></select></label>
+      <button class="btn primary" type="submit">계산하기</button>
+    </form>
+    <div id="out" class="out-box" aria-live="polite"></div>
+  </section>
+  <section class="pseo-box guide">
+    <h2>적금 이자 계산 방법</h2>
+    <p>정기적금 단리 이자는 월 납입액 × 연 이율 ÷ 12 × n(n+1) ÷ 2로 구합니다. 첫 달에 넣은 돈은 n개월, 마지막 달에 넣은 돈은 1개월만 이자가 붙기 때문에 평균 예치 기간은 (n+1)÷2개월입니다. 이자에는 소득세법 제129조의 이자소득 원천징수세율 14%와 그 10%인 지방소득세 1.4%를 합친 15.4%가 붙고, 각 세금은 10원 미만을 버립니다. 비과세종합저축처럼 세금이 없는 계좌는 과세 구분을 비과세로 바꾸면 됩니다.</p>
+    <h3>결과를 볼 때 확인할 점</h3>
+    <p>은행마다 납입일이 늦어지면 이자를 깎거나 만기일을 미루는 규칙이 있고, 자유적금은 넣은 날짜별로 이자가 달라 이 계산과 차이가 납니다. 우대금리는 조건을 모두 채웠을 때만 붙으므로 기본 금리로 한 번 더 계산해 두는 편이 안전합니다. 정확한 금액은 가입한 은행의 만기 예상 조회에서 확인하세요.</p>
+    <p class="source">근거: <a href="https://www.law.go.kr/법령/소득세법/제129조" rel="noopener" target="_blank">소득세법 제129조(원천징수세율)</a> · <a href="https://www.law.go.kr/법령/지방세법/제103조의13" rel="noopener" target="_blank">지방세법 제103조의13(개인지방소득세 특별징수)</a> · 확인일 2026-12-05 · <a href="/life-calculator/methodology/">계산 기준·출처</a></p>
+  </section>
+  <section class="pseo-box">
+    <h2>함께 쓰는 계산기</h2>
+    <ul class="steps">
+      <li><a href="/life-calculator/ko/deposit-interest/">예금 이자 계산기</a></li>
+      <li><a href="/life-calculator/ko/credit-loan-monthly/">신용대출 월 상환액 계산기</a></li>
+      <li><a href="/life-calculator/ko/subscription-audit-annual/">구독료 연간 합계 점검</a></li>
+    </ul>
+  </section>
+  <section class="pseo-box">
+    <h2>자주 묻는 질문</h2>
+    <details open><summary><strong>적금 금리 3.5%면 이자가 3.5%인가요?</strong></summary><p>아닙니다. 매달 넣은 돈의 예치 기간이 달라서 12개월 단리 적금의 실제 이자는 원금 대비 약 1.9% 수준입니다(3.5% × 13 ÷ 24).</p></details>
+    <details><summary><strong>세금 15.4%는 어디서 나오나요?</strong></summary><p>이자소득세 14%와 그 10%인 지방소득세 1.4%를 더한 값입니다.</p></details>
+    <details><summary><strong>월복리 적금도 계산되나요?</strong></summary><p>이 계산기는 단리 정기적금 기준입니다. 월복리 상품은 은행 상품설명서의 예시 금액을 함께 확인하세요.</p></details>
+  </section>
+  <p class="fine">계산 결과는 참고용입니다. 입력값은 서버로 보내지 않고 이 기기 브라우저에서만 계산합니다.</p>
+</main>
+<footer class="site"><div class="wrap"><p><strong>생활계산서</strong> · <a href="/life-calculator/about/">운영자 소개</a> · <a href="/life-calculator/privacy/">Privacy</a> · <a href="/life-calculator/disclosure/">Disclosure</a></p></div></footer>
+<script src="/life-calculator/js/calc-r2.js"></script>
+<script>
+const C = (typeof CALCR2 !== 'undefined') ? CALCR2 : globalThis.CALCR2;
+const v = (id) => document.getElementById(id).value;
+const won = (x) => Math.round(x).toLocaleString('ko-KR') + '원';
+function calc(){
+const m=+v('m'),r=+v('r'),n=+v('n'),t=v('t');
+const x=C.savingsInterest({monthly:m,ratePct:r,months:n,tax:t});
+return {big:won(x.net),sub:'원금 '+won(x.principal)+' · 세전 이자 '+won(x.interest)+' · 세금 '+won(x.tax),
+verdict:'세후 이자는 '+won(x.interest-x.tax)+'입니다. 원금 전체에 연 '+r+'%를 곱한 '+won(Math.round(m*n*r/100*n/12))+'과 비교해 보세요.'};
+}
+function render(e){
+  if(e) e.preventDefault();
+  const r = calc();
+  document.getElementById('out').innerHTML = '<p class="big">'+r.big+'</p><p class="sub">'+r.sub+'</p><p><strong>'+r.verdict+'</strong></p>';
+}
+document.getElementById('calcForm').addEventListener('submit', render);
+render();
+</script>
+</body>
+</html>

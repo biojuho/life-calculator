@@ -7,10 +7,52 @@
     <language>ko</language>
     <atom:link href="https://biojuho.github.io/life-calculator/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>학점 계산기 (4.5·4.3 만점 평균 평점)</title>
+      <link>https://biojuho.github.io/life-calculator/ko/gpa-calculator/</link>
+      <guid>https://biojuho.github.io/life-calculator/ko/gpa-calculator/</guid>
+      <description>과목별 학점·등급으로 4.5·4.3 만점 평균 평점 계산</description>
+    </item>
+    <item>
+      <title>출산 예정일 계산기 (마지막 생리 시작일 기준)</title>
+      <link>https://biojuho.github.io/life-calculator/ko/pregnancy-due-date/</link>
+      <guid>https://biojuho.github.io/life-calculator/ko/pregnancy-due-date/</guid>
+      <description>마지막 생리 시작일·주기 보정 네겔레 법칙 출산 예정일과 임신 주수</description>
+    </item>
+    <item>
+      <title>100일·1000일 기념일 계산기 (커플·아기 백일)</title>
+      <link>https://biojuho.github.io/life-calculator/ko/anniversary-100-days/</link>
+      <guid>https://biojuho.github.io/life-calculator/ko/anniversary-100-days/</guid>
+      <description>시작일 포함 100일·200일·1000일과 주년 날짜·요일 계산</description>
+    </item>
+    <item>
+      <title>날짜 더하기·빼기 계산기 (일·주·개월)</title>
+      <link>https://biojuho.github.io/life-calculator/ko/date-add-subtract/</link>
+      <guid>https://biojuho.github.io/life-calculator/ko/date-add-subtract/</guid>
+      <description>N일·N주·N개월 뒤 날짜와 요일, 두 날짜 사이 일수 계산</description>
+    </item>
+    <item>
+      <title>2026 영업일 계산기 (공휴일·대체공휴일 반영)</title>
+      <link>https://biojuho.github.io/life-calculator/ko/business-days-2026/</link>
+      <guid>https://biojuho.github.io/life-calculator/ko/business-days-2026/</guid>
+      <description>2026년 공휴일·대체공휴일·노동절·제헌절 반영 영업일 수와 N영업일 뒤 날짜</description>
+    </item>
+    <item>
+      <title>예금 이자 계산기 (단리·월복리, 세후)</title>
+      <link>https://biojuho.github.io/life-calculator/ko/deposit-interest/</link>
+      <guid>https://biojuho.github.io/life-calculator/ko/deposit-interest/</guid>
+      <description>정기예금 단리·월복리 이자 비교와 세후 만기 금액 계산</description>
+    </item>
+    <item>
+      <title>적금 이자 계산기 (단리·세후 15.4%)</title>
+      <link>https://biojuho.github.io/life-calculator/ko/installment-savings-interest/</link>
+      <guid>https://biojuho.github.io/life-calculator/ko/installment-savings-interest/</guid>
+      <description>정기적금 단리 이자와 이자소득세 15.4% 공제 후 세후 수령액 계산</description>
+    </item>
+    <item>
       <title>생활계산서 — 2026 생활 계산기 허브</title>
       <link>https://biojuho.github.io/life-calculator/</link>
       <guid>https://biojuho.github.io/life-calculator/</guid>
-      <description>2026년 법정 요율 기반 연봉·전기요금·대출·이사·전역일 무료 계산기 70+종 모음</description>
+      <description>2026년 법정 요율 기반 연봉·전기요금·대출·이사·전역일 계산기 70여 종 모음</description>
     </item>
     <item>
       <title>가성비컷 구매 전 3단계 체크표 허브</title>

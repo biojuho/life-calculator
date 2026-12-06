@@ -8,13 +8,13 @@
   'use strict';
   var ROOT_BASE = 'https://biojuho.github.io/life-calculator/';
   var BASE = ROOT_BASE + 'tools/';
-  var TOOLS = ['salary', 'loan', 'severance', 'vat', 'electricity', 'area', 'moving', 'dday', 'internet', 'internet-contract', 'rental', 'water-rental', 'counter', 'car-lease', 'tutoring', 'demolition', 'tire-rental'];
+  var TOOLS = ['salary', 'loan', 'severance', 'vat', 'electricity', 'area', 'moving', 'dday', 'internet', 'internet-contract', 'rental', 'water-rental', 'counter', 'car-lease', 'tutoring', 'demolition', 'tire-rental', 'taea-insurance', 'debt-relief'];
   var CARDS = {
     moving: {
       path: 'daangn-moving/',
       badge: '포장이사 체크',
       title: '포장이사 추가금 5가지 체크 & 5줄 질문지 복사',
-      desc: '사다리차·가전 분해·특약 5줄을 무료로 복사해 견적 전 확인하세요.',
+      desc: '사다리차·가전 분해·특약 5줄을 복사해 견적 전 확인하세요.',
       cta: '질문지·계산기 열기 →',
     },
     'car-lease': {
@@ -142,7 +142,7 @@
     btn.style.cssText = 'display:inline-block;padding:10px 16px;border-radius:10px;background:#3182f6;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none';
 
     var note = document.createElement('p');
-    note.textContent = '생활계산서 무료 계산 도구 · 제휴 상담은 선택 시 안내 페이지에서 고지';
+    note.textContent = '생활계산서 계산 도구 · 제휴 상담은 선택 시 안내 페이지에서 고지';
     note.style.cssText = 'margin:10px 0 0;font-size:12px;color:#6b7684';
 
     box.appendChild(badge);

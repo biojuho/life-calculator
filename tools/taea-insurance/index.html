@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>태아보험 12주·22주 마감 진단 및 30세 vs 100세 총납입액 계산기 — 생활계산서</title>
+  <meta name="description" content="임신 12주 1차 기형아 검사 전 가입 진단, 30세 만기 vs 100세 만기 20년 가정 납입액 비교, 필수 태아특약 3종과 설계사 질문지 3줄을 개인정보 입력 없이 확인하세요.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://biojuho.github.io/life-calculator/tools/taea-insurance/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="태아보험 12주 마감 진단 · 30세 vs 100세 20년 총납입액 계산기">
+  <meta property="og:description" content="전화번호 입력 없이 임신 주수별 가입 가능 여부와 20년 가정 총납입액 차이를 30초 만에 비교합니다.">
+  <meta property="og:url" content="https://biojuho.github.io/life-calculator/tools/taea-insurance/">
+  <meta property="og:image" content="https://biojuho.github.io/life-calculator/assets/og/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "태아보험 12주 마감 진단 및 20년 총납입액 계산기",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "생활계산서", "item": "https://biojuho.github.io/life-calculator/" },
+      { "@type": "ListItem", "position": 2, "name": "태아보험 12주 마감 진단 계산기", "item": "https://biojuho.github.io/life-calculator/tools/taea-insurance/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "태아보험은 왜 임신 12주 이전에 알아보는 편이 유리한가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "임신 11~13주 1차 기형아 검사나 산전 이상 소견이 기록되면 태아특약 가입이 제한되거나 유보될 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "태아특약 필수 3종은 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "저체중아 입원일당, 선천이상 수술비, 신생아 질병 입원일당 3종이 핵심이며 임신 22주 이내에만 추가할 수 있습니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #FAF9F6; color: #141413; font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+    .skip-link { position: absolute; left: -9999px; top: 0; background: #141413; color: #FFF; padding: 8px 12px; z-index: 999; }
+    .skip-link:focus { left: 8px; top: 8px; }
+    :focus-visible { outline: 3px solid #B4432C; outline-offset: 2px; }
+    .ftc { background: #F1EFEA; color: #52524E; border-bottom: 1px solid #DCD9D0; font-size: 12px; padding: 8px 14px; text-align: center; }
+    header.site { border-bottom: 1px solid #DCD9D0; background: #FAF9F6; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 14px 16px; }
+    .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { text-decoration: none; color: #141413; font-weight: 800; font-size: 17px; }
+    .nav-links a { text-decoration: none; color: #3F3F3B; font-size: 13px; margin-left: 10px; }
+    .hero { padding: 20px 0 16px; border-bottom: 2px solid #141413; }
+    .hero h1 { font-size: 24px; line-height: 1.32; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .hero p { margin: 0; color: #3F3F3B; font-size: 15px; }
+    .section { padding: 20px 0; border-bottom: 1px solid #DCD9D0; }
+    .section h2 { font-size: 18px; margin: 0 0 12px; color: #141413; }
+    .progress-wrap { margin-bottom: 16px; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #3F3F3B; margin-bottom: 6px; }
+    .progress-bar { width: 100%; height: 8px; background: #E6E3DB; overflow: hidden; }
+    .progress-fill { height: 100%; width: 33%; background: #B4432C; transition: width 0.2s ease; }
+    .step { margin-bottom: 16px; }
+    .step-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { min-height: 44px; display: inline-flex; align-items: center; border: 1.5px solid #C8C4B8; background: #FFFFFF; color: #141413; padding: 9px 13px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .chip[aria-pressed="true"] { border-color: #B4432C; background: #B4432C; color: #FFFFFF; }
+    .result-box { background: #FFFFFF; border-top: 3px solid #B4432C; border-bottom: 1px solid #DCD9D0; padding: 18px 16px; margin-top: 12px; }
+    .res-badge { font-size: 13px; font-weight: 700; color: #B4432C; margin-bottom: 6px; }
+    .res-main { font-size: 22px; font-weight: 800; margin: 0 0 8px; font-variant-numeric: tabular-nums; }
+    .res-sub { font-size: 14px; color: #3F3F3B; margin: 0 0 14px; }
+    .savings-bar { background: #F1EFEA; padding: 12px; margin-bottom: 14px; }
+    .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-name { width: 88px; font-weight: 700; }
+    .bar-track { flex: 1; height: 10px; background: #DCD9D0; }
+    .bar-val { height: 100%; background: #141413; transition: width 0.2s ease; }
+    .bar-val.sel { background: #B4432C; }
+    .bar-amt { width: 76px; text-align: right; font-weight: 700; }
+    .cta-btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; text-align: center; background: #141413; color: #FFFFFF; text-decoration: none; padding: 12px 16px; font-size: 16px; font-weight: 700; border: none; cursor: pointer; }
+    .cta-btn.accent { background: #B4432C; margin-top: 10px; }
+    .copy-box { background: #FFFFFF; border-left: 3px solid #141413; padding: 12px 14px; font-size: 14px; white-space: pre-line; margin-bottom: 10px; }
+    details { background: #FFFFFF; border: 1px solid #DCD9D0; padding: 12px 14px; margin-bottom: 8px; }
+    summary { font-weight: 700; font-size: 15px; cursor: pointer; }
+    details p { margin: 8px 0 0; font-size: 14px; color: #3F3F3B; }
+    .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; background: #141413; color: #FFFFFF; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 10px; z-index: 100; border-top: 2px solid #B4432C; }
+    .sticky-cta-info { font-size: 13px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+    .sticky-cta a { min-height: 44px; display: inline-flex; align-items: center; background: #B4432C; color: #FFFFFF; text-decoration: none; padding: 9px 14px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+    .share-bar, [data-share-sns] { display: none !important; }
+    footer { padding: 20px 0 36px; font-size: 13px; color: #6B6B65; }
+  </style>
+  <script src="../../js/track.js" defer></script>
+  <script src="../../js/embed-mode.js" defer></script>
+  <script src="../../js/share.js" defer></script>
+</head>
+<body data-no-sns="true">
+  <a class="skip-link" href="#mainContent">본문 바로가기</a>
+  <div class="ftc" role="note">
+    [광고 · 경제적 이해관계 고지] 이 페이지의 상담 신청 링크로 제휴 상담이 연결되면 운영자(생활계산서)는 소정의 제휴 수수료를 제공받을 수 있습니다.
+  </div>
+
+  <header class="site">
+    <div class="wrap nav-row">
+      <a class="brand" href="../../">생활계산서</a>
+      <nav class="nav-links" aria-label="주요 계산기">
+        <a href="../../tools/internet/">인터넷 비교</a>
+        <a href="../car-lease/">장기렌트</a>
+        <a href="../debt-relief/">채무조정</a>
+        <a href="../demolition/">상가철거</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="mainContent">
+    <section class="hero">
+      <h1>임신 12주 검사 전 태아특약 진단 및 20년 총납입액 계산기</h1>
+      <p>전화번호 입력 없이 현재 임신 주수별 가입 가능 여부와 30세·혼합형·100세 만기 20년 가정 납입 범위를 30초 만에 계산해 보세요.</p>
+    </section>
+
+    <section class="section" id="quiz">
+      <h2>3단계 조건 선택 (개인정보 미저장)</h2>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>조건 확인 현황</span><span id="progressText">기본값 적용됨 (항목을 눌러 맞춤 비교)</span></div>
+        <div class="progress-bar" role="progressbar" aria-label="조건 선택 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="step">
+        <div class="step-title" id="lblWeek">1. 현재 임신 주수는 어느 시기인가요?</div>
+        <div class="chips" role="group" aria-labelledby="lblWeek">
+          <button type="button" class="chip" data-group="week" data-val="w12" aria-pressed="true">12주 이전 (1차 기형아 검사 전)</button>
+          <button type="button" class="chip" data-group="week" data-val="w22" aria-pressed="false">13~22주 (가입 가능·마감 임박)</button>
+          <button type="button" class="chip" data-group="week" data-val="over" aria-pressed="false">23주 이상 (태아특약 마감)</button>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title" id="lblTerm">2. 비교하려는 만기 구성을 골라 주세요</div>
+        <div class="chips" role="group" aria-labelledby="lblTerm">
+          <button type="button" class="chip" data-group="term" data-val="t30" aria-pressed="true">30세 만기 실속형 (월 5만 원 가정)</button>
+          <button type="button" class="chip" data-group="term" data-val="tmix" aria-pressed="false">혼합형 (월 7만 원 가정)</button>
+          <button type="button" class="chip" data-group="term" data-val="t100" aria-pressed="false">100세 만기 종합형 (월 10만 원 가정)</button>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title" id="lblPure">3. 적립보험료 포함 여부</div>
+        <div class="chips" role="group" aria-labelledby="lblPure">
+          <button type="button" class="chip" data-group="pure" data-val="zero" aria-pressed="true">적립보험료 0원 순수보장형</button>
+          <button type="button" class="chip" data-group="pure" data-val="refund" aria-pressed="false">만기환급형 (+월 2.5만 원 가정)</button>
+        </div>
+      </div>
+
+      <div class="result-box cta" id="resultBox" data-lc-result="taea" data-campaign="albarich_taea_471" data-promo-url="https://albarich.com/pt/zwFNVlTJjh" data-cta-enabled="true">
+        <div class="res-badge" id="resBadge">1차 기형아 검사 전 골든타임</div>
+        <p class="res-main" id="resMain" aria-live="polite">가정 기준 20년 총납입액: 약 1,200만 원</p>
+        <p class="res-sub" id="resSub">100세 만기 가정안(약 2,400만 원)보다 20년간 약 1,200만 원 적게 내는 계산입니다. 임신 12주 검사 전 필수 태아특약 3종(저체중아·선천이상·신생아 입원) 포함 1:1 비교표를 먼저 받아 두세요.</p>
+
+        <div class="savings-bar" aria-label="20년 가정 총납입액 시각 비교">
+          <div class="bar-row"><span class="bar-name">선택 구성</span><div class="bar-track"><div class="bar-val sel" id="barSel" style="width:50%"></div></div><span class="bar-amt" id="barSelAmt">약 1,200만</span></div>
+          <div class="bar-row"><span class="bar-name">100세 가정</span><div class="bar-track"><div class="bar-val" id="barBase" style="width:100%"></div></div><span class="bar-amt">약 2,400만</span></div>
+        </div>
+
+        <a class="cta-btn accent js-tracked-cta" id="taeaCta" href="https://albarich.com/pt/zwFNVlTJjh" target="_blank" rel="sponsored nofollow noopener noreferrer" data-cta="albarich_taea_471" data-campaign="albarich_taea_471" data-placement="result_box">태아보험 1:1 비교 상담 신청 (광고)</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>설계사 상담 전 복사해서 쓰는 질문지 3줄</h2>
+      <div class="copy-box" id="questionText">1. 적립보험료 0원 순수보장형으로 30세 만기와 100세 만기 2종 비교표만 보내 주세요.
+2. 필수 태아특약 3종(저체중아·선천이상·신생아 입원일당) 포함 여부와 월 보험료를 표시해 주세요.
+3. 출생 후 실손 전환과 중복 특약 정리 기준을 문자로 안내해 주세요.</div>
+      <button type="button" class="cta-btn" id="copyBtn">질문지 3줄 복사하기</button>
+    </section>
+
+    <section class="section" aria-label="자주 묻는 질문">
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>태아보험은 왜 임신 12주 이전에 알아보는 편이 유리한가요?</summary>
+        <p>임신 11~13주 1차 기형아 검사나 산전 이상 소견이 기록되면 태아특약 가입이 제한되거나 유보될 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>태아특약 필수 3종은 무엇인가요?</summary>
+        <p>저체중아 입원일당, 선천이상 수술비, 신생아 질병 입원일당 3종이 핵심이며 임신 22주 이내에만 추가할 수 있습니다.</p>
+      </details>
+    </section>
+  </main>
+
+  <div class="sticky-cta cta" id="stickyCta">
+    <div class="sticky-cta-info">
+      <strong id="stickyTitle">가정 기준 20년 약 1,200만 원</strong><br>
+      <span id="stickySub">100세 가정 대비 약 1,200만 원 차이</span>
+    </div>
+    <a class="js-tracked-cta" id="stickyCtaLink" href="https://albarich.com/pt/zwFNVlTJjh" target="_blank" rel="sponsored nofollow noopener noreferrer" data-cta="albarich_taea_471" data-campaign="albarich_taea_471" data-placement="sticky_bottom">1:1 상담 신청 (광고)</a>
+  </div>
+
+  <footer class="wrap">
+    안내: 본 페이지는 보험상품 판매·모집 페이지가 아니며, 실제 설계·청약 전 제휴 보험대리점의 상품설명서와 약관을 확인하세요. 본 계산기는 20년 납입 가정 시뮬레이션 도구이며 어떠한 개인정보도 서버에 저장하지 않습니다. · <a href="../../tools/internet/">인터넷 요금 비교</a>
+  </footer>
+
+  <script>
+    (function () {
+      var state = { week: "w12", term: "t30", pure: "zero" };
+      var touched = { week: false, term: false, pure: false };
+      var Q_TAEA = "1. 적립보험료 0원 순수보장형으로 30세 만기와 100세 만기 2종 비교표만 보내 주세요.\n2. 필수 태아특약 3종(저체중아·선천이상·신생아 입원일당) 포함 여부와 월 보험료를 표시해 주세요.\n3. 출생 후 실손 전환과 중복 특약 정리 기준을 문자로 안내해 주세요.";
+      var Q_CHILD = "1. 태아특약 마감 이후 기준 출생 직후 가입 가능한 어린이보험 30세·100세 비교표를 보내 주세요.\n2. 적립보험료 0원 순수보장형 기준으로 주요 진단비와 입원 특약을 구분해 주세요.\n3. 출생 후 실손보험 가입 일정과 중복 특약 정리 기준을 문자로 안내해 주세요.";
+
+      function updateProgress() {
+        var cnt = (touched.week ? 1 : 0) + (touched.term ? 1 : 0) + (touched.pure ? 1 : 0);
+        var pct = cnt === 0 ? 33 : (cnt === 1 ? 66 : (cnt === 2 ? 85 : 100));
+        document.getElementById("progressFill").style.width = pct + "%";
+        document.getElementById("progressBar").setAttribute("aria-valuenow", String(pct));
+        document.getElementById("progressText").textContent = cnt === 0
+          ? "기본값 적용됨 (항목을 눌러 맞춤 비교)"
+          : (cnt + " / 3 항목 직접 선택 완료");
+      }
+
+      function render() {
+        var baseMonthly = state.term === "t30" ? 50000 : (state.term === "tmix" ? 70000 : 100000);
+        if (state.pure === "refund") baseMonthly += 25000;
+        var total20 = Math.round((baseMonthly * 240) / 10000);
+        var diff = 2400 - total20;
+        var isOver = state.week === "over";
+        var badge = state.week === "w12"
+          ? "1차 기형아 검사 전 골든타임"
+          : (state.week === "w22" ? "태아특약 22주 마감 임박" : "태아특약 마감 · 어린이보험 비교 권장");
+        var diffText = diff > 0
+          ? "100세 만기 가정안(약 2,400만 원)보다 20년간 약 " + diff.toLocaleString("ko-KR") + "만 원 적게 내는 계산입니다."
+          : (diff < 0
+              ? "100세 만기 순수보장 가정안보다 환급금 적립으로 약 " + Math.abs(diff).toLocaleString("ko-KR") + "만 원 더 부담하는 계산입니다."
+              : "100세 만기 순수보장 가정안과 같은 수준입니다. 적립보험료 0원 기준 비교표를 함께 확인하세요.");
+        var stageNote = isOver
+          ? " 태아특약 가입 기한(22주)이 지나 출생 후 어린이보험 기준으로 비교해야 합니다."
+          : " 임신 22주 전 필수 태아특약 3종(저체중아·선천이상·신생아 입원) 포함 여부를 먼저 확인하세요.";
+
+        document.getElementById("resBadge").textContent = badge;
+        document.getElementById("resMain").textContent = "가정 기준 20년 총납입액: 약 " + total20.toLocaleString("ko-KR") + "만 원";
+        document.getElementById("resSub").textContent = diffText + stageNote;
+
+        var maxVal = Math.max(2400, total20);
+        document.getElementById("barSel").style.width = Math.max(18, Math.round((total20 / maxVal) * 100)) + "%";
+        document.getElementById("barBase").style.width = Math.round((2400 / maxVal) * 100) + "%";
+        document.getElementById("barSelAmt").textContent = "약 " + total20.toLocaleString("ko-KR") + "만";
+
+        document.getElementById("taeaCta").textContent = isOver
+          ? "어린이보험 1:1 비교 상담 신청 (광고)"
+          : "태아보험 1:1 비교 상담 신청 (광고)";
+        document.getElementById("stickyTitle").textContent = "가정 기준 20년 약 " + total20.toLocaleString("ko-KR") + "만 원";
+        document.getElementById("stickySub").textContent = isOver
+          ? "출생 후 어린이보험 비교 권장"
+          : (diff > 0 ? "100세 가정 대비 약 " + diff.toLocaleString("ko-KR") + "만 원 차이" : "순수보장형 비교표 확인 권장");
+        document.getElementById("stickyCtaLink").textContent = isOver ? "어린이보험 상담 (광고)" : "1:1 상담 신청 (광고)";
+        document.getElementById("questionText").textContent = isOver ? Q_CHILD : Q_TAEA;
+        updateProgress();
+      }
+
+      document.querySelectorAll(".chip").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var g = btn.getAttribute("data-group");
+          state[g] = btn.getAttribute("data-val");
+          touched[g] = true;
+          document.querySelectorAll('.chip[data-group="' + g + '"]').forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          render();
+        });
+      });
+
+      var copyTimer = null;
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        var txt = document.getElementById("questionText").textContent;
+        var btn = document.getElementById("copyBtn");
+        function onDone(ok) {
+          btn.textContent = ok ? "질문지 3줄 복사 완료" : "복사 실패 · 직접 드래그해 복사해 주세요";
+          if (copyTimer) clearTimeout(copyTimer);
+          copyTimer = setTimeout(function () { btn.textContent = "질문지 3줄 복사하기"; }, 2000);
+          if (ok && window.__lcTrack) window.__lcTrack("stage", "copy_questions_taea");
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { onDone(true); }).catch(function () { onDone(fallbackCopy(txt)); });
+        } else {
+          onDone(fallbackCopy(txt));
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

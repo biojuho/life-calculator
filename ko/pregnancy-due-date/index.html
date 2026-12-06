@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>출산 예정일 계산기 (마지막 생리 시작일 기준) — 생활계산서</title>
+<meta name="description" content="마지막 생리 시작일과 평소 주기를 넣으면 네겔레 법칙으로 출산 예정일과 오늘 기준 임신 주수를 계산합니다. 초음파로 정한 예정일이 있으면 그 날짜가 우선입니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://biojuho.github.io/life-calculator/ko/pregnancy-due-date/">
+<meta property="og:title" content="출산 예정일 계산기 (마지막 생리 시작일 기준) — 생활계산서">
+<meta property="og:description" content="마지막 생리 시작일과 평소 주기를 넣으면 네겔레 법칙으로 출산 예정일과 오늘 기준 임신 주수를 계산합니다. 초음파로 정한 예정일이 있으면 그 날짜가 우선입니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://biojuho.github.io/life-calculator/ko/pregnancy-due-date/">
+<meta property="og:image" content="https://biojuho.github.io/life-calculator/assets/og/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/life-calculator/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/life-calculator/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"출산 예정일 계산기 (마지막 생리 시작일 기준)","description":"마지막 생리 시작일과 평소 주기를 넣으면 네겔레 법칙으로 출산 예정일과 오늘 기준 임신 주수를 계산합니다. 초음파로 정한 예정일이 있으면 그 날짜가 우선입니다.","url":"https://biojuho.github.io/life-calculator/ko/pregnancy-due-date/","inLanguage":"ko","applicationCategory":"HealthApplication","operatingSystem":"Web"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"생활계산서","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"KR 계산기","item":"https://biojuho.github.io/life-calculator/ko/"},{"@type":"ListItem","position":3,"name":"출산 예정일 계산기 (마지막 생리 시작일 기준)","item":"https://biojuho.github.io/life-calculator/ko/pregnancy-due-date/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"예정일은 왜 280일인가요?","acceptedAnswer":{"@type":"Answer","text":"마지막 생리 시작일부터 평균 40주를 더한 값입니다. 실제 수정은 그보다 약 2주 뒤에 일어난다고 봅니다."}},{"@type":"Question","name":"생리 주기가 35일이면요?","acceptedAnswer":{"@type":"Answer","text":"28일보다 7일 길어서 예정일을 7일 뒤로 옮겨 계산합니다."}},{"@type":"Question","name":"초음파 예정일과 다르면 어느 쪽을 믿나요?","acceptedAnswer":{"@type":"Answer","text":"진료에서 초음파로 정한 예정일을 따르세요. 이 계산은 참고용입니다."}}]}</script>
+<script src="/life-calculator/js/track.js" defer></script>
+<script src="/life-calculator/js/share.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
+<style>
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fld input,.fld select{padding:10px 12px;border:1px solid #d7d0c3;border-radius:8px;font-size:16px;background:#fff}
+.pseo-box{background:#fff;border:1px solid #e6dfd1;border-radius:14px;padding:22px;margin:18px 0}
+.out-box{background:#f8f5ee;border-left:4px solid #2b5b4e;padding:16px;border-radius:10px;margin-top:16px}
+.big{font-size:28px;font-weight:700;margin:4px 0;color:#1d3f35}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;border:1px solid #2b5b4e;color:#2b5b4e;font-weight:600;margin-right:8px;margin-top:8px;cursor:pointer}
+.btn.primary{background:#2b5b4e;color:#fff}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap hbar">
+    <a class="brand" href="/life-calculator/ko/">
+      <span class="seal">計</span>
+      <span><strong>생활계산서</strong><small>바로 쓰는 생활 계산기</small></span>
+    </a>
+    <nav class="top">
+      <a href="/life-calculator/">Home</a>
+      <a href="/life-calculator/ko/">KR 계산기</a>
+      <a href="/life-calculator/methodology/">계산 기준</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" style="max-width:860px;margin:24px auto;padding:0 16px">
+  <nav class="crumbs" aria-label="이동 경로"><a href="/life-calculator/">생활계산서</a> › <a href="/life-calculator/ko/">KR 계산기</a> › 출산 예정일 계산기 (마지막 생리 시작일 기준)</nav>
+  <h1>출산 예정일·임신 주수 계산기</h1>
+  <p>병원에 가기 전 대략적인 출산 예정일과 지금이 임신 몇 주 며칠인지 알고 싶을 때 쓰는 계산기입니다. 마지막 생리 시작일에서 280일(40주)을 더하는 방법을 쓰고, 생리 주기가 28일과 다르면 그 차이만큼 보정합니다.</p>
+  <section class="pseo-box">
+    <form id="calcForm">
+<label class="fld"><span>마지막 생리 시작일</span><input id="a" type="date" value="2026-09-01"></label>
+<label class="fld"><span>평소 생리 주기(일)</span><input id="c" type="number" value="28" min="21" max="40"></label>
+      <button class="btn primary" type="submit">계산하기</button>
+    </form>
+    <div id="out" class="out-box" aria-live="polite"></div>
+  </section>
+  <section class="pseo-box guide">
+    <h2>출산 예정일 계산 방법</h2>
+    <p>네겔레 법칙은 마지막 생리 시작일에 280일을 더해 예정일을 구합니다. 이는 생리 주기 28일, 배란이 주기 14일째에 일어난다고 가정한 값입니다. 주기가 길면 배란이 늦어지므로 (주기 − 28)일만큼 예정일을 뒤로, 짧으면 앞으로 옮깁니다. 임신 주수도 마지막 생리 시작일을 0주 0일로 세며, 같은 보정을 적용합니다.</p>
+    <h3>이 계산의 한계</h3>
+    <p>생리 주기가 불규칙하거나 시작일이 정확하지 않으면 차이가 커집니다. 임신 초기 초음파로 측정한 태아 크기로 예정일을 다시 정하는 경우가 많으니, 진료에서 들은 날짜가 있으면 그 날짜를 기준으로 삼으세요. 이 페이지는 의료 상담을 대신하지 않습니다.</p>
+    <p class="source">근거: <a href="https://health.kdca.go.kr/" rel="noopener" target="_blank">질병관리청 국가건강정보포털</a> · 확인일 2026-12-05 · <a href="/life-calculator/methodology/">계산 기준·출처</a></p>
+  </section>
+  <section class="pseo-box">
+    <h2>함께 쓰는 계산기</h2>
+    <ul class="steps">
+      <li><a href="/life-calculator/ko/anniversary-100-days/">아기 백일 계산기</a></li>
+      <li><a href="/life-calculator/ko/date-add-subtract/">날짜 더하기·빼기 계산기</a></li>
+      <li><a href="/life-calculator/ko/water-intake-daily/">하루 수분 섭취량 계산기</a></li>
+    </ul>
+  </section>
+  <section class="pseo-box">
+    <h2>자주 묻는 질문</h2>
+    <details open><summary><strong>예정일은 왜 280일인가요?</strong></summary><p>마지막 생리 시작일부터 평균 40주를 더한 값입니다. 실제 수정은 그보다 약 2주 뒤에 일어난다고 봅니다.</p></details>
+    <details><summary><strong>생리 주기가 35일이면요?</strong></summary><p>28일보다 7일 길어서 예정일을 7일 뒤로 옮겨 계산합니다.</p></details>
+    <details><summary><strong>초음파 예정일과 다르면 어느 쪽을 믿나요?</strong></summary><p>진료에서 초음파로 정한 예정일을 따르세요. 이 계산은 참고용입니다.</p></details>
+  </section>
+  <p class="fine">계산 결과는 참고용입니다. 입력값은 서버로 보내지 않고 이 기기 브라우저에서만 계산합니다.</p>
+</main>
+<footer class="site"><div class="wrap"><p><strong>생활계산서</strong> · <a href="/life-calculator/about/">운영자 소개</a> · <a href="/life-calculator/privacy/">Privacy</a> · <a href="/life-calculator/disclosure/">Disclosure</a></p></div></footer>
+<script src="/life-calculator/js/calc-r2.js"></script>
+<script>
+const C = (typeof CALCR2 !== 'undefined') ? CALCR2 : globalThis.CALCR2;
+const v = (id) => document.getElementById(id).value;
+const won = (x) => Math.round(x).toLocaleString('ko-KR') + '원';
+function calc(){
+const a=v('a'),c=+v('c')||28; const t=new Date(); const today=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+const x=C.dueDate(a,c,today);
+const now=(x.weeks>=0&&x.left>=0)?('오늘 기준 임신 '+x.weeks+'주 '+x.days+'일, 예정일까지 '+x.left+'일'):'오늘 날짜가 계산 범위 밖입니다';
+return {big:x.due+' ('+x.weekday+')',sub:now,verdict:'계산상 예정일입니다. 실제 분만일은 예정일 전후 2주 안에서 달라지는 경우가 많고, 초음파로 정한 예정일이 있으면 그 날짜를 따르세요.'};
+}
+function render(e){
+  if(e) e.preventDefault();
+  const r = calc();
+  document.getElementById('out').innerHTML = '<p class="big">'+r.big+'</p><p class="sub">'+r.sub+'</p><p><strong>'+r.verdict+'</strong></p>';
+}
+document.getElementById('calcForm').addEventListener('submit', render);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 영업일 계산기 (공휴일·대체공휴일 반영) — 생활계산서</title>
+<meta name="description" content="시작일과 종료일 사이 영업일 수, 또는 시작일로부터 N영업일 뒤 날짜를 계산합니다. 2026년 노동절·제헌절 공휴일과 대체공휴일을 반영했습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://biojuho.github.io/life-calculator/ko/business-days-2026/">
+<meta property="og:title" content="2026 영업일 계산기 (공휴일·대체공휴일 반영) — 생활계산서">
+<meta property="og:description" content="시작일과 종료일 사이 영업일 수, 또는 시작일로부터 N영업일 뒤 날짜를 계산합니다. 2026년 노동절·제헌절 공휴일과 대체공휴일을 반영했습니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://biojuho.github.io/life-calculator/ko/business-days-2026/">
+<meta property="og:image" content="https://biojuho.github.io/life-calculator/assets/og/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/life-calculator/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/life-calculator/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"2026 영업일 계산기 (공휴일·대체공휴일 반영)","description":"시작일과 종료일 사이 영업일 수, 또는 시작일로부터 N영업일 뒤 날짜를 계산합니다. 2026년 노동절·제헌절 공휴일과 대체공휴일을 반영했습니다.","url":"https://biojuho.github.io/life-calculator/ko/business-days-2026/","inLanguage":"ko","applicationCategory":"UtilityApplication","operatingSystem":"Web"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"생활계산서","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"KR 계산기","item":"https://biojuho.github.io/life-calculator/ko/"},{"@type":"ListItem","position":3,"name":"2026 영업일 계산기 (공휴일·대체공휴일 반영)","item":"https://biojuho.github.io/life-calculator/ko/business-days-2026/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2026년 영업일은 며칠인가요?","acceptedAnswer":{"@type":"Answer","text":"주말 104일과 평일에 걸린 공휴일·대체공휴일 16일을 빼면 245일입니다."}},{"@type":"Question","name":"토요일 공휴일도 대체공휴일이 생기나요?","acceptedAnswer":{"@type":"Answer","text":"국경일, 부처님 오신 날, 노동절, 어린이날, 기독탄신일이 토요일이면 생깁니다. 설·추석 연휴는 일요일과 겹칠 때만, 현충일은 대체공휴일이 없습니다."}},{"@type":"Question","name":"2027년 날짜도 되나요?","acceptedAnswer":{"@type":"Answer","text":"아직은 2026년만 들어 있습니다. 2027년 공휴일은 공식 월력요항을 확인한 뒤 추가합니다."}}]}</script>
+<script src="/life-calculator/js/track.js" defer></script>
+<script src="/life-calculator/js/share.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
+<style>
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fld input,.fld select{padding:10px 12px;border:1px solid #d7d0c3;border-radius:8px;font-size:16px;background:#fff}
+.pseo-box{background:#fff;border:1px solid #e6dfd1;border-radius:14px;padding:22px;margin:18px 0}
+.out-box{background:#f8f5ee;border-left:4px solid #2b5b4e;padding:16px;border-radius:10px;margin-top:16px}
+.big{font-size:28px;font-weight:700;margin:4px 0;color:#1d3f35}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;border:1px solid #2b5b4e;color:#2b5b4e;font-weight:600;margin-right:8px;margin-top:8px;cursor:pointer}
+.btn.primary{background:#2b5b4e;color:#fff}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap hbar">
+    <a class="brand" href="/life-calculator/ko/">
+      <span class="seal">計</span>
+      <span><strong>생활계산서</strong><small>바로 쓰는 생활 계산기</small></span>
+    </a>
+    <nav class="top">
+      <a href="/life-calculator/">Home</a>
+      <a href="/life-calculator/ko/">KR 계산기</a>
+      <a href="/life-calculator/methodology/">계산 기준</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" style="max-width:860px;margin:24px auto;padding:0 16px">
+  <nav class="crumbs" aria-label="이동 경로"><a href="/life-calculator/">생활계산서</a> › <a href="/life-calculator/ko/">KR 계산기</a> › 2026 영업일 계산기 (공휴일·대체공휴일 반영)</nav>
+  <h1>2026년 영업일·근무일수 계산기</h1>
+  <p>계약서의 &quot;영업일 기준 7일 이내&quot;, 환불·배송 기한, 근무일수 계산처럼 주말과 공휴일을 빼고 세야 하는 날짜를 바로 구합니다. 2026년부터 공휴일이 된 노동절(5월 1일)과 제헌절(7월 17일)도 들어 있습니다.</p>
+  <section class="pseo-box">
+    <form id="calcForm">
+<label class="fld"><span>시작일</span><input id="a" type="date" value="2026-12-01" min="2026-01-01" max="2026-12-31"></label>
+<label class="fld"><span>종료일</span><input id="b" type="date" value="2026-12-31" min="2026-01-01" max="2026-12-31"></label>
+<label class="fld"><span>또는 시작일 + 영업일 수</span><input id="k" type="number" value="7" min="1" max="200"></label>
+      <button class="btn primary" type="submit">계산하기</button>
+    </form>
+    <div id="out" class="out-box" aria-live="polite"></div>
+  </section>
+  <section class="pseo-box guide">
+    <h2>영업일을 세는 방법</h2>
+    <p>영업일은 토요일, 일요일, 관공서의 공휴일에 관한 규정 제2조의 공휴일과 제3조의 대체공휴일을 뺀 날입니다. 2026년에는 설 연휴(2월 16~18일), 3·1절 대체공휴일(3월 2일), 노동절(5월 1일), 부처님 오신 날 대체공휴일(5월 25일), 지방선거일(6월 3일), 제헌절(7월 17일), 광복절 대체공휴일(8월 17일), 추석 연휴(9월 24~26일), 개천절 대체공휴일(10월 5일)이 평일이나 토요일에 걸립니다. 현충일(6월 6일, 토요일)은 대체공휴일 대상이 아닙니다. 계산 결과 2026년 1년의 영업일은 245일입니다.</p>
+    <h3>기한 계산에서 자주 틀리는 부분</h3>
+    <p>&quot;7영업일 이내&quot;는 보통 시작일 다음 날부터 셉니다. 회사 창립기념일, 은행 휴무, 임시공휴일처럼 이 표에 없는 휴일은 따로 빼야 합니다. 임시공휴일은 정부가 국무회의를 거쳐 정하므로 지정되면 이 페이지에 추가합니다. 법정 기한은 민법의 기간 계산 규정과 해당 기관의 안내가 우선합니다.</p>
+    <p class="source">근거: <a href="https://www.law.go.kr/법령/관공서의공휴일에관한규정" rel="noopener" target="_blank">관공서의 공휴일에 관한 규정</a> · <a href="https://www.kasa.go.kr/prog/bbsArticle/BBSMSTR_000000000010/view.do?bbsId=B000000000010&amp;nttId=B000000001860Pe2zT3" rel="noopener" target="_blank">우주항공청 2026년 월력요항</a> · <a href="https://www.gov.kr/portal/ntnadmNews/4732472" rel="noopener" target="_blank">인사혁신처: 노동절·제헌절 공휴일 지정(2026.4.29)</a> · 확인일 2026-12-05 · <a href="/life-calculator/methodology/">계산 기준·출처</a></p>
+  </section>
+  <section class="pseo-box">
+    <h2>함께 쓰는 계산기</h2>
+    <ul class="steps">
+      <li><a href="/life-calculator/ko/date-add-subtract/">날짜 더하기·빼기 계산기</a></li>
+      <li><a href="/life-calculator/ko/annual-leave-allowance/">연차수당 계산기</a></li>
+      <li><a href="/life-calculator/ko/military-discharge-dday/">전역일 계산기</a></li>
+    </ul>
+  </section>
+  <section class="pseo-box">
+    <h2>자주 묻는 질문</h2>
+    <details open><summary><strong>2026년 영업일은 며칠인가요?</strong></summary><p>주말 104일과 평일에 걸린 공휴일·대체공휴일 16일을 빼면 245일입니다.</p></details>
+    <details><summary><strong>토요일 공휴일도 대체공휴일이 생기나요?</strong></summary><p>국경일, 부처님 오신 날, 노동절, 어린이날, 기독탄신일이 토요일이면 생깁니다. 설·추석 연휴는 일요일과 겹칠 때만, 현충일은 대체공휴일이 없습니다.</p></details>
+    <details><summary><strong>2027년 날짜도 되나요?</strong></summary><p>아직은 2026년만 들어 있습니다. 2027년 공휴일은 공식 월력요항을 확인한 뒤 추가합니다.</p></details>
+  </section>
+  <p class="fine">계산 결과는 참고용입니다. 입력값은 서버로 보내지 않고 이 기기 브라우저에서만 계산합니다.</p>
+</main>
+<footer class="site"><div class="wrap"><p><strong>생활계산서</strong> · <a href="/life-calculator/about/">운영자 소개</a> · <a href="/life-calculator/privacy/">Privacy</a> · <a href="/life-calculator/disclosure/">Disclosure</a></p></div></footer>
+<script src="/life-calculator/js/calc-r2.js"></script>
+<script>
+const C = (typeof CALCR2 !== 'undefined') ? CALCR2 : globalThis.CALCR2;
+const v = (id) => document.getElementById(id).value;
+const won = (x) => Math.round(x).toLocaleString('ko-KR') + '원';
+function calc(){
+const a=v('a'),b=v('b'),k=+v('k');
+if(!C.inRange2026(a)||!C.inRange2026(b)) return {big:'2026년 날짜만',sub:'',verdict:'현재는 2026년 공휴일만 들어 있습니다. 1월 1일~12월 31일 사이로 넣어 주세요.'};
+const x=C.businessDays(a,b), e=C.addBusinessDays(a,k);
+const hol=x.holidaysOnWeekdays.map(d=>d.slice(5)+' '+C.HOLIDAYS_2026[d]).join(', ')||'없음';
+return {big:x.days+'영업일',sub:'달력 기준 '+x.calendar+'일(시작일·종료일 포함) · 평일 공휴일: '+hol,
+verdict:a+' 다음 날부터 '+k+'영업일째는 '+e+'('+C.weekday(e)+')'+(C.inRange2026(e)?'':' — 2027년 공휴일은 반영 전')+'입니다.'};
+}
+function render(e){
+  if(e) e.preventDefault();
+  const r = calc();
+  document.getElementById('out').innerHTML = '<p class="big">'+r.big+'</p><p class="sub">'+r.sub+'</p><p><strong>'+r.verdict+'</strong></p>';
+}
+document.getElementById('calcForm').addEventListener('submit', render);
+render();
+</script>
+</body>
+</html>

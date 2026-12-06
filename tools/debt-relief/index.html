@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>개인회생·채무조정 월 변제금 및 예상 탕감률 30초 계산기 — 생활계산서</title>
+  <meta name="description" content="전화번호 입력 없이 월 소득·부양가족 수·총 채무액으로 2026년 기준 중위소득 60% 생계비, 예상 월 변제금과 36개월 예상 탕감률을 30초 만에 확인하세요.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://biojuho.github.io/life-calculator/tools/debt-relief/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="개인회생 월 변제금·예상 탕감률 30초 자가진단 계산기">
+  <meta property="og:description" content="개인정보 입력 없이 2026년 기준 생계비 대비 월 변제금과 36개월 예상 탕감률을 바로 계산합니다.">
+  <meta property="og:url" content="https://biojuho.github.io/life-calculator/tools/debt-relief/">
+  <meta property="og:image" content="https://biojuho.github.io/life-calculator/assets/og/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "개인회생 월 변제금 및 예상 탕감률 계산기",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "생활계산서", "item": "https://biojuho.github.io/life-calculator/" },
+      { "@type": "ListItem", "position": 2, "name": "개인회생 월 변제금·탕감률 계산기", "item": "https://biojuho.github.io/life-calculator/tools/debt-relief/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "개인회생 월 변제금은 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "기본적으로 월 평균 소득에서 가구원 수별 2026년 기준 중위소득 60%에 해당하는 생계비를 뺀 금액을 월 변제금 기준으로 산정합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "재산이 채무보다 적어도 신청할 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "총 채무액이 보유 재산의 청산가치보다 많고 지속적인 소득이 있다면 개인회생 신청 자격을 검토할 수 있습니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #FAF9F6; color: #141413; font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+    .skip-link { position: absolute; left: -9999px; top: 0; background: #141413; color: #FFF; padding: 8px 12px; z-index: 999; }
+    .skip-link:focus { left: 8px; top: 8px; }
+    :focus-visible { outline: 3px solid #1E4D3B; outline-offset: 2px; }
+    .ftc { background: #F1EFEA; color: #52524E; border-bottom: 1px solid #DCD9D0; font-size: 12px; padding: 8px 14px; text-align: center; }
+    header.site { border-bottom: 1px solid #DCD9D0; background: #FAF9F6; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 14px 16px; }
+    .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { text-decoration: none; color: #141413; font-weight: 800; font-size: 17px; }
+    .nav-links a { text-decoration: none; color: #3F3F3B; font-size: 13px; margin-left: 10px; }
+    .hero { padding: 20px 0 16px; border-bottom: 2px solid #141413; }
+    .hero h1 { font-size: 24px; line-height: 1.32; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .hero p { margin: 0; color: #3F3F3B; font-size: 15px; }
+    .section { padding: 20px 0; border-bottom: 1px solid #DCD9D0; }
+    .section h2 { font-size: 18px; margin: 0 0 12px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    input[type="number"], select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1.5px solid #C8C4B8; background: #FFFFFF; font-size: 16px; font-variant-numeric: tabular-nums; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .preset-btn { min-height: 44px; padding: 8px 12px; border: 1.5px solid #C8C4B8; background: #FFFFFF; color: #141413; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .preset-btn[aria-pressed="true"] { border-color: #1E4D3B; background: #1E4D3B; color: #FFFFFF; }
+    .result-box { background: #FFFFFF; border-top: 3px solid #1E4D3B; border-bottom: 1px solid #DCD9D0; padding: 18px 16px; margin-top: 12px; }
+    .res-badge { font-size: 13px; font-weight: 700; color: #1E4D3B; margin-bottom: 6px; }
+    .res-main { font-size: 22px; font-weight: 800; margin: 0 0 8px; font-variant-numeric: tabular-nums; }
+    .res-sub { font-size: 14px; color: #3F3F3B; margin: 0 0 8px; }
+    .legal-disclaimer { font-size: 13px; color: #52524E; margin: 0 0 14px; }
+    .cta-btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; text-align: center; background: #1E4D3B; color: #FFFFFF; text-decoration: none; padding: 12px 16px; font-size: 16px; font-weight: 700; border: none; cursor: pointer; }
+    details { background: #FFFFFF; border: 1px solid #DCD9D0; padding: 12px 14px; margin-bottom: 8px; }
+    summary { font-weight: 700; font-size: 15px; cursor: pointer; }
+    details p { margin: 8px 0 0; font-size: 14px; color: #3F3F3B; }
+    .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; background: #141413; color: #FFFFFF; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 10px; z-index: 100; border-top: 2px solid #1E4D3B; }
+    .sticky-cta-info { font-size: 13px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+    .sticky-cta a { min-height: 44px; display: inline-flex; align-items: center; background: #1E4D3B; color: #FFFFFF; text-decoration: none; padding: 9px 14px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+    .share-bar, [data-share-sns] { display: none !important; }
+    footer { padding: 20px 0 36px; font-size: 13px; color: #6B6B65; }
+  </style>
+  <script src="../../js/track.js" defer></script>
+  <script src="../../js/embed-mode.js" defer></script>
+  <script src="../../js/share.js" defer></script>
+</head>
+<body data-no-sns="true">
+  <a class="skip-link" href="#mainContent">본문 바로가기</a>
+  <div class="ftc" role="note">
+    [광고 · 경제적 이해관계 고지] 이 글은 협력 업체로부터 소정의 대가를 받아 등록한 컨텐츠입니다. 광고책임 변호사 구제준 · 상담 연결 시 운영자(생활계산서)는 소정의 제휴 수수료를 제공받을 수 있습니다.
+  </div>
+
+  <header class="site">
+    <div class="wrap nav-row">
+      <a class="brand" href="../../">생활계산서</a>
+      <nav class="nav-links" aria-label="주요 계산기">
+        <a href="../../tools/internet/">인터넷 비교</a>
+        <a href="../taea-insurance/">태아보험</a>
+        <a href="../car-lease/">장기렌트</a>
+        <a href="../demolition/">상가철거</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="mainContent">
+    <section class="hero">
+      <h1>개인회생 월 변제금 · 36개월 예상 탕감률 30초 계산기</h1>
+      <p>전화번호나 이름 입력 없이 월 소득, 부양가족 수, 총 채무액만 넣어 2026년 기준 중위소득 60% 생계비 대비 예상 변제금과 탕감률을 확인하세요.</p>
+    </section>
+
+    <section class="section">
+      <h2>조건 입력 (개인정보 미수집 · 로컬 계산)</h2>
+      <div class="field">
+        <label for="debtInput">총 채무액 (만 원)</label>
+        <input id="debtInput" type="number" inputmode="numeric" min="500" max="100000" step="100" value="8000">
+        <div class="presets" role="group" aria-label="총 채무액 빠른 선택">
+          <button type="button" class="preset-btn" data-debt="5000" aria-pressed="false">5,000만</button>
+          <button type="button" class="preset-btn" data-debt="8000" aria-pressed="true">8,000만</button>
+          <button type="button" class="preset-btn" data-debt="12000" aria-pressed="false">1억 2,000만</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="incomeInput">월 실수령 소득 (만 원)</label>
+        <input id="incomeInput" type="number" inputmode="numeric" min="50" max="2000" step="10" value="280">
+      </div>
+      <div class="field">
+        <label for="familySelect">부양가족 포함 가구원 수 (2026년 보건복지부 기준 중위소득 60%)</label>
+        <select id="familySelect">
+          <option value="154" selected>1인 가구 (2026년 기준 생계비 약 154만 원)</option>
+          <option value="252">2인 가구 (2026년 기준 생계비 약 252만 원)</option>
+          <option value="322">3인 가구 (2026년 기준 생계비 약 322만 원)</option>
+          <option value="390">4인 가구 (2026년 기준 생계비 약 390만 원)</option>
+        </select>
+      </div>
+
+      <div class="result-box cta" id="resultBox" data-lc-result="debt-relief" data-campaign="albarich_seonyul_394" data-promo-url="https://albarich.com/pt/FSwA1tWzve" data-cta-enabled="true">
+        <div class="res-badge" id="legalBadge">36개월 원금 감면 검토 가능</div>
+        <p class="res-main" id="legalMain" aria-live="polite">예상 월 변제금: 약 126만 원 (예상 탕감률 43%)</p>
+        <p class="res-sub" id="legalSub">36개월 총 예상 변제액은 약 4,536만 원이며 원금 약 3,464만 원이 줄어드는 계산입니다.</p>
+        <p class="legal-disclaimer">※ 실제 법원 인가 여부와 변제 기간은 보유 재산의 청산가치, 추가 생계비 소명, 관할 법원 보정 기준에 따라 달라집니다.</p>
+        <a class="cta-btn js-tracked-cta" id="legalCta" href="https://albarich.com/pt/FSwA1tWzve" target="_blank" rel="sponsored nofollow noopener noreferrer" data-cta="albarich_seonyul_394" data-campaign="albarich_seonyul_394" data-placement="legal_result">법무법인 서앤율 1:1 비밀상담 신청 (광고)</a>
+      </div>
+    </section>
+
+    <section class="section" aria-label="자주 묻는 질문">
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>개인회생 월 변제금은 어떻게 계산하나요?</summary>
+        <p>기본적으로 월 평균 소득에서 가구원 수별 2026년 기준 중위소득 60%에 해당하는 생계비를 뺀 금액을 월 변제금 기준으로 산정합니다.</p>
+      </details>
+      <details>
+        <summary>재산이 채무보다 적어도 신청할 수 있나요?</summary>
+        <p>총 채무액이 보유 재산의 청산가치보다 많고 지속적인 소득이 있다면 개인회생 신청 자격을 검토할 수 있습니다.</p>
+      </details>
+    </section>
+  </main>
+
+  <div class="sticky-cta cta">
+    <div class="sticky-cta-info">
+      <strong id="stickyLegalMain">예상 월 변제금 약 126만 원</strong><br>
+      <span id="stickyLegalSub">예상 원금 탕감률 약 43%</span>
+    </div>
+    <a class="js-tracked-cta" href="https://albarich.com/pt/FSwA1tWzve" target="_blank" rel="sponsored nofollow noopener noreferrer" data-cta="albarich_seonyul_394" data-campaign="albarich_seonyul_394" data-placement="legal_sticky">1:1 비밀상담 (광고)</a>
+  </div>
+
+  <footer class="wrap">
+    안내: 본 계산기는 2026년 보건복지부 고시 기준 중위소득 60% 생계비를 바탕으로 한 참고용 시뮬레이션이며 법률 자문이 아닙니다. 입력한 숫자는 브라우저 안에서만 계산되고 외부로 전송되지 않습니다. · <a href="../../tools/internet/">인터넷 요금 비교</a>
+  </footer>
+
+  <script>
+    (function () {
+      var debounceTimer = null;
+      function syncPresets(val) {
+        document.querySelectorAll(".preset-btn").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-debt") === String(val) ? "true" : "false");
+        });
+      }
+      function calc() {
+        var debtRaw = document.getElementById("debtInput").value.trim();
+        var incomeRaw = document.getElementById("incomeInput").value.trim();
+        var badgeEl = document.getElementById("legalBadge");
+        var mainEl = document.getElementById("legalMain");
+        var subEl = document.getElementById("legalSub");
+        var sMain = document.getElementById("stickyLegalMain");
+        var sSub = document.getElementById("stickyLegalSub");
+        if (debtRaw === "" || incomeRaw === "") {
+          syncPresets("");
+          badgeEl.textContent = "입력 대기";
+          mainEl.textContent = "총 채무액과 월 소득을 입력해 주세요";
+          subEl.textContent = "숫자를 입력하면 2026년 기준 생계비 대비 예상 월 변제금과 36개월 예상 탕감률이 바로 계산됩니다.";
+          sMain.textContent = "채무액·월소득 입력 대기";
+          sSub.textContent = "30초 자가진단 계산기";
+          return;
+        }
+        var debt = Math.max(500, Number(debtRaw));
+        var income = Math.max(0, Number(incomeRaw));
+        var living = Number(document.getElementById("familySelect").value) || 154;
+        if (!Number.isFinite(debt) || !Number.isFinite(income)) return;
+        syncPresets(debtRaw);
+
+        if (income <= living) {
+          badgeEl.textContent = "가용소득 부족 · 개인파산·생계비 조정 별도 검토";
+          mainEl.textContent = "예상 월 변제금: 산출 불가 (소득 ≤ 생계비)";
+          subEl.textContent = "월 소득(" + income.toLocaleString("ko-KR") + "만 원)이 2026년 기준 생계비(" + living.toLocaleString("ko-KR") + "만 원) 이하라 일반 개인회생 변제금 산출이 어렵습니다. 개인파산이나 생계비 조정 가능 여부를 1:1 비밀상담으로 확인해 보세요.";
+          sMain.textContent = "가용소득 부족 (별도 검토)";
+          sSub.textContent = "생계비 조정·개인파산 확인";
+        } else {
+          var monthly = income - living;
+          var total36 = Math.min(debt, monthly * 36);
+          var saved = Math.max(0, debt - total36);
+          var rate = Math.round((saved / debt) * 100);
+          if (saved === 0) {
+            badgeEl.textContent = "36개월 전액 변제 가능 · 이자 조정 위주 검토";
+            mainEl.textContent = "예상 월 변제금: 약 " + monthly.toLocaleString("ko-KR") + "만 원 (원금 감면 없음)";
+            subEl.textContent = "36개월 가용소득이 총 채무액(" + debt.toLocaleString("ko-KR") + "만 원) 이상이라 원금 감면보다 이자 감면·단축 변제 가능성을 검토하는 편이 맞습니다.";
+            sMain.textContent = "월 변제금 약 " + monthly.toLocaleString("ko-KR") + "만 원";
+            sSub.textContent = "원금 전액·이자 조정 검토";
+          } else {
+            badgeEl.textContent = "36개월 원금 감면 검토 가능";
+            mainEl.textContent = "예상 월 변제금: 약 " + monthly.toLocaleString("ko-KR") + "만 원 (예상 탕감률 " + rate + "%)";
+            subEl.textContent = "36개월 총 예상 변제액은 약 " + total36.toLocaleString("ko-KR") + "만 원이며 원금 약 " + saved.toLocaleString("ko-KR") + "만 원이 줄어드는 계산입니다.";
+            sMain.textContent = "예상 월 변제금 약 " + monthly.toLocaleString("ko-KR") + "만 원";
+            sSub.textContent = "예상 원금 탕감률 약 " + rate + "%";
+          }
+        }
+      }
+
+      function scheduleCalc() {
+        if (debounceTimer) clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(function () { calc(); }, 250);
+      }
+      ["debtInput", "incomeInput"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", scheduleCalc);
+      });
+      document.getElementById("familySelect").addEventListener("change", function () { calc(); });
+      document.querySelectorAll(".preset-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.getElementById("debtInput").value = btn.getAttribute("data-debt");
+          calc();
+        });
+      });
+      calc();
+    })();
+  </script>
+</body>
+</html>
