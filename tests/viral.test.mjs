@@ -56,7 +56,8 @@ test('연봉별 페이지: 18개, 숫자가 계산 모듈과 같다', () => {
     assert.ok(h.includes(`<p class="big">${r.netMonth.toLocaleString('en-US')}원</p>`), d);
     assert.match(h, /"@type":"FAQPage"/);
     assert.match(h, new RegExp(`tools/salary/\\?annual=${Number(d) * 10000}"`));
-    assert.match(h, /<link rel="canonical" href="https:\/\/biojuho\.github\.io\/life-calculator\/salary-table\/\d+\/">/);
+    assert.match(h, /<meta name="robots" content="noindex,follow">/);
+    assert.match(h, /<link rel="canonical" href="https:\/\/biojuho\.github\.io\/life-calculator\/salary-table\/">/);
     assert.doesNotMatch(h, /sens\.kr/); // 키워드 페이지에는 제휴 링크 없음
   }
 });
@@ -74,7 +75,11 @@ test('sitemap: 새 페이지 32개 포함, 모두 실제 파일', () => {
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   assert.equal(new Set(locs).size, locs.length);
   for (const u of locs) assert.ok(existsSync(new URL('../' + u.slice(BASE.length) + 'index.html', import.meta.url)), u);
-  assert.ok(locs.filter(u => /salary-table|pyeong|updates/.test(u)).length >= 32);
+  assert.ok(locs.some(u => u.endsWith('/salary-table/')));
+  assert.ok(locs.some(u => u.endsWith('/pyeong/')));
+  assert.ok(locs.some(u => u.endsWith('/updates/')));
+  assert.equal(locs.some(u => /\/salary-table\/\d+\//.test(u)), false);
+  assert.equal(locs.some(u => /\/pyeong\/(?:59m2|74m2|84m2|114m2|\d+py)\//.test(u)), false);
 });
 
 test('manifest·개인정보처리방침·퍼가기 안내', () => {

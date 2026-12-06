@@ -78,11 +78,5 @@
       <guid>https://biojuho.github.io/life-calculator/ko/hourly-to-monthly-wage/</guid>
       <description>2026 최저임금 10,320원 반영 주휴수당 포함 월급 계산</description>
     </item>
-    <item>
-      <title>우리 동네 생활비·견적 10초 비교</title>
-      <link>https://biojuho.github.io/life-calculator/daangn-local/</link>
-      <guid>https://biojuho.github.io/life-calculator/daangn-local/</guid>
-      <description>이사·인터넷·렌탈·전기요금 추가금 방지 체크</description>
-    </item>
   </channel>
 </rss>

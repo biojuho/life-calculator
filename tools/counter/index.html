@@ -31,7 +31,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
 <script src="/life-calculator/js/ux-upgrade.js" defer></script>
 <script src="/life-calculator/js/cpa-prequal.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"글자수 세기","description":"한글은 1자, 공백·줄 수, UTF-8 바이트와 EUC-KR 추정 바이트를 셉니다. 입력은 이 기기에만 남습니다.","url":"https://biojuho.github.io/life-calculator/tools/counter/","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"생활계산서","url":"https://biojuho.github.io/life-calculator/"},"applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"생활계산서","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"글자수 세기","item":"https://biojuho.github.io/life-calculator/tools/counter/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"글자수 세기","description":"한글은 1자, 공백·줄 수, UTF-8 바이트와 EUC-KR 추정 바이트를 셉니다. 입력은 이 기기에만 남습니다.","url":"https://biojuho.github.io/life-calculator/tools/counter/","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"생활계산서","url":"https://biojuho.github.io/life-calculator/"},"applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"생활계산서","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"글자수 세기","item":"https://biojuho.github.io/life-calculator/tools/counter/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"한글 한 글자는 몇 바이트인가요?","acceptedAnswer":{"@type":"Answer","text":"이 페이지의 UTF-8 칸에서는 한글 음절 1자가 3바이트입니다. EUC-KR 추정 칸에서는 같은 음절을 2바이트로 봅니다."}},{"@type":"Question","name":"공백을 빼면 무엇이 빠지나요?","acceptedAnswer":{"@type":"Answer","text":"일반 공백과 탭, 전각 공백이 빠집니다. ‘공백 빼고 세기’를 켜면 결과의 기준 문자열에서도 그 문자를 뺀 뒤 셉니다."}},{"@type":"Question","name":"줄 수는 어떻게 세나요?","acceptedAnswer":{"@type":"Answer","text":"줄바꿈으로 나눈 조각의 개수입니다. 글이 비어 있으면 0줄이고, 한 줄만 있으면 1줄입니다."}}]}]}</script>
 </head>
 <body>
 <header class="site">
@@ -98,6 +98,33 @@
     <div class="out" id="out" hidden></div>
     <p class="note" id="note"></p>
     <p class="source" id="source"></p>
+
+    <section class="explain" id="how">
+      <h2 class="faq-h">계산 방법</h2>
+      <p>글자 수는 유니코드 코드 포인트 1개를 1자로 셉니다. 한글 음절 ‘가’도 1자입니다. 자모가 조합된 한글을 자음·모음으로 다시 나누지는 않습니다. UTF-8 바이트는 그 코드 포인트를 UTF-8로 부호화한 길이입니다. 한글 음절(U+AC00부터 U+D7A3)은 UTF-8에서 3바이트입니다.</p>
+      <ul class="formula">
+        <li>공백 포함: 코드 포인트 개수. 줄바꿈도 바꾸기 전에는 글자에 넣지 않고 줄 수로만 셉니다. 공백 문자는 글자에 포함됩니다.</li>
+        <li>공백 제외: 일반 공백, 탭, 줄바꿈 없는 전각 공백을 뺀 개수.</li>
+        <li>EUC-KR 추정: 한글 음절과 한글 자모를 2바이트로 보고, 그 밖의 비ASCII도 2바이트로 어림합니다. 정확한 EUC-KR 변환표가 아닙니다.</li>
+      </ul>
+      <h2 class="faq-h">검산 예시</h2>
+      <p>예를 들어 ‘생활계산서’ 다섯 글자는 코드 포인트 5개, UTF-8 15바이트(5 × 3), EUC-KR 추정 10바이트(5 × 2)입니다. ‘가 나’는 글자 3, 공백 제외 2, UTF-8 7바이트(3+1+3)입니다.</p>
+      <table class="kv"><tbody>
+        <tr><th>입력</th><td>생활계산서</td></tr>
+        <tr><th>글자</th><td>5</td></tr>
+        <tr><th>공백 제외</th><td>5</td></tr>
+        <tr><th>UTF-8</th><td>15바이트</td></tr>
+        <tr><th>EUC-KR 추정</th><td>10바이트</td></tr>
+      </tbody></table>
+      <h2 class="faq-h">결과를 읽는 법과 한계</h2>
+      <p>원고료나 게시판 제한이 ‘공백 포함’인지 ‘공백 제외’인지 먼저 확인하세요. UTF-8 바이트와 EUC-KR 추정은 서로 다릅니다. EUC-KR 칸은 완성형 한글 음절의 2바이트 너비를 가정한 추정이고, 그 문자 집합에 없는 글자(이모지, 일부 한자, 옛한글)는 실제 저장 크기와 다를 수 있습니다. 입력한 글은 이 브라우저 안에서만 세고 서버로 보내지 않습니다.</p>
+      <h2 class="faq-h">자주 묻는 질문</h2>
+      <details><summary>한글 한 글자는 몇 바이트인가요?</summary><p>이 페이지의 UTF-8 칸에서는 한글 음절 1자가 3바이트입니다. EUC-KR 추정 칸에서는 같은 음절을 2바이트로 봅니다.</p></details>
+      <details><summary>공백을 빼면 무엇이 빠지나요?</summary><p>일반 공백과 탭, 전각 공백이 빠집니다. ‘공백 빼고 세기’를 켜면 결과의 기준 문자열에서도 그 문자를 뺀 뒤 셉니다.</p></details>
+      <details><summary>줄 수는 어떻게 세나요?</summary><p>줄바꿈으로 나눈 조각의 개수입니다. 글이 비어 있으면 0줄이고, 한 줄만 있으면 1줄입니다.</p></details>
+      <p class="source">기준일 2026-12-05. 출처: 유니코드 코드 포인트와 UTF-8 부호화(한글 음절 3바이트). EUC-KR 열은 추정이라고 표시하며 변환표 전체를 구현하지 않습니다.</p>
+    </section>
+
   </article>
   <aside>
     <div class="box">
@@ -109,9 +136,9 @@
 
 <footer class="site"><div class="wrap">
   <p><strong>생활계산서</strong> · 계산 결과는 참고용입니다. 고지서, 홈택스, 근로계약, 대출 약정과 다를 수 있습니다.</p>
-  <p class="fine">2026년 공개 요율을 반영했습니다. 요율이 바뀌면 고지서나 공식 안내가 우선합니다. 개인정보는 서버에 보내지 않고 브라우저에서만 계산합니다. 개인을 식별하지 않는 방문 통계(페이지 조회·계산 실행·버튼 클릭 수)만 수집하며, 쿠키·IP·입력값은 저장하지 않습니다.</p>
+  <p class="fine">2026년 공개 요율을 반영했습니다. 요율이 바뀌면 고지서나 공식 안내가 우선합니다. 계산에 넣는 값은 서버로 보내지 않고 브라우저에서만 계산합니다. 사이트 자체 방문 통계는 쿠키를 쓰지 않습니다. Google 등 제3자 공급업체는 광고 쿠키를 사용할 수 있으며, 맞춤 광고는 Google 광고 설정에서 끌 수 있습니다.</p>
   <p class="fine foot-disclosure">일부 계산기의 상담 버튼은 광고(제휴) 링크입니다. 버튼을 통해 상담을 신청하면 운영자(쥬라프)는 제휴 수수료를 제공받으며, 계산식과 계산 결과는 제휴 여부와 관계없이 같습니다.</p>
-  <nav class="foot-links" aria-label="사이트 정보"><a href="/life-calculator/about/">운영자 정보</a><a href="/life-calculator/methodology/">계산 기준·출처</a><a href="/life-calculator/privacy/">개인정보처리방침</a><a href="/life-calculator/disclosure/">광고·제휴 안내</a></nav>
+  <nav class="foot-links" aria-label="사이트 정보"><a href="/life-calculator/about/">운영자 정보</a><a href="/life-calculator/methodology/">계산 기준·출처</a><a href="/life-calculator/privacy/">개인정보처리방침</a><a href="/life-calculator/contact/">문의</a><a href="/life-calculator/terms/">이용약관</a><a href="/life-calculator/disclosure/">광고·제휴 안내</a></nav>
   <p class="fine">운영: 쥬라프 (개인사업자 266-31-02086) · 문의 <a href="mailto:biojuho@gmail.com">biojuho@gmail.com</a> · GitHub Pages로 배포하는 정적 사이트입니다.</p>
 </div></footer>
 <script>

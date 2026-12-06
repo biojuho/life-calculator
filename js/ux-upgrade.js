@@ -113,6 +113,7 @@
     navigator.serviceWorker.register(swUrl).catch(()=>{});
   }
 
+  // packs/는 noindex이며 계산기 화면에서 링크하지 않습니다. 함수는 호출하지 않습니다.
   function initDigitalPackBanner(){
     if(!/\/tools\//.test(location.pathname)) return;
     if(document.querySelector('.lc-pack-banner')) return;
@@ -129,7 +130,6 @@
   document.addEventListener('DOMContentLoaded', ()=>{
     initHomeSearchAndChips();
     initNextToolsAndStickyBar();
-    initDigitalPackBanner();
     registerServiceWorker();
   });
 })();

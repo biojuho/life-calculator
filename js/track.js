@@ -7,7 +7,7 @@
  *  2) Abacus 카운터 — joolife.io.kr/go/ 페이지만. 읽을 수 있는 집계(하루·페이지·이벤트·utm_source).
  *     서버 키·대시보드 없이 숫자를 읽기 위한 미러이며, 실패해도 조용히 넘어간다.
  *
- * 개인정보: 쿠키·IP 저장·입력값 전송 없음. session_id는 탭을 닫으면 사라지는 무작위 값.
+ * 개인정보: 사이트 자체 통계는 쿠키를 쓰지 않고 IP·입력값을 보내지 않음. Google 광고 스크립트는 별도 쿠키를 쓸 수 있음. session_id는 탭을 닫으면 사라지는 무작위 값.
  *          Do Not Track / Global Privacy Control 이 켜져 있으면 아무것도 보내지 않는다.
  */
 (function () {

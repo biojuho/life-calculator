@@ -31,7 +31,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
 <script src="/life-calculator/js/ux-upgrade.js" defer></script>
 <script src="/life-calculator/js/cpa-prequal.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"퇴직금 계산기 (평균임금·재직일수)","description":"근로자퇴직급여 보장법에 따라 평균임금과 재직 일수로 퇴직금을 계산합니다.","url":"https://biojuho.github.io/life-calculator/tools/severance/","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"생활계산서","url":"https://biojuho.github.io/life-calculator/"},"applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"생활계산서","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"퇴직금 계산기 (평균임금·재직일수)","item":"https://biojuho.github.io/life-calculator/tools/severance/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"퇴직금 계산기 (평균임금·재직일수)","description":"근로자퇴직급여 보장법에 따라 평균임금과 재직 일수로 퇴직금을 계산합니다.","url":"https://biojuho.github.io/life-calculator/tools/severance/","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"생활계산서","url":"https://biojuho.github.io/life-calculator/"},"applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"생활계산서","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"퇴직금 계산기 (평균임금·재직일수)","item":"https://biojuho.github.io/life-calculator/tools/severance/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"3개월 일수는 왜 90일이 아닌가요?","acceptedAnswer":{"@type":"Answer","text":"평균임금의 3개월은 달력의 총 일수입니다. 예시의 31+30+31은 92일입니다. 퇴사일 기준으로 실제 세 달의 일수를 넣으세요."}},{"@type":"Question","name":"통상임금을 넣으면 언제 쓰이나요?","acceptedAnswer":{"@type":"Answer","text":"1일 통상임금이 평균임금보다 클 때만 그 통상임금으로 퇴직금을 계산합니다. 비워 두면 평균임금만 씁니다."}},{"@type":"Question","name":"1년 미만도 금액이 나오나요?","acceptedAnswer":{"@type":"Answer","text":"나옵니다. 산식만 보여 주고, 법 제4조의 적용 제외인지는 판단하지 않습니다. 재직 일수가 365일 미만이면 화면이 그 사실을 함께 적습니다."}}]}]}</script>
 </head>
 <body>
 <header class="site">
@@ -113,6 +113,33 @@
     <div class="out" id="out" hidden></div>
     <p class="note" id="note"></p>
     <p class="source" id="source"></p>
+
+    <section class="explain" id="how">
+      <h2 class="faq-h">계산 방법</h2>
+      <p><a href="https://www.law.go.kr/법령/근로자퇴직급여보장법" rel="noopener noreferrer">근로자퇴직급여 보장법</a> 제8조는 계속근로기간 1년에 대하여 30일분 이상의 평균임금을 퇴직금으로 지급할 수 있는 제도를 두도록 합니다. <a href="https://www.moel.go.kr/faq/faqView.do?seqRepeat=89" rel="noopener noreferrer">고용노동부 자주 하는 질문</a>은 산식을 이렇게 적습니다. 평균임금은 퇴직 사유 발생일 이전 3개월 임금 총액을 그 3개월의 총 일수로 나눈 금액이고, 그 금액이 통상임금보다 적으면 통상임금을 평균임금으로 합니다.</p>
+      <ul class="formula">
+        <li>1일 평균임금 = 퇴직 전 3개월 임금 총액 ÷ 그 3개월의 총 일수</li>
+        <li>퇴직금 = 1일 평균임금 × 30 × (재직 일수 ÷ 365)</li>
+      </ul>
+      <p>재직 일수는 입사일과 퇴직일로 넣은 두 날짜의 차이입니다. 화면 안내처럼 퇴직일 당일을 재직 일수에 넣지 않는 방식이 일반적이면, 퇴직일을 하루 앞당겨 넣으세요. 계속근로 1년 미만, 4주 평균 주 15시간 미만은 법 제4조 단서의 적용 제외일 수 있으나, 이 계산기는 그 해당 여부를 판단하지 않고 산식만 계산합니다.</p>
+      <h2 class="faq-h">검산 예시</h2>
+      <p>입력칸의 초기값으로 검산합니다. 세 달 임금이 각 3,000,000원이고 일수가 31, 30, 31이면 임금 합계 9,000,000원, 일수 92일입니다. 입사일 2023-01-01, 퇴직일 2026-01-01의 날짜 차이는 1,096일입니다.</p>
+      <table class="kv"><tbody>
+        <tr><th>3개월 임금</th><td>9,000,000원</td></tr>
+        <tr><th>3개월 일수</th><td>92일</td></tr>
+        <tr><th>1일 평균임금</th><td>9,000,000 ÷ 92 = 97,826.0869…원. 화면은 97,826원</td></tr>
+        <tr><th>재직 일수</th><td>2026-01-01 − 2023-01-01 = 1,096일</td></tr>
+        <tr><th>퇴직금</th><td>(9,000,000 ÷ 92) × 30 × (1,096 ÷ 365) = 8,812,388.326…원. 화면은 8,812,388원</td></tr>
+      </tbody></table>
+      <h2 class="faq-h">결과를 읽는 법과 한계</h2>
+      <p>화면의 퇴직금은 위 산식을 원 단위로 반올림한 값입니다. 평균임금 산정에서 빼야 하는 기간(육아휴직, 업무상 재해 요양, 사용자의 귀책 휴업 등)은 <a href="https://www.easylaw.go.kr/CSP/CnpClsMain.laf?csmSeq=999&amp;ccfNo=3&amp;cciNo=2&amp;cnpClsNo=1" rel="noopener noreferrer">생활법령정보 퇴직금 지급</a>이 안내하는 근로기준법 시행령 제외 기간입니다. 이 입력칸은 그 제외를 자동으로 하지 않습니다. 퇴직연금(확정기여형 등)의 부담금 규약과도 다를 수 있습니다. 고용노동부 안내와 퇴직 정산이 우선합니다.</p>
+      <h2 class="faq-h">자주 묻는 질문</h2>
+      <details><summary>3개월 일수는 왜 90일이 아닌가요?</summary><p>평균임금의 3개월은 달력의 총 일수입니다. 예시의 31+30+31은 92일입니다. 퇴사일 기준으로 실제 세 달의 일수를 넣으세요.</p></details>
+      <details><summary>통상임금을 넣으면 언제 쓰이나요?</summary><p>1일 통상임금이 평균임금보다 클 때만 그 통상임금으로 퇴직금을 계산합니다. 비워 두면 평균임금만 씁니다.</p></details>
+      <details><summary>1년 미만도 금액이 나오나요?</summary><p>나옵니다. 산식만 보여 주고, 법 제4조의 적용 제외인지는 판단하지 않습니다. 재직 일수가 365일 미만이면 화면이 그 사실을 함께 적습니다.</p></details>
+      <p class="source">기준일 2026-12-05. 출처: 근로자퇴직급여 보장법 제4조·제8조, 고용노동부 퇴직금 산식 안내, 찾기쉬운 생활법령정보 「퇴직금 지급」.</p>
+    </section>
+
   </article>
   <aside>
     <div class="box">
@@ -124,9 +151,9 @@
 
 <footer class="site"><div class="wrap">
   <p><strong>생활계산서</strong> · 계산 결과는 참고용입니다. 고지서, 홈택스, 근로계약, 대출 약정과 다를 수 있습니다.</p>
-  <p class="fine">2026년 공개 요율을 반영했습니다. 요율이 바뀌면 고지서나 공식 안내가 우선합니다. 개인정보는 서버에 보내지 않고 브라우저에서만 계산합니다. 개인을 식별하지 않는 방문 통계(페이지 조회·계산 실행·버튼 클릭 수)만 수집하며, 쿠키·IP·입력값은 저장하지 않습니다.</p>
+  <p class="fine">2026년 공개 요율을 반영했습니다. 요율이 바뀌면 고지서나 공식 안내가 우선합니다. 계산에 넣는 값은 서버로 보내지 않고 브라우저에서만 계산합니다. 사이트 자체 방문 통계는 쿠키를 쓰지 않습니다. Google 등 제3자 공급업체는 광고 쿠키를 사용할 수 있으며, 맞춤 광고는 Google 광고 설정에서 끌 수 있습니다.</p>
   <p class="fine foot-disclosure">일부 계산기의 상담 버튼은 광고(제휴) 링크입니다. 버튼을 통해 상담을 신청하면 운영자(쥬라프)는 제휴 수수료를 제공받으며, 계산식과 계산 결과는 제휴 여부와 관계없이 같습니다.</p>
-  <nav class="foot-links" aria-label="사이트 정보"><a href="/life-calculator/about/">운영자 정보</a><a href="/life-calculator/methodology/">계산 기준·출처</a><a href="/life-calculator/privacy/">개인정보처리방침</a><a href="/life-calculator/disclosure/">광고·제휴 안내</a></nav>
+  <nav class="foot-links" aria-label="사이트 정보"><a href="/life-calculator/about/">운영자 정보</a><a href="/life-calculator/methodology/">계산 기준·출처</a><a href="/life-calculator/privacy/">개인정보처리방침</a><a href="/life-calculator/contact/">문의</a><a href="/life-calculator/terms/">이용약관</a><a href="/life-calculator/disclosure/">광고·제휴 안내</a></nav>
   <p class="fine">운영: 쥬라프 (개인사업자 266-31-02086) · 문의 <a href="mailto:biojuho@gmail.com">biojuho@gmail.com</a> · GitHub Pages로 배포하는 정적 사이트입니다.</p>
 </div></footer>
 <script>

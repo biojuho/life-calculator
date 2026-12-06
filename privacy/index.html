@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>개인정보처리방침 — 생활계산서</title>
-<meta name="description" content="생활계산서는 입력값을 서버로 보내지 않습니다. 개인을 식별하지 않는 방문 통계의 항목, 저장 위치, 외부 서비스와 문의처를 안내합니다.">
+<meta name="description" content="계산 입력값은 서버로 보내지 않습니다. 사이트 자체 통계와 Google 등 제3자 광고 쿠키, 맞춤 광고를 끄는 방법, 문의처를 안내합니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://biojuho.github.io/life-calculator/privacy/">
 <meta property="og:title" content="개인정보처리방침 — 생활계산서">
-<meta property="og:description" content="생활계산서는 입력값을 서버로 보내지 않습니다. 개인을 식별하지 않는 방문 통계의 항목, 저장 위치, 외부 서비스와 문의처를 안내합니다.">
+<meta property="og:description" content="계산 입력값은 서버로 보내지 않습니다. 사이트 자체 통계와 Google 등 제3자 광고 쿠키, 맞춤 광고를 끄는 방법, 문의처를 안내합니다.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://biojuho.github.io/life-calculator/privacy/">
@@ -22,7 +22,6 @@
 <link rel="stylesheet" href="/life-calculator/css/style.css">
 <script src="/life-calculator/js/track.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"생활계산서","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"개인정보처리방침","item":"https://biojuho.github.io/life-calculator/privacy/"}]}</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
 </head>
 <body>
 <header class="site">
@@ -78,30 +77,37 @@
   <article class="panel doc">
     <p class="crumbs"><a href="/life-calculator/">생활계산서</a> · 개인정보처리방침</p>
     <h1>개인정보처리방침</h1>
-    <p class="trust-strip"><span>2026-11-25 검토</span><span>운영: 쥬라프</span></p>
-    <p>생활계산서(운영: 쥬라프)는 개인정보를 받지 않도록 만들었습니다. 이 방침은 2026-11-25부터 적용합니다.</p>
+    <p class="trust-strip"><span>2026-12-05 검토</span><span>운영: 쥬라프</span></p>
+    <p>생활계산서(운영: 쥬라프)는 계산에 필요한 이름·연락처를 받지 않도록 만들었습니다. 이 방침은 2026-12-05부터 적용합니다. 2026-11-25 방침의 방문 통계 문장은 광고 스크립트가 쿠키를 쓸 수 있다는 점을 빠뜨려, 이 날짜에 고쳤습니다.</p>
     <h2>1. 계산에 넣는 값</h2>
     <p>연봉, 요금, 면적처럼 계산기에 넣는 값은 브라우저 안에서만 계산하고 서버로 보내지 않습니다. 공유 버튼으로 만든 링크에는 입력값을 담지 않습니다. 사용자가 '결과 숫자도 함께 보내기'를 켠 경우에만 공유 문구에 결과 한 줄(예: 월 실수령액)이 들어갑니다. '결과 이미지'는 이 기기의 브라우저에서 그리며 서버로 보내지 않습니다. '이 기기에 입력값 기억하기'를 켜면 입력값을 이 브라우저 저장소(localStorage)에만 저장하고, 끄면 바로 지웁니다.</p>
-    <h2>2. 방문 통계</h2>
+    <h2>2. 사이트 자체 방문 통계</h2>
     <p>사이트를 고치기 위해 개인을 식별하지 않는 집계용 이벤트만 보냅니다: 페이지 조회, 계산 실행, 버튼 클릭(제휴 버튼은 캠페인 ID 포함), 외부 링크 이동, 공유. 함께 보내는 값은 페이지 주소, 유입 사이트 이름, 기기 종류(모바일·태블릿·데스크톱), 탭을 닫으면 사라지는 무작위 세션 값, 광고 추적 파라미터(UTM)입니다.</p>
     <ul class="formula">
-      <li>쿠키, IP 주소, 입력값, 이름·연락처는 저장하지 않습니다.</li>
-      <li>브라우저의 Do Not Track 또는 Global Privacy Control이 켜져 있으면 아무것도 보내지 않습니다.</li>
+      <li>이 방문 통계는 쿠키를 쓰지 않습니다. 생활계산서가 운영하는 저장소에 IP 주소, 계산 입력값, 이름·연락처를 넣지 않습니다.</li>
+      <li>브라우저의 Do Not Track 또는 Global Privacy Control이 켜져 있으면 이 통계를 보내지 않습니다.</li>
       <li>저장 위치: Supabase(데이터베이스 서비스)</li>
     </ul>
-    <h2>3. 외부 서비스</h2>
+    <h2>3. Google 광고와 제3자 공급업체</h2>
+    <p>계산기 화면과 목록 화면은 Google AdSense 광고 스크립트(<code>adsbygoogle.js</code>, 게시자 ID ca-pub-7880835689092175)를 읽습니다. 사이트 정보·정책·업데이트 기록 화면에는 광고 스크립트를 넣지 않습니다. Google과 광고 파트너를 포함한 제3자 공급업체는 광고 쿠키와 광고 식별자를 사용해 광고를 게재하고, 방문자가 다른 사이트에서 본 내용을 반영한 맞춤 광고를 보여줄 수 있습니다. 이 쿠키는 위 2항의 방문 통계와 별개입니다.</p>
+    <ul class="formula">
+      <li>맞춤 광고는 <a href="https://adssettings.google.com/" rel="noopener noreferrer">Google 광고 설정</a>에서 끌 수 있습니다.</li>
+      <li>제3자 공급업체의 맞춤 광고 옵트아웃: <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer">aboutads.info</a>, <a href="https://optout.networkadvertising.org/" rel="noopener noreferrer">NAI</a>.</li>
+      <li>Google이 광고에 쓰는 정보: <a href="https://policies.google.com/technologies/ads" rel="noopener noreferrer">Google 광고 기술</a>, <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">Google 서비스가 있는 사이트의 정보</a>.</li>
+    </ul>
+    <p>유럽경제지역, 영국, 스위스 방문자용 동의 메시지(CMP)는 2026-12-05 기준으로 넣지 않았습니다. 적용 여부는 운영자가 정합니다.</p>
+    <h2>4. 글꼴·호스팅과 제휴 페이지</h2>
     <p>글꼴(jsDelivr, Google Fonts)과 호스팅(GitHub Pages)은 각 서비스가 접속 기록을 처리할 수 있으며, 각 서비스의 방침을 따릅니다.</p>
-    <h2>4. 제휴 링크로 이동한 뒤</h2>
-    <p>광고(제휴) 상담 버튼을 눌러 이동한 페이지에서 입력하는 이름·연락처 등은 그 페이지를 운영하는 업체가 받고 처리합니다. 생활계산서는 그 정보를 받거나 보관하지 않습니다.</p>
+    <p>광고(제휴) 상담 버튼을 눌러 이동한 페이지에서 입력하는 이름·연락처 등은 그 페이지를 운영하는 업체가 받고 처리합니다. 생활계산서는 그 정보를 받거나 보관하지 않습니다. 제휴 표시는 <a href="/life-calculator/disclosure/">광고·제휴 안내</a>와 같습니다.</p>
     <h2>5. 문의</h2>
-    <p>개인정보 관련 문의: <a href="mailto:biojuho@gmail.com">biojuho@gmail.com</a> (쥬라프)</p>
+    <p>개인정보 관련 문의: <a href="mailto:biojuho@gmail.com">biojuho@gmail.com</a> (쥬라프). 페이지 주소와 어떤 문장이 사실과 다른지 적어 주시면 방침과 계산기를 고치는 데 씁니다. 답변까지 걸리는 시간은 약속하지 않습니다. 연락 경로는 <a href="/life-calculator/contact/">문의</a> 페이지에도 있습니다.</p>
   </article>
 </main>
 <footer class="site"><div class="wrap">
   <p><strong>생활계산서</strong> · 계산 결과는 참고용입니다. 고지서, 홈택스, 근로계약, 대출 약정과 다를 수 있습니다.</p>
-  <p class="fine">2026년 공개 요율을 반영했습니다. 요율이 바뀌면 고지서나 공식 안내가 우선합니다. 개인정보는 서버에 보내지 않고 브라우저에서만 계산합니다. 개인을 식별하지 않는 방문 통계(페이지 조회·계산 실행·버튼 클릭 수)만 수집하며, 쿠키·IP·입력값은 저장하지 않습니다.</p>
+  <p class="fine">2026년 공개 요율을 반영했습니다. 요율이 바뀌면 고지서나 공식 안내가 우선합니다. 계산에 넣는 값은 서버로 보내지 않고 브라우저에서만 계산합니다. 사이트 자체 방문 통계는 쿠키를 쓰지 않습니다. Google 등 제3자 공급업체는 광고 쿠키를 사용할 수 있으며, 맞춤 광고는 Google 광고 설정에서 끌 수 있습니다.</p>
   <p class="fine foot-disclosure">일부 계산기의 상담 버튼은 광고(제휴) 링크입니다. 버튼을 통해 상담을 신청하면 운영자(쥬라프)는 제휴 수수료를 제공받으며, 계산식과 계산 결과는 제휴 여부와 관계없이 같습니다.</p>
-  <nav class="foot-links" aria-label="사이트 정보"><a href="/life-calculator/about/">운영자 정보</a><a href="/life-calculator/methodology/">계산 기준·출처</a><a href="/life-calculator/privacy/">개인정보처리방침</a><a href="/life-calculator/disclosure/">광고·제휴 안내</a></nav>
+  <nav class="foot-links" aria-label="사이트 정보"><a href="/life-calculator/about/">운영자 정보</a><a href="/life-calculator/methodology/">계산 기준·출처</a><a href="/life-calculator/privacy/">개인정보처리방침</a><a href="/life-calculator/contact/">문의</a><a href="/life-calculator/terms/">이용약관</a><a href="/life-calculator/disclosure/">광고·제휴 안내</a></nav>
   <p class="fine">운영: 쥬라프 (개인사업자 266-31-02086) · 문의 <a href="mailto:biojuho@gmail.com">biojuho@gmail.com</a> · GitHub Pages로 배포하는 정적 사이트입니다.</p>
 </div></footer>
 <script>

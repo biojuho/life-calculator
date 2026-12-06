@@ -31,7 +31,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
 <script src="/life-calculator/js/ux-upgrade.js" defer></script>
 <script src="/life-calculator/js/cpa-prequal.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"주택용 전기요금 계산기 (2026 누진제)","description":"한전 주택용 누진 3단계와 기후환경요금, 연료비조정요금, 부가세, 전력기금으로 청구 금액을 계산합니다.","url":"https://biojuho.github.io/life-calculator/tools/electricity/","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"생활계산서","url":"https://biojuho.github.io/life-calculator/"},"applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"생활계산서","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"주택용 전기요금 계산기 (2026 누진제)","item":"https://biojuho.github.io/life-calculator/tools/electricity/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"주택용 전기요금 계산기 (2026 누진제)","description":"한전 주택용 누진 3단계와 기후환경요금, 연료비조정요금, 부가세, 전력기금으로 청구 금액을 계산합니다.","url":"https://biojuho.github.io/life-calculator/tools/electricity/","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"생활계산서","url":"https://biojuho.github.io/life-calculator/"},"applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"생활계산서","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"주택용 전기요금 계산기 (2026 누진제)","item":"https://biojuho.github.io/life-calculator/tools/electricity/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"350kWh는 몇 단계인가요?","acceptedAnswer":{"@type":"Answer","text":"기타 계절 저압은 200kWh를 넘고 400kWh 이하이므로 2단계입니다. 기본요금은 그 단계의 1,600원 하나만 붙고, 전력량요금은 200kWh까지와 그 다음 150kWh의 단가를 나눠 더합니다."}},{"@type":"Question","name":"7~8월에 같은 350kWh를 쓰면요?","acceptedAnswer":{"@type":"Answer","text":"하계는 300kWh까지가 1단계라, 350kWh는 300kWh는 120.0원, 나머지 50kWh는 214.6원입니다. 기타 계절보다 전력량요금이 낮아집니다. 화면의 계절을 하계로 바꾸면 그 식으로 다시 계산합니다."}},{"@type":"Question","name":"연료비 5원은 항상인가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. +5.0원은 2026년 10~12월분으로 한전이 2026-09-21에 게시한 단가입니다. 분기가 바뀌면 입력칸의 단가를 고지서 값으로 바꾸세요."}}]}]}</script>
 </head>
 <body>
 <header class="site">
@@ -111,6 +111,38 @@
     <div class="out" id="out" hidden></div>
     <p class="note" id="note"></p>
     <p class="source" id="source"></p>
+
+    <section class="explain" id="how">
+      <h2 class="faq-h">계산 방법</h2>
+      <p>주택용 전력의 기본요금과 전력량요금은 사용량이 속한 단계의 기본요금 하나와, 구간별로 나눈 전력량요금을 더합니다. 기타 계절(하계가 아닌 달) 주택용 저압은 200kWh까지, 다음 200kWh, 400kWh 초과로 나뉩니다. 하계(7월 1일~8월 31일)는 경계가 300kWh와 450kWh로 넓어지고 단가는 같습니다. 단가 표는 <a href="https://www.easylaw.go.kr/CSP/IssueQaRetrieve.laf?issueqaSeq=407" rel="noopener noreferrer">찾기쉬운 생활법령정보 전기요금</a>이 정리한 한국전력 기본공급약관(2026. 4. 1. 시행) 별표 1과 같습니다.</p>
+      <ul class="formula">
+        <li>저압 기본요금: 1단계 910원, 2단계 1,600원, 3단계 7,300원. 전력량요금은 kWh당 120.0원, 214.6원, 307.3원.</li>
+        <li>기후환경요금 = 사용량 × 9.0원. 연료비조정요금 = 사용량 × 입력한 단가. 기본값 +5.0원/kWh는 <a href="https://www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&amp;boardNo=2759" rel="noopener noreferrer">한국전력 2026년 4분기 연료비조정단가 산정내역</a>(2026-09-21)의 상한 적용 단가입니다. 다른 분기는 고지서 단가로 바꾸세요.</li>
+        <li>전력량요금은 원 미만을 버립니다. 전기요금계 = 기본요금 + 전력량요금 + 기후환경요금 + 연료비조정요금.</li>
+        <li>부가가치세 = 전기요금계 × 10%, 원 미만 반올림(부가가치세법 제30조). 전력산업기반기금 = 전기요금계 × 2.7%, 10원 미만 절사. 기금 요율은 <a href="https://www.law.go.kr/법령/전기사업법시행령" rel="noopener noreferrer">전기사업법 시행령</a> 제36조(2025. 7. 1. 이후 사용분)입니다.</li>
+        <li>청구금액은 전기요금계 + 부가가치세 + 기금을 더한 뒤 10원 미만을 버립니다.</li>
+      </ul>
+      <h2 class="faq-h">검산 예시</h2>
+      <p>예를 들어 주택용 저압, 기타 계절, 350kWh, 연료비조정단가 5.0원이면 2단계입니다. 전력량요금은 200 × 120.0 + 150 × 214.6 = 24,000 + 32,190 = 56,190원입니다.</p>
+      <table class="kv"><tbody>
+        <tr><th>기본요금</th><td>1,600원</td></tr>
+        <tr><th>전력량요금</th><td>56,190원</td></tr>
+        <tr><th>기후환경요금</th><td>350 × 9.0 = 3,150원</td></tr>
+        <tr><th>연료비조정요금</th><td>350 × 5.0 = 1,750원</td></tr>
+        <tr><th>전기요금계</th><td>62,690원</td></tr>
+        <tr><th>부가가치세</th><td>6,269원</td></tr>
+        <tr><th>전력산업기반기금</th><td>62,690 × 0.027 = 1,692.63 → 10원 미만 절사 1,690원</td></tr>
+        <tr><th>청구금액</th><td>62,690 + 6,269 + 1,690 = 70,649 → 10원 미만 절사 70,640원</td></tr>
+      </tbody></table>
+      <h2 class="faq-h">결과를 읽는 법과 한계</h2>
+      <p>청구금액은 위 항목만 더한 참고치입니다. 필수사용량 보장공제, 복지할인, 대가족 할인, 아파트 단일계약, TV 수신료, 검침일 할일은 넣지 않았습니다. 하계·동계에 1,000kWh를 넘으면 그 초과분에 슈퍼유저 단가를 쓰는 분기가 약관에 있으나, 이 예시 350kWh에는 해당하지 않습니다. 고지서가 우선합니다.</p>
+      <h2 class="faq-h">자주 묻는 질문</h2>
+      <details><summary>350kWh는 몇 단계인가요?</summary><p>기타 계절 저압은 200kWh를 넘고 400kWh 이하이므로 2단계입니다. 기본요금은 그 단계의 1,600원 하나만 붙고, 전력량요금은 200kWh까지와 그 다음 150kWh의 단가를 나눠 더합니다.</p></details>
+      <details><summary>7~8월에 같은 350kWh를 쓰면요?</summary><p>하계는 300kWh까지가 1단계라, 350kWh는 300kWh는 120.0원, 나머지 50kWh는 214.6원입니다. 기타 계절보다 전력량요금이 낮아집니다. 화면의 계절을 하계로 바꾸면 그 식으로 다시 계산합니다.</p></details>
+      <details><summary>연료비 5원은 항상인가요?</summary><p>아닙니다. +5.0원은 2026년 10~12월분으로 한전이 2026-09-21에 게시한 단가입니다. 분기가 바뀌면 입력칸의 단가를 고지서 값으로 바꾸세요.</p></details>
+      <p class="source">기준일 2026-12-05. 출처: 생활법령정보가 정리한 한국전력 기본공급약관 별표 1, 한전 2026년 4분기 연료비조정단가 공지, 전기사업법 시행령 제36조, 부가가치세법 제30조. 기후환경요금 단가 9.0원은 이 계산기의 약관 반영값입니다.</p>
+    </section>
+
   </article>
   <aside>
     <div class="box">
@@ -122,9 +154,9 @@
 
 <footer class="site"><div class="wrap">
   <p><strong>생활계산서</strong> · 계산 결과는 참고용입니다. 고지서, 홈택스, 근로계약, 대출 약정과 다를 수 있습니다.</p>
-  <p class="fine">2026년 공개 요율을 반영했습니다. 요율이 바뀌면 고지서나 공식 안내가 우선합니다. 개인정보는 서버에 보내지 않고 브라우저에서만 계산합니다. 개인을 식별하지 않는 방문 통계(페이지 조회·계산 실행·버튼 클릭 수)만 수집하며, 쿠키·IP·입력값은 저장하지 않습니다.</p>
+  <p class="fine">2026년 공개 요율을 반영했습니다. 요율이 바뀌면 고지서나 공식 안내가 우선합니다. 계산에 넣는 값은 서버로 보내지 않고 브라우저에서만 계산합니다. 사이트 자체 방문 통계는 쿠키를 쓰지 않습니다. Google 등 제3자 공급업체는 광고 쿠키를 사용할 수 있으며, 맞춤 광고는 Google 광고 설정에서 끌 수 있습니다.</p>
   <p class="fine foot-disclosure">일부 계산기의 상담 버튼은 광고(제휴) 링크입니다. 버튼을 통해 상담을 신청하면 운영자(쥬라프)는 제휴 수수료를 제공받으며, 계산식과 계산 결과는 제휴 여부와 관계없이 같습니다.</p>
-  <nav class="foot-links" aria-label="사이트 정보"><a href="/life-calculator/about/">운영자 정보</a><a href="/life-calculator/methodology/">계산 기준·출처</a><a href="/life-calculator/privacy/">개인정보처리방침</a><a href="/life-calculator/disclosure/">광고·제휴 안내</a></nav>
+  <nav class="foot-links" aria-label="사이트 정보"><a href="/life-calculator/about/">운영자 정보</a><a href="/life-calculator/methodology/">계산 기준·출처</a><a href="/life-calculator/privacy/">개인정보처리방침</a><a href="/life-calculator/contact/">문의</a><a href="/life-calculator/terms/">이용약관</a><a href="/life-calculator/disclosure/">광고·제휴 안내</a></nav>
   <p class="fine">운영: 쥬라프 (개인사업자 266-31-02086) · 문의 <a href="mailto:biojuho@gmail.com">biojuho@gmail.com</a> · GitHub Pages로 배포하는 정적 사이트입니다.</p>
 </div></footer>
 <script>

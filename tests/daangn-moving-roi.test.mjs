@@ -48,7 +48,12 @@ test('track.js: biojuho.github.io 실시간 카운터 미러·daangn_ads 정규�
   assert.match(tr, /daangn_ads/);
 });
 
-test('sitemap.xml에 /life-calculator/daangn-moving/ 포함', () => {
+test('광고 랜딩은 noindex이고 sitemap.xml에 없다', () => {
   const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-  assert.ok(sm.includes('https://biojuho.github.io/life-calculator/daangn-moving/'));
+  assert.equal(sm.includes('https://biojuho.github.io/life-calculator/daangn-moving/'), false);
+  assert.equal(sm.includes('https://biojuho.github.io/life-calculator/daangn-local/'), false);
+  for (const rel of ['daangn-moving/index.html', 'daangn-local/index.html', 'packs/index.html']) {
+    const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    assert.match(html, /noindex/, rel);
+  }
 });
