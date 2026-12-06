@@ -108,6 +108,8 @@
     if (/\/life-calculator\/tools\/moving\/?$/.test(path)) return 'lc-moving';
     if (/\/life-calculator\/tools\/internet\/?$/.test(path)) return 'lc-internet';
     if (/\/life-calculator\/tools\/car-lease\/?$/.test(path)) return 'lc-car-lease';
+    if (/\/life-calculator\/tools\/taea-insurance\/?$/.test(path)) return 'lc-taea-insurance';
+    if (/\/life-calculator\/tools\/debt-relief\/?$/.test(path)) return 'lc-debt-relief';
     if (/\/life-calculator\/tools\/demolition\/?$/.test(path)) return 'lc-demolition';
     if (/\/life-calculator\/tools\/water-rental\/?$/.test(path)) return 'lc-water-rental';
     if (/\/life-calculator\/gaseongbicut\/?$/.test(path)) return 'lc-gaseongbicut';
