@@ -95,7 +95,7 @@
     <button type="button" class="btn" data-preset-pyeong="30" data-preset-cost="130000" style="padding:6px 10px;font-size:.84rem">30평 사무실·학원 (예시 13만)</button>
   </div>
   <div class="row"><div><label for="pyeong">평수</label><input id="pyeong" inputmode="decimal" value="20" placeholder="예: 24"></div><div><label for="m2">또는 ㎡</label><input id="m2" inputmode="decimal" placeholder="예: 79.3"></div></div>
-  <div class="row"><div><label for="unitCost">평당 가늠 단가 (직접 입력, 가상 예시)</label><input id="unitCost" inputmode="numeric" data-won value="150,000" placeholder="예: 150,000"></div><div></div></div>
+  <div class="row"><div><label for="unitCost">평당 가늠 단가 (직접 입력, 가상 예시)</label><input id="unitCost" inputmode="numeric" data-won value="150,000" placeholder="예: 150,000"></div><div style="display:flex;align-items:flex-end;padding-bottom:6px"><label style="font-size:.86rem;cursor:pointer"><input type="checkbox" id="applyNhrp" checked> 희망리턴패키지 차감 반영 (2026년 공고 기준·예산 소진 시 마감)</label></div></div>
   <div class="actions"><button type="submit">가늠 범위 보기</button></div>
     </form>
     <div class="out" id="out" data-lc-result="demolition" hidden></div>
@@ -109,7 +109,7 @@
       <p class="fine" id="ctaGate"></p>
       <p class="fine">이 버튼을 통한 상담 신청 시 운영자(쥬라프)는 제휴 수수료를 제공받습니다.</p>
       <p class="fine">상담만 요청, 계약은 나중에</p>
-      <a class="btn cta-go" id="ctaGo" href="https://albarich.com/pt/H8FyLRDP2j" target="_self" rel="sponsored nofollow noopener noreferrer" data-campaign="albarich_muchon_1001">방금 계산한 조건으로 무촌철거 견적 비교 신청 (광고)</a>
+      <a class="btn cta-go" id="ctaGo" href="https://albarich.com/pt/H8FyLRDP2j" target="_self" rel="sponsored nofollow noopener noreferrer" data-campaign="albarich_muchon_1001">방금 계산한 조건으로 무촌철거 현장 견적 신청 (광고 · 제휴)</a>
     </section>
     <p class="note" id="note"></p>
     <section class="card" style="margin-top:18px;padding:16px;border:1px solid #d6cfc2;border-radius:12px;background:#faf7f0">
@@ -141,6 +141,27 @@
 5. 작업 예상 소요일과 폐기물 반출 확인 증빙 제공이 가능한가요?</pre>
       <button type="button" class="btn" id="dlCopyQuestions" data-copy-questions style="margin-right:8px">질문지 5줄 한 번에 복사하기</button>
       <span class="fine" id="dlCopyStatus" role="status" aria-live="polite"></span>
+    </section>
+    <section class="card" style="margin-top:18px;padding:16px;border:1px solid #d6cfc2;border-radius:12px;background:#fff">
+      <h2 style="margin:0 0 8px;font-size:1.1rem">실전 추가금 발생 시뮬레이션 비교 3건 (가상 시뮬레이션 · 실제 후기 아님)</h2>
+      <p class="fine" style="margin:0 0 10px">아래 3건은 실제 고객 후기가 아닌, 흔한 현장 추가금 구조를 이해하기 위한 가상 시뮬레이션 예시입니다. 소상공인시장진흥공단 <a href="https://www.sbiz.or.kr/nhrp/main.do" target="_blank" rel="noopener noreferrer">희망리턴패키지 점포철거비 지원</a>은 전용면적 3.3㎡(1평)당 20만 원 기준 실비 지원·최대 600만 원 한도(예: 15평 최대 300만 원, 20평 최대 400만 원)로 운영되며, 지원 요건과 예산 소진 여부는 최신 공식 공고를 확인해야 합니다.</p>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:.88rem">
+          <thead>
+            <tr style="border-bottom:2px solid #c9bfae;text-align:left">
+              <th style="padding:7px 6px">시뮬레이션 유형</th>
+              <th style="padding:7px 6px">초기 가늠</th>
+              <th style="padding:7px 6px">미확인 시 추가금 요인</th>
+              <th style="padding:7px 6px">방어 포인트</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #e7dfd1"><td style="padding:7px 6px">15평 소형 카페</td><td style="padding:7px 6px">약 210만 원</td><td style="padding:7px 6px">바닥 타일 파쇄 + 혼합 폐기물 별도 (+90~130만 원 위험)</td><td style="padding:7px 6px">견적서에 폐기물 인허가·반출 포함 여부 서면 기재</td></tr>
+            <tr style="border-bottom:1px solid #e7dfd1"><td style="padding:7px 6px">20평 음식점</td><td style="padding:7px 6px">약 320만 원</td><td style="padding:7px 6px">주방 후드·닥트·가스 폐쇄 누락 (+110~170만 원 위험)</td><td style="padding:7px 6px">가스 차단 신고 및 주방 설비 철거 범위 사전 분리</td></tr>
+            <tr><td style="padding:7px 6px">30평 사무실·학원</td><td style="padding:7px 6px">약 390만 원</td><td style="padding:7px 6px">가벽·천장 텍스 원상복구 범위 분쟁 (+120~170만 원 위험)</td><td style="padding:7px 6px">임대인 입회 하 원상복구 기준선 사진·특약 확정</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
     <h2 style="margin-top:22px">자주 묻는 질문</h2>
     <details><summary>이 숫자가 견적인가요?</summary><p>아닙니다. 이용자가 넣은 평당 단가의 ±20% 범위이며, 견적 금액은 현장 확인 후 확정됩니다.</p></details><details><summary>평수와 ㎡를 같이 넣으면?</summary><p>평수를 우선합니다. 평수가 비어 있으면 ㎡를 1평 = 400/121㎡로 바꿔 계산합니다.</p></details><details><summary>단가는 어디서 가져오나요?</summary><p>이 계산기는 시세를 단정하지 않습니다. 본인이 참고하려는 가늠 단가를 직접 넣습니다.</p></details>
@@ -176,7 +197,10 @@ $('#note').textContent='가늠 범위는 이용자가 넣은 평당 단가의 ±
 $('#source').textContent='근거: 평수×단가. 1평 = 400/121㎡. 실제 견적은 현장 확인이 우선합니다.';
 function gate(){
   const age=$('#age').value.trim(), el=$('#ctaGate'), go=$('#ctaGo');
-  if(age && !isDemolitionEligible({age:Number(age)})){
+  if(!age){
+    el.textContent='만 20세 이상 대상입니다. 상담 신청 전 만나이를 입력해 주세요.';
+    if(go) go.hidden=true;
+  } else if(!isDemolitionEligible({age:Number(age)})){
     el.textContent='이 상담은 만 20세 이상이 대상입니다.';
     if(go) go.hidden=true;
   } else {
@@ -184,14 +208,38 @@ function gate(){
     if(go) go.hidden=false;
   }
 }
+gate();
 $('#age').addEventListener('input', gate);
 function run(e){ e?.preventDefault();
   let r; try{ r=demolitionEstimate({pyeong:Number(String($('#pyeong').value).replace(/,/g,''))||0,m2:Number(String($('#m2').value).replace(/,/g,''))||0,unitCost:num($('#unitCost'))}); }catch(err){ const o=$('#out'); o.hidden=false; o.textContent=err.message; return; }
   const o=$('#out'); o.hidden=false;
-  o.innerHTML=`<p class="sub">${r.pyeong}평 기준 가늠 범위 (중간값)</p><p class="big">${won(r.mid)}</p><p class="verdict">${r.pyeong>0?'평당 약 '+won(Math.round(r.mid/r.pyeong))+' 기준 가늠이에요.':'면적을 넣으면 평당 금액이 나와요.'}</p><p class="sub">낮은 쪽 ${won(r.low)} ~ 높은 쪽 ${won(r.high)} (±20%). 견적 금액은 현장 확인 후 확정됩니다.</p>`;
+  const spread = Math.max(0, r.high - r.low);
+  const perPyeong = r.pyeong > 0 ? Math.round(r.mid / r.pyeong) : 0;
+  const NHRP_POLICY = { year: 2026, perPyeong: 200000, maxCap: 6000000, status: '2026년 추경 공고 기준 · 예산 소진 시 마감 · 2027년 1월 공고 시 갱신' };
+  const applyNhrp = !!$('#applyNhrp')?.checked;
+  const nhrpMaxCap = Math.min(NHRP_POLICY.maxCap, Math.round(Math.max(0, r.pyeong) * NHRP_POLICY.perPyeong));
+  const nhrpEst = applyNhrp ? Math.min(r.mid, nhrpMaxCap) : 0;
+  const netMid = Math.max(0, r.mid - nhrpEst);
+  const nhrpHtml = applyNhrp
+    ? `<p class="sub" style="color:#15803d;font-weight:700;margin:4px 0">희망리턴패키지 최대 차감 가늠: -${won(nhrpEst)} (공급가액·VAT 제외 보수 기준, 3.3㎡당 20만·최대 ${won(NHRP_POLICY.maxCap)}) → 예상 실부담 중간값 <strong>${won(netMid)}</strong></p><p class="fine" style="margin:0 0 6px">${NHRP_POLICY.status} · VAT 포함 여부는 공식 공고 원문 확인 필수</p>`
+    : '';
+  o.innerHTML=`<p class="sub">${r.pyeong}평 기준 가늠 범위 (중간값)</p><p class="big">${won(r.mid)}</p>${nhrpHtml}<p class="verdict">${r.pyeong>0?'입력하신 평당 '+won(perPyeong)+' 기준 참고 범위입니다(시세 단정 아님).':'면적을 넣으면 평당 금액이 나와요.'}</p><div id="omissionBox" style="margin:10px 0;padding:12px;border-radius:10px;background:#fff;border:1px solid #e2ddd2"><div style="display:flex;justify-content:space-between;font-size:.84rem;font-weight:700"><span id="omissionLabel" style="color:#b91c1c">견적서 누락 점검: 미확인 5/5 항목</span><span style="color:#555">예상 편차 ±20% (${won(spread)})</span></div><div style="height:8px;background:#ece6da;border-radius:999px;overflow:hidden;margin:6px 0 8px"><div id="omissionBar" style="width:100%;height:100%;background:#b91c1c;transition:width .2s"></div></div><div style="display:grid;gap:4px;font-size:.83rem"><label><input type="checkbox" class="om-chk"> 1. 폐기물 운반·인허가 처리비 포함 여부 서면 확인</label><label><input type="checkbox" class="om-chk"> 2. 바닥(타일·에폭시)·천장 마감재 범위 확정</label><label><input type="checkbox" class="om-chk"> 3. 전기·가스 차단 및 소방 설비 범위 확인</label><label><input type="checkbox" class="om-chk"> 4. 반출 동선·화물 엘리베이터·주차 조건 확인</label><label><input type="checkbox" class="om-chk"> 5. 임대인 원상복구 기준선 특약 서면 확정</label></div></div><p class="sub">낮은 쪽 ${won(r.low)} ~ 높은 쪽 ${won(r.high)} (±20%). 견적 금액은 현장 확인 후 확정됩니다.</p>`;
+  const updateOmission = () => {
+    const boxes = o.querySelectorAll('.om-chk');
+    const checked = Array.from(boxes).filter(b => b.checked).length;
+    const missing = boxes.length - checked;
+    const pct = Math.round((missing / boxes.length) * 100);
+    const col = missing >= 4 ? '#b91c1c' : (missing >= 2 ? '#b45309' : '#15803d');
+    const lbl = o.querySelector('#omissionLabel');
+    const bar = o.querySelector('#omissionBar');
+    if (lbl) { lbl.textContent = missing === 0 ? '견적서 누락 점검: 5/5 항목 모두 확인 완료' : `견적서 누락 점검: 미확인 ${missing}/5 항목 (계약 전 확인 권장)`; lbl.style.color = col; }
+    if (bar) { bar.style.width = `${pct}%`; bar.style.background = col; }
+  };
+  o.querySelectorAll('.om-chk').forEach(b => b.addEventListener('change', updateOmission));
   gate();
 }
 $('#f').addEventListener('submit',run);
+$('#applyNhrp')?.addEventListener('change', () => { if (!$('#out').hidden) run(); });
 document.querySelectorAll('[data-preset-pyeong]').forEach((btn) => {
   btn.addEventListener('click', () => {
     $('#pyeong').value = btn.getAttribute('data-preset-pyeong') || '';
