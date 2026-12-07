@@ -89,11 +89,16 @@
     <h1>상가 원상복구 철거 비용·숨은 추가금 가늠</h1>
     <p class="desc">평수(또는 ㎡)와 평당 가늠 단가로 철거 비용의 참고 범위를 보여 줍니다. 견적 금액은 현장 확인 후 확정됩니다.</p>
     <form id="f">
-  <div class="row"><div><label for="pyeong">평수</label><input id="pyeong" inputmode="decimal" placeholder="예: 24"></div><div><label for="m2">또는 ㎡</label><input id="m2" inputmode="decimal" placeholder="예: 79.3"></div></div>
-  <div class="row"><div><label for="unitCost">평당 가늠 단가 (직접 입력, 가상 예시)</label><input id="unitCost" inputmode="numeric" data-won placeholder="예: 150,000"></div><div></div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px" aria-label="빠른 예시 입력">
+    <button type="button" class="btn" data-preset-pyeong="15" data-preset-cost="140000" style="padding:6px 10px;font-size:.84rem">15평 소형 상가 (예시 14만)</button>
+    <button type="button" class="btn" data-preset-pyeong="20" data-preset-cost="160000" style="padding:6px 10px;font-size:.84rem">20평 카페·음식점 (예시 16만)</button>
+    <button type="button" class="btn" data-preset-pyeong="30" data-preset-cost="130000" style="padding:6px 10px;font-size:.84rem">30평 사무실·학원 (예시 13만)</button>
+  </div>
+  <div class="row"><div><label for="pyeong">평수</label><input id="pyeong" inputmode="decimal" value="20" placeholder="예: 24"></div><div><label for="m2">또는 ㎡</label><input id="m2" inputmode="decimal" placeholder="예: 79.3"></div></div>
+  <div class="row"><div><label for="unitCost">평당 가늠 단가 (직접 입력, 가상 예시)</label><input id="unitCost" inputmode="numeric" data-won value="150,000" placeholder="예: 150,000"></div><div></div></div>
   <div class="actions"><button type="submit">가늠 범위 보기</button></div>
     </form>
-    <div class="out" id="out" hidden></div>
+    <div class="out" id="out" data-lc-result="demolition" hidden></div>
     <section class="cta-box cta" id="cta" data-cta data-campaign="albarich_muchon_1001" data-promo-url="https://albarich.com/pt/H8FyLRDP2j" data-cta-enabled="true">
       <p class="aff-label">광고 · 제휴 링크 · 무촌철거</p>
       <p class="cta-headline">철거 견적, 평수와 철거 범위부터 가늠해 보세요</p>
@@ -186,6 +191,15 @@ function run(e){ e?.preventDefault();
   gate();
 }
 $('#f').addEventListener('submit',run);
+document.querySelectorAll('[data-preset-pyeong]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    $('#pyeong').value = btn.getAttribute('data-preset-pyeong') || '';
+    $('#m2').value = '';
+    const cost = Number(btn.getAttribute('data-preset-cost') || 0);
+    $('#unitCost').value = cost ? cost.toLocaleString('ko-KR') : '';
+    run();
+  });
+});
 document.getElementById('dlCopyQuestions')?.addEventListener('click', async () => {
   const txt = document.getElementById('dlQuestionsText')?.textContent || '';
   const st = document.getElementById('dlCopyStatus');
@@ -198,7 +212,7 @@ document.getElementById('dlCopyQuestions')?.addEventListener('click', async () =
       document.execCommand('copy'); ta.remove();
     }
     if (st) st.textContent = '질문지 5줄이 복사됐습니다. 현장 실사 전 그대로 문의해 보세요.';
-    window.__lcTrack?.('cta_click', 'copy_questions_demolition');
+    window.__lcTrack?.('stage', 'copy_questions_demolition');
   } catch (_) {
     if (st) st.textContent = '복사가 차단된 환경입니다. 위 질문지 박스를 길게 눌러 복사해 주세요.';
   }
