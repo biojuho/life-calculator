@@ -89,19 +89,25 @@
     <h1>장기렌트 vs 할부 총비용</h1>
     <p class="desc">장기렌트·리스 월 납입액과 선수금·만기 조건, 할부 원리금을 같은 기간의 총비용으로 비교합니다. 숫자는 입력값 기준 참고치이며 실제 조건은 상담에서 확정됩니다.</p>
     <form id="f">
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px" aria-label="빠른 예시 입력">
+    <button type="button" class="btn" data-cl-preset="420000,48,28000000,4.5" style="padding:6px 10px;font-size:.84rem">48개월 준중형 (예시 월 42만)</button>
+    <button type="button" class="btn" data-cl-preset="590000,48,42000000,4.8" style="padding:6px 10px;font-size:.84rem">48개월 중형 SUV (예시 월 59만)</button>
+    <button type="button" class="btn" data-cl-preset="710000,48,50000000,4.8" style="padding:6px 10px;font-size:.84rem">48개월 준대형 (예시 월 71만)</button>
+  </div>
   <h2 style="font-size:1rem;margin:6px 0">장기렌트·리스</h2>
-  <div class="row"><div><label for="leaseMonthly">월 납입액</label><input id="leaseMonthly" inputmode="numeric" data-won placeholder="예: 450,000"></div><div><label for="months">기간</label><select id="months"><option value="24">24개월</option><option value="36" selected>36개월</option><option value="48">48개월</option><option value="60">60개월</option></select></div></div>
+  <div class="row"><div><label for="leaseMonthly">월 납입액</label><input id="leaseMonthly" inputmode="numeric" data-won value="590,000" placeholder="예: 450,000"></div><div><label for="months">기간</label><select id="months"><option value="24">24개월</option><option value="36">36개월</option><option value="48" selected>48개월</option><option value="60">60개월</option></select></div></div>
   <div class="row"><div><label for="leaseDown">선수금 (선택)</label><input id="leaseDown" inputmode="numeric" data-won placeholder="예: 0"></div><div><label for="residual">만기 인수·반납 비용 (선택)</label><input id="residual" inputmode="numeric" data-won placeholder="예: 0"></div></div>
   <div class="row"><div><label for="leaseExtra">기타 비용 (선택)</label><input id="leaseExtra" inputmode="numeric" data-won placeholder="예: 0"></div><div><label for="insurance">월 보험료 (선택, 양쪽에 동일 적용)</label><input id="insurance" inputmode="numeric" data-won placeholder="예: 0"></div></div>
   <h2 style="font-size:1rem;margin:14px 0 6px">할부 구매 (비교용, 선택)</h2>
-  <div class="row"><div><label for="price">차량가</label><input id="price" inputmode="numeric" data-won placeholder="예: 30,000,000"></div><div><label for="installmentDown">할부 선수금</label><input id="installmentDown" inputmode="numeric" data-won placeholder="예: 0"></div></div>
-  <div class="row"><div><label for="rate">연이율 (%)</label><input id="rate" inputmode="decimal" placeholder="예: 4.5"></div><div><label for="installmentExtra">할부 기타 비용 (선택)</label><input id="installmentExtra" inputmode="numeric" data-won placeholder="예: 0"></div></div>
+  <div class="row"><div><label for="price">차량가</label><input id="price" inputmode="numeric" data-won value="42,000,000" placeholder="예: 30,000,000"></div><div><label for="installmentDown">할부 선수금</label><input id="installmentDown" inputmode="numeric" data-won placeholder="예: 0"></div></div>
+  <div class="row"><div><label for="rate">연이율 (%)</label><input id="rate" inputmode="decimal" value="4.8" placeholder="예: 4.5"></div><div><label for="installmentExtra">할부 기타 비용 (선택)</label><input id="installmentExtra" inputmode="numeric" data-won placeholder="예: 0"></div></div>
   <div class="actions"><button type="submit">총비용 비교</button></div>
     </form>
-    <div class="out" id="out" hidden></div>
+    <div class="out" id="out" data-lc-result="car-lease" hidden></div>
     <section class="cta-box cta" id="cta" data-cta data-campaign="albarich_carchelin_412" data-promo-url="https://albarich.com/pt/X2eOnRWvHu" data-cta-enabled="true">
       <p class="aff-label">광고 · 제휴 링크 · 카슐랭</p>
-      <p class="cta-headline">장기렌트와 할부, 총비용으로 비교해 보세요</p>
+      <p class="cta-headline">방금 비교한 총비용 기준으로 장기렌트 조건 1회 비교해 보세요</p>
+      <p class="fine">선납금·보증금·만기 인수가·주행거리 초과 정산 조건을 계약 전 한 번에 확인하는 비교 상담입니다.</p>
       <div class="row" style="margin:8px 0 10px"><div><label for="age">만나이 (상담 대상 확인용, 서버로 보내지 않음)</label><input id="age" inputmode="numeric" placeholder="예: 35"></div><div></div></div>
       <p class="fine">월 납입액만 보지 말고 선수금·보험·만기 조건까지 넣고 계산합니다.</p>
       <p class="fine">렌트 조건은 상담에서 확정되며, 단기(24개월 미만)·신용불량자는 제외됩니다.</p>
@@ -211,6 +217,16 @@ function run(e){ e?.preventDefault();
   gate();
 }
 $('#f').addEventListener('submit',run);
+document.querySelectorAll('[data-cl-preset]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const [m, mo, p, r] = (btn.getAttribute('data-cl-preset') || '').split(',');
+    $('#leaseMonthly').value = Number(m).toLocaleString('ko-KR');
+    $('#months').value = mo;
+    $('#price').value = Number(p).toLocaleString('ko-KR');
+    $('#rate').value = r;
+    run();
+  });
+});
 document.getElementById('clCopyQuestions')?.addEventListener('click', async () => {
   const txt = document.getElementById('clQuestionsText')?.textContent || '';
   const st = document.getElementById('clCopyStatus');
@@ -223,7 +239,7 @@ document.getElementById('clCopyQuestions')?.addEventListener('click', async () =
       document.execCommand('copy'); ta.remove();
     }
     if (st) st.textContent = '질문지 5줄이 복사됐습니다. 상담 창에 그대로 붙여넣어 물어보세요.';
-    window.__lcTrack?.('cta_click', 'copy_questions_car_lease');
+    window.__lcTrack?.('stage', 'copy_questions_car_lease');
   } catch (_) {
     if (st) st.textContent = '복사가 차단된 환경입니다. 위 질문지 박스를 길게 눌러 복사해 주세요.';
   }
