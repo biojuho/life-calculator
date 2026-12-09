@@ -24,14 +24,14 @@ test('가성비컷 허브: 최상단 1행 공정위 대가성 고지가 header�
   assert.ok(ftcIdx < headerIdx, '공정위 문구가 header보다 아래에 있음');
 });
 
-test('가성비컷 허브: 전 7편 순서·확정 ID·체크표·쿠팡 단축링크·쇼츠 링크·가격 고지가 무누락 일치한다', () => {
+test('가성비컷 허브: 전 8편 순서·확정 ID·체크표·쿠팡 단축링크·쇼츠 링크·가격 고지가 무누락 일치한다', () => {
   const html = read('gaseongbicut/index.html');
   const plain = decodeHtml(html);
 
-  assert.equal(EPISODES.length, 7);
+  assert.equal(EPISODES.length, 8);
   assert.deepEqual(
     EPISODES.map((e) => e.episodeId),
-    ['EP04', 'EP08', 'EP07', 'EP03', 'EP06', 'EP09', 'EP05'],
+    ['EP30', 'EP04', 'EP08', 'EP07', 'EP03', 'EP06', 'EP09', 'EP05'],
   );
   assert.ok(html.includes(CHANNEL_URL), '채널 URL 누락');
 
@@ -49,7 +49,9 @@ test('가성비컷 허브: 전 7편 순서·확정 ID·체크표·쿠팡 단축�
     assert.ok(plain.includes(ep.coupangProductName), `${ep.episodeId} 상품명 누락`);
     assert.ok(plain.includes(ep.title), `${ep.episodeId} 영상 제목 누락`);
     assert.ok(html.includes(`href="${ep.shortUrl}"`), `${ep.episodeId} 쿠팡 단축링크 누락`);
-    assert.ok(html.includes(`href="${ep.youtubeShortsUrl}"`), `${ep.episodeId} 유튜브 쇼츠 링크 누락`);
+    if (ep.youtubeShortsUrl) {
+      assert.ok(html.includes(`href="${ep.youtubeShortsUrl}"`), `${ep.episodeId} 유튜브 쇼츠 링크 누락`);
+    }
 
     assert.equal(ep.checklist.length, 3, `${ep.episodeId} 체크표 3단계 아님`);
     for (const step of ep.checklist) {
@@ -62,15 +64,16 @@ test('가성비컷 허브: 전 7편 순서·확정 ID·체크표·쿠팡 단축�
   }
 
   const noticeMatches = html.match(new RegExp(PRICE_NOTICE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || [];
-  assert.equal(noticeMatches.length, 7, '7편 모두 실시간 가격 변동 고지 필요');
+  assert.equal(noticeMatches.length, 7, '기존 7편 실시간 가격 변동 고지 필요');
+  assert.equal((html.match(/class="gc-price-notice"/g) || []).length, 8, '8편 모두 가격·재고 확인 고지 필요');
 
   const coupangTags = html.match(/<a class="gc-btn-coupang"[^>]*>/g) || [];
-  assert.equal(coupangTags.length, 7);
+  assert.equal(coupangTags.length, 8);
   for (const tag of coupangTags) {
     assert.match(tag, /rel="sponsored nofollow noopener noreferrer"/);
     assert.match(tag, /target="_blank"/);
     assert.match(tag, /data-cta="coupang"/);
-    assert.match(tag, /data-campaign="gaseongbicut_ep0[3-9]"/);
+    assert.match(tag, /data-campaign="gaseongbicut_ep(0[3-9]|30)"/);
   }
 
   assert.match(html, /js\/track\.js/);

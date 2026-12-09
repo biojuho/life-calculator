@@ -27,7 +27,7 @@
   var MIRROR = 'https://abacus.jasoncameron.dev/hit/joolife.io.kr/';
   var ENABLE_MIRROR = (location.hostname === 'joolife.io.kr' || location.hostname.endsWith('.joolife.io.kr') || location.hostname === 'biojuho.github.io' || location.hostname.endsWith('.biojuho.github.io'));
   var SRC_OK = { naver: 1, daangn: 1, daangn_ads: 1, threads: 1, blogspot: 1, tistory: 1, x: 1, google: 1,
-                 kakao: 1, toss: 1, youtube: 1, meta: 1, email: 1, direct: 1, widget: 1, blog: 1, other: 1 };
+                 kakao: 1, toss: 1, youtube: 1, meta: 1, email: 1, direct: 1, widget: 1, blog: 1, share: 1, other: 1 };
   var SCROLLS = [50, 90], DWELLS = [15, 60, 180];
   var MAX = 40, sent = 0;
 
@@ -64,6 +64,14 @@
     return v ? v.slice(0, max || 40) : null;
   }
 
+  // R15-P05 / R16-P02: 가성비컷 허브(/gaseongbicut) 경로에서만 utm 값을 승인 목록으로 좁힌다. 다른 페이지(salary·internet_contract 등)의 기존 캠페인 이름은 그대로 둔다.
+  var GC = location.pathname.indexOf('/gaseongbicut') >= 0;
+  var MED_OK = { shorts: 1, short: 1, video: 1, copy: 1, share: 1, social: 1, profile: 1, link: 1, cpc: 1, email: 1, qr: 1, referral: 1, other: 1 };
+  var CAMP_RE = /^(gaseongbicut_(bio|desc|pin|comment|share|community|ep\d{2,3})|ep\d{2,3}(_(shorts|desc|pin|comment|share)|_v\d{1,2}(_\d{1,2})?)?)$/;
+  var CONT_RE = /^(v\d{1,2}|ab_?[ab12]|hook\d{1,2}|rev\d{1,2}|thumb\d{1,2}|[ab])$/;
+  function allow(v, ok, fb) { if (!v) return null; return ok[v] ? v : fb; }
+  function pattern(v, re, fb) { if (!v) return null; return re.test(v) ? v : fb; }
+
   var src = clean(qs('utm_source'), 20);
   if (src && src.indexOf('daangn') === 0) src = 'daangn';
   else if (src && src.indexOf('tistory') === 0) src = 'tistory';
@@ -78,10 +86,10 @@
   var base = {
     path: location.pathname,
     ref_host: refHost(),
-    utm_source: qs('utm_source'),
-    utm_medium: qs('utm_medium'),
-    utm_campaign: qs('utm_campaign'),
-    utm_content: qs('utm_content'),
+    utm_source: GC ? src : qs('utm_source'),
+    utm_medium: GC ? allow(clean(qs('utm_medium'), 20), MED_OK, 'other') : qs('utm_medium'),
+    utm_campaign: GC ? pattern(clean(qs('utm_campaign'), 40), CAMP_RE, 'other') : qs('utm_campaign'),
+    utm_content: GC ? pattern(clean(qs('utm_content'), 40), CONT_RE, null) : qs('utm_content'),
     device: device(),
     session_id: sid()
   };

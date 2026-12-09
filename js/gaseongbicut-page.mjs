@@ -62,7 +62,7 @@ function updateStatusBanner(matchedEpisode, isEntry) {
   if (isEntry) {
     box.hidden = false;
     box.className = 'gc-utm-status';
-    box.innerHTML = '<strong>가성비컷 프로필 방문</strong> · 첫 공개 EP04(서랍 칸막이)부터 EP05까지 전 7편 체크표를 바로 확인할 수 있습니다.';
+    box.innerHTML = '<strong>가성비컷 프로필 방문</strong> · 아래 목록에서 보신 영상의 체크표를 골라 확인할 수 있습니다.';
     return;
   }
   box.hidden = true;
@@ -75,10 +75,9 @@ function initPage() {
 
   if (matched) {
     setActiveCard(matched.episodeId, { scroll: true, instant: true });
-  } else if (EPISODES.length > 0) {
-    const firstBtn = document.querySelector(`[data-jump="${EPISODES[0].episodeId}"]`);
-    if (firstBtn) firstBtn.classList.add('is-default');
   }
+  // R13-D2: no card is highlighted by default. During the delayed-reveal experiment the neutral entry must not
+  // push one episode (the former is-default highlight and the "EP30부터" banner favoured the first card).
 
   document.querySelectorAll('[data-jump]').forEach((btn) => {
     btn.addEventListener('click', () => {

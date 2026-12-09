@@ -4,10 +4,37 @@ export const CHANNEL_URL = 'https://www.youtube.com/@gaseongbicut';
 
 export const EPISODES = [
   {
+    episodeId: 'EP30',
+    slot: 'D+14',
+    scheduledAtKst: '2026-12-16T18:00:00+09:00',
+    scheduleLabel: '12/16(수) 18:00 예정',
+    utmCampaign: 'ep30',
+    shortLabel: '현관문 바람막이',
+    title: '현관문 아래 찬바람 막는 원리와 투명 문풍지 선택 기준 #Shorts',
+    youtubeVideoId: '',
+    youtubeShortsUrl: '',
+    coupangProductName: '생활톡 35mm 실리콘 문틀 현관문 바람막이 해충 방풍 차단 테이프 5m, 1개',
+    productId: '8461715969',
+    itemId: '27318146940',
+    vendorItemId: '91780717060',
+    shortUrl: 'https://link.coupang.com/a/jkz9XVHhfM',
+    delivery: '로켓/와우 배송·재고는 링크 확인',
+    checklist: [
+      '1단계) 자로 바닥 틈 1cm 이하 확인 (초과·거친 타일 비추천)',
+      '2단계) 문 아래 평평한 면이 제품 총 폭 35mm 이상인지 확인 (접착부 폭은 판매처 미기재)',
+      '3단계) 바닥+양옆 총 둘레 측정 후 필요 롤 계산: 5m 이하 1롤, 5m 초과~10m 이하 2롤, 10m 초과는 5m마다 1롤씩 추가',
+    ],
+    specs: [
+      '총 폭 35mm(접착부 폭 미기재) × 길이 5m 투명 실리콘 양면테이프 접착형 (문아래/문옆 겸용)',
+      '시공 전 부착면 먼지·유분·물기 완전 건조·청소 필수',
+      '방화문은 관리실·안전 규정상 부착 허용 여부 및 도어클로저 완전 닫힘·걸쇠 체결 선확인 필수',
+    ],
+  },
+  {
     episodeId: 'EP04',
     slot: 'D+1',
     scheduledAtKst: '2026-12-03T18:00:00+09:00',
-    scheduleLabel: '12/3(수) 18:00 공개',
+    scheduleLabel: '12/3(목) 18:00 공개',
     utmCampaign: 'ep04_v7_5',
     shortLabel: '서랍 칸막이',
     title: '서랍 정리꿀팁, 칸막이 높이만 틀려도 안 닫히는 이유 #Shorts',
@@ -34,7 +61,7 @@ export const EPISODES = [
     episodeId: 'EP08',
     slot: 'D+2',
     scheduledAtKst: '2026-12-04T18:00:00+09:00',
-    scheduleLabel: '12/4(목) 18:00 공개',
+    scheduleLabel: '12/4(금) 18:00 공개',
     utmCampaign: 'ep08_v7_5',
     shortLabel: '욕실 거치대',
     title: '욕실 생활꿀팁, 세면대 스펀지에 물때가 끼는 이유 #Shorts',
@@ -61,7 +88,7 @@ export const EPISODES = [
     episodeId: 'EP07',
     slot: 'D+3',
     scheduledAtKst: '2026-12-05T18:00:00+09:00',
-    scheduleLabel: '12/5(금) 18:00 공개',
+    scheduleLabel: '12/5(토) 18:00 공개',
     utmCampaign: 'ep07_v7_5',
     shortLabel: '3D 세탁망',
     title: '세탁 생활꿀팁, 세탁망에 넣어도 니트가 늘어나는 이유 #Shorts',
@@ -88,7 +115,7 @@ export const EPISODES = [
     episodeId: 'EP03',
     slot: 'D+4',
     scheduledAtKst: '2026-12-06T18:00:00+09:00',
-    scheduleLabel: '12/6(토) 18:00 공개',
+    scheduleLabel: '12/6(일) 18:00 공개',
     utmCampaign: 'ep03_v7_5',
     shortLabel: '싱크 거름망',
     title: '주방 생활꿀팁, 거름망 겉만 재면 꼭 헛도는 이유 #Shorts',
@@ -115,7 +142,7 @@ export const EPISODES = [
     episodeId: 'EP06',
     slot: 'D+5',
     scheduledAtKst: '2026-12-07T18:00:00+09:00',
-    scheduleLabel: '12/7(일) 18:00 공개',
+    scheduleLabel: '12/7(월) 18:00 공개',
     utmCampaign: 'ep06_v7_5',
     shortLabel: '도어 후크',
     title: '방문 정리꿀팁, 문 뒤에 고리 걸면 안 닫히는 이유 #Shorts',
@@ -142,7 +169,7 @@ export const EPISODES = [
     episodeId: 'EP09',
     slot: 'D+6',
     scheduledAtKst: '2026-12-08T18:00:00+09:00',
-    scheduleLabel: '12/8(월) 18:00 공개',
+    scheduleLabel: '12/8(화) 18:00 공개',
     utmCampaign: 'ep09_v7_5',
     shortLabel: '분리배출 봉투',
     title: '살림 생활꿀팁, 같은 리터인데 쓰레기통 봉투가 안 맞는 이유 #Shorts',
@@ -169,7 +196,7 @@ export const EPISODES = [
     episodeId: 'EP05',
     slot: 'D+7',
     scheduledAtKst: '2026-12-09T18:00:00+09:00',
-    scheduleLabel: '12/9(화) 18:00 공개',
+    scheduleLabel: '12/9(수) 18:00 공개',
     utmCampaign: 'ep05_v7_5',
     shortLabel: '케이블 홀더',
     title: '책상 정리꿀팁, 충전선 홀더 자꾸 빠지는 이유 #Shorts',
@@ -210,7 +237,7 @@ export function resolveEpisodeFromQuery(search = '', hash = '') {
     const candidates = [campaign, epParam, hashToken].filter(Boolean);
 
     for (const token of candidates) {
-      const m = token.match(/^(ep0[3-9])(?:_|$)/);
+      const m = token.match(/(?:^|_)(ep\d{2,3})(?:_|$)/);
       if (m) {
         const hit = EP_BY_ID.get(m[1].toUpperCase());
         if (hit) return hit;
