@@ -1,0 +1,9 @@
+{
+  "updated_at_kst": "2026-12-09T12:22:00+09:00",
+  "stale_after_hours": 48,
+  "global_kill": false,
+  "disabled_verticals": ["debt-relief"],
+  "disabled_offers": ["albarich_seonyul_394"],
+  "pending_confirm_note": "알바리치 394(서앤율) 3.(5) 외부계산기 서면 확인 완료 전까지 HOLD 격리 유지",
+  "rollback_command": "git revert --no-edit HEAD && git push origin HEAD:main"
+}

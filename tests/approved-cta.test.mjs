@@ -64,22 +64,22 @@ test('코웨이 상담은 평일만, 공휴일 제외', () => {
   assert.equal(isCowayConsultOpen(xmas), false);
 });
 
-test('포장이사 24번가 랜딩: CTA 활성, 알바리치 링크, 제외 조건·금지 표현·추적·공유', () => {
+test('모두이사 랜딩(EPC 1순위): CTA 활성, 알바리치 링크, 제외 조건·금지 표현·추적·공유', () => {
   const h = read('tools/moving/index.html') + read('js/moving.mjs');
   assert.match(h, /data-cta-enabled="true"/);
-  assert.match(h, /href="https:\/\/albarich\.com\/pt\/FKNex47fnx"/);
-  assert.match(h, /data-campaign="albarich_24bunga_671"/);
+  assert.match(h, /href="https:\/\/albarich\.com\/pt\/x7KL8MioHX"/);
+  assert.match(h, /data-campaign="albarich_modoo_186"/);
   assert.match(h, /rel="sponsored nofollow noopener noreferrer"/);
   assert.match(h, /js\/track\.js/);
   assert.match(h, /js\/share\.js/);
   assert.match(h, /js\/embed-mode\.js/);
   assert.match(h, /광고 · 제휴/);
   assert.match(h, /제휴 수수료/);
-  assert.match(h, /포장이사 24번가/);
-  assert.match(h, /제주 지역 및 손 없는날/);
+  assert.match(h, /모두이사/);
+  assert.match(h, /제주 지역[· ]?손 없는날/);
   assert.doesNotMatch(h, /u3suivhrep\.sens\.kr|dbsense_isabang/);
   assert.doesNotMatch(h, /최저가|최저 견적/);
-  assert.doesNotMatch(h, /위매치|모두이사|짐싸/);
+  assert.doesNotMatch(h, /위매치|24번가|짐싸/);
 });
 
 test('카슐랭 장기렌트 랜딩: CTA 활성, 알바리치 링크, 만21~69세·단기 제외 고지, 추적', () => {

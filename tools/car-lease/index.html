@@ -28,10 +28,13 @@
 <script src="/life-calculator/js/track.js" defer></script>
 <script src="/life-calculator/js/share.js" defer></script>
 <script src="../../js/embed-mode.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"장기렌트 vs 할부 총비용 계산기","url":"https://biojuho.github.io/life-calculator/tools/car-lease/","description":"장기렌트·리스 월 납입액과 할부 원리금을 같은 기간의 총비용으로 비교합니다.","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":"ko","isAccessibleForFree":true,"dateModified":"2026-12-09","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"쥬라프","url":"https://biojuho.github.io/life-calculator/about/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"장기렌트 총비용은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"월 납입액 × 기간 + 선수금 + 만기 인수·반납 비용 + 기타 비용입니다. 보험료를 넣으면 렌트와 할부 양쪽에 같은 금액으로 더합니다."}},{"@type":"Question","name":"할부는 이자를 어떻게 넣나요?","acceptedAnswer":{"@type":"Answer","text":"차량가에서 선수금을 뺀 원금에 연이율(연 %)로 원리금균등 상환을 적용합니다. 실제 금리는 금융사·계약 조건에 따라 다릅니다."}},{"@type":"Question","name":"월 납입액만 보면 안 되나요?","acceptedAnswer":{"@type":"Answer","text":"선수금, 만기 조건, 보험, 이자를 빼면 총비용이 달라질 수 있습니다. 이 계산기는 같은 기간의 합계로 비교합니다."}}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
 <script src="/life-calculator/js/ux-upgrade.js" defer></script>
 <script src="/life-calculator/js/cpa-prequal.js" defer></script>
+<script src="/life-calculator/js/cpa-source-guard.js" defer></script>
+<script src="/life-calculator/js/cpa-router.js" defer></script>
 </head>
 <body>
 <header class="site">
@@ -94,13 +97,15 @@
     <button type="button" class="btn" data-cl-preset="590000,48,42000000,4.8" style="padding:6px 10px;font-size:.84rem">48개월 중형 SUV (예시 월 59만)</button>
     <button type="button" class="btn" data-cl-preset="710000,48,50000000,4.8" style="padding:6px 10px;font-size:.84rem">48개월 준대형 (예시 월 71만)</button>
   </div>
-  <h2 style="font-size:1rem;margin:6px 0">장기렌트·리스</h2>
+  <h2 style="font-size:1rem;margin:6px 0">장기렌트·리스 간편 입력</h2>
   <div class="row"><div><label for="leaseMonthly">월 납입액</label><input id="leaseMonthly" inputmode="numeric" data-won value="590,000" placeholder="예: 450,000"></div><div><label for="months">기간</label><select id="months"><option value="24">24개월</option><option value="36">36개월</option><option value="48" selected>48개월</option><option value="60">60개월</option></select></div></div>
-  <div class="row"><div><label for="leaseDown">선수금 (선택)</label><input id="leaseDown" inputmode="numeric" data-won placeholder="예: 0"></div><div><label for="residual">만기 인수·반납 비용 (선택)</label><input id="residual" inputmode="numeric" data-won placeholder="예: 0"></div></div>
-  <div class="row"><div><label for="leaseExtra">기타 비용 (선택)</label><input id="leaseExtra" inputmode="numeric" data-won placeholder="예: 0"></div><div><label for="insurance">월 보험료 (선택, 양쪽에 동일 적용)</label><input id="insurance" inputmode="numeric" data-won placeholder="예: 0"></div></div>
-  <h2 style="font-size:1rem;margin:14px 0 6px">할부 구매 (비교용, 선택)</h2>
-  <div class="row"><div><label for="price">차량가</label><input id="price" inputmode="numeric" data-won value="42,000,000" placeholder="예: 30,000,000"></div><div><label for="installmentDown">할부 선수금</label><input id="installmentDown" inputmode="numeric" data-won placeholder="예: 0"></div></div>
-  <div class="row"><div><label for="rate">연이율 (%)</label><input id="rate" inputmode="decimal" value="4.8" placeholder="예: 4.5"></div><div><label for="installmentExtra">할부 기타 비용 (선택)</label><input id="installmentExtra" inputmode="numeric" data-won placeholder="예: 0"></div></div>
+  <div class="row"><div><label for="price">비교 차량가</label><input id="price" inputmode="numeric" data-won value="42,000,000" placeholder="예: 30,000,000"></div><div><label for="rate">할부 연이율 (%)</label><input id="rate" inputmode="decimal" value="4.8" placeholder="예: 4.5"></div></div>
+  <details style="margin:8px 0 12px;padding:8px 10px;border:1px solid #ddd6c7;border-radius:8px;background:#faf7f0">
+    <summary style="cursor:pointer;font-size:.88rem;font-weight:700">선수금·만기 인수비용·보험료 세부 입력 (선택)</summary>
+    <div class="row" style="margin-top:8px"><div><label for="leaseDown">렌트 선수금 (선택)</label><input id="leaseDown" inputmode="numeric" data-won placeholder="예: 0"></div><div><label for="residual">만기 인수·반납 비용 (선택)</label><input id="residual" inputmode="numeric" data-won placeholder="예: 0"></div></div>
+    <div class="row"><div><label for="leaseExtra">렌트 기타 비용 (선택)</label><input id="leaseExtra" inputmode="numeric" data-won placeholder="예: 0"></div><div><label for="insurance">월 보험료 (선택, 양쪽 동일 적용)</label><input id="insurance" inputmode="numeric" data-won placeholder="예: 0"></div></div>
+    <div class="row"><div><label for="installmentDown">할부 선수금 (선택)</label><input id="installmentDown" inputmode="numeric" data-won placeholder="예: 0"></div><div><label for="installmentExtra">할부 기타 비용 (선택)</label><input id="installmentExtra" inputmode="numeric" data-won placeholder="예: 0"></div></div>
+  </details>
   <div class="actions"><button type="submit">총비용 비교</button></div>
     </form>
     <div class="out" id="out" data-lc-result="car-lease" hidden></div>
@@ -213,7 +218,9 @@ function run(e){ e?.preventDefault();
       : `<p class="sub">할부 총비용 ${won(r.installment)} (월 납입 약 ${won(r.installmentMonthly)}, 이자 합계 ${won(r.installmentInterest)}) 대비 렌트가 <strong>${won(-r.diff)}</strong> 더 적습니다.</p>`;
   }
   const o=$('#out'); o.hidden=false;
-  o.innerHTML=`<p class="sub">${r.months}개월 장기렌트·리스 총비용</p><p class="big">${won(r.lease)}</p><p class="sub">한 달 평균 ${won(r.leaseMonthlyAvg)}</p><p class="verdict">하루로 치면 약 ${won(Math.round(r.leaseMonthlyAvg/30))}이에요.</p>${cmp}`;
+  o.innerHTML=`<p class="sub">${r.months}개월 장기렌트·리스 총비용</p><p class="big">${won(r.lease)}</p><p class="sub">한 달 평균 ${won(r.leaseMonthlyAvg)}</p><p class="verdict">하루로 치면 약 ${won(Math.round(r.leaseMonthlyAvg/30))}이에요.</p>${cmp}<div style="margin:10px 0 4px;padding:12px;border-radius:10px;background:#eef5f0;border:1px solid #1e4d3b"><p class="fine" style="margin:0 0 6px;color:#1e4d3b;font-weight:700">[광고 · 제휴] 만 21~69세 · 단기(24개월 미만) 제외 조건 1:1 비교</p><a class="btn cta-go" href="https://albarich.com/pt/X2eOnRWvHu" target="_self" rel="sponsored nofollow noopener noreferrer" data-cta="albarich_carchelin_412" data-campaign="albarich_carchelin_412" data-cpa-route="car-lease" style="display:inline-block;text-decoration:none">방금 계산한 조건으로 카슐랭 비교 상담 (광고) →</a></div>`;
+  window.__lcCpaRouter?.applyDomRouting?.(document, window.location);
+  window.__lcCpaGuard?.applyGuard?.(document, window.location);
   gate();
 }
 $('#f').addEventListener('submit',run);

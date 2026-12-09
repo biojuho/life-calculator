@@ -16,42 +16,59 @@
       eligibilityNote: '만 21세 이상·신용/소득 기준 충족 시 무보증/저금리 비교 가능(연체·신용불량자 제외).',
       nextSlug: 'loan',
       nextLabel: '할부 금리·이자 함께 계산하기 →',
-      bridgeUrl: 'https://biojuho.github.io/joolife-go/go/autolease/',
-      bridgeLabel: '내 조건으로 장기렌트·리스 비교하기 →'
+      bridgeUrl: 'https://albarich.com/pt/X2eOnRWvHu',
+      bridgeLabel: '카슐랭 장기렌트·리스 조건 비교하기 (광고) →'
+    },
+    'demolition': {
+      title: '상가 철거·원상복구 추가금 방지 체크',
+      lossBadge: '폐기물 반출·원상복구 기준 미확인 시 현장 100~170만 원 추가금 위험',
+      q1Label: '철거 공간',
+      q1Opts: ['상가·카페(20평 이하)', '음식점·사무실(20~40평)', '대형 매장(40평+)'],
+      q2Label: '예정 일정',
+      q2Opts: ['1개월 이내 시공', '2개월 이내 시공'],
+      tips: {
+        '1개월 이내 시공': '폐기물 반출 차량 수·바닥 타일/에폭시·주방 닥트 포함 여부를 견적서에 서면 기재하면 추가금 분쟁을 막을 수 있습니다.',
+        'default': '만 20세 이상 · 도서/산간 제외(제주 가능) 대상이며, 희망리턴패키지 3.3㎡당 20만(최대 600만) 공고도 함께 확인하세요.'
+      },
+      eligibilityNote: '만 20세 이상 · 실제 철거 예정자 대상 (도서·산간 제외, 제주 가능).',
+      nextSlug: 'area',
+      nextLabel: '평수·제곱미터 환산하기 →',
+      bridgeUrl: 'https://albarich.com/pt/H8FyLRDP2j',
+      bridgeLabel: '무촌철거 현장 무료 방문견적 신청 (광고) →'
     },
     'internet': {
-      title: '인터넷 약정·현금 지원금 10초 체크',
-      lossBadge: '약정 만료 방치 시 최대 48만 원+ 현금 혜택 누락',
+      title: '인터넷 약정·지원 조건 10초 체크',
+      lossBadge: '약정 만료 방치 시 요금·혜택 비교 기회 손실 주의',
       q1Label: '현재 이용 기간',
       q1Opts: ['3년 약정 만료(또는 임박)', '1~2년 이용 중', '신규 설치'],
       q2Label: '희망 결합',
       q2Opts: ['인터넷 + TV 결합', '인터넷 단독'],
       tips: {
-        '3년 약정 만료(또는 임박)': '약정 만료 시 타사 이동이나 재약정 조건에 따라 최대 현금 지원금 차이가 큽니다.',
-        'default': '위약금 조회 후 지원금과 차액을 먼저 비교해 보세요.'
+        '3년 약정 만료(또는 임박)': '약정 만료 시 타사 이동이나 재약정 조건에 따라 지원 조건 차이가 큽니다.',
+        'default': '위약금 조회 후 지원 조건과 차액을 먼저 비교해 보세요.'
       },
-      eligibilityNote: '본인 명의 개통·최근 3개월 내 동일 통신사 해지 이력 없을 시 최대 혜택 적용.',
+      eligibilityNote: '본인 명의 개통·최근 3개월 내 동일 통신사 해지 이력 없을 시 적용.',
       nextSlug: 'internet-contract',
       nextLabel: '해지 위약금 먼저 계산하기 →',
-      bridgeUrl: 'https://biojuho.github.io/joolife-go/go/internet/',
-      bridgeLabel: '약정 만료 최대 사은품·현금 혜택 확인하기 →'
+      bridgeUrl: 'https://l7nopd392j.sens.kr',
+      bridgeLabel: '약정 만료 인터넷 조건 비교 확인하기 (광고) →'
     },
     'internet-contract': {
       title: '인터넷 갈아타기 실익 10초 체크',
-      lossBadge: '위약금 vs 사은품 차액 미계산 시 수십만 원 역마진 주의',
+      lossBadge: '위약금 vs 혜택 차액 미계산 시 역마진 주의',
       q1Label: '위약금 vs 지원금',
-      q1Opts: ['위약금이 20만 원 이하', '약정 만료 3개월 이내', '잘 모르겠음'],
+      q1Opts: ['위약금이 적은 편', '약정 만료 3개월 이내', '잘 모르겠음'],
       q2Label: '희망 상품',
       q2Opts: ['500M + TV', '100M/500M 단독'],
       tips: {
-        '약정 만료 3개월 이내': '만료 직전에는 위약금 부담이 작아 순수 지원금 수령액이 크게 늘어납니다.',
-        'default': '계산된 위약금보다 사은품 총액이 크면 갈아타기가 유리합니다.'
+        '약정 만료 3개월 이내': '만료 직전에는 위약금 부담이 작아 갈아타기 실익이 크게 늘어납니다.',
+        'default': '계산된 위약금보다 지원 조건이 유리하면 갈아타기가 유리합니다.'
       },
       eligibilityNote: '연체·미성년자·신용불량자는 신청 불가(상담 후 최종 위약금 기준 결정).',
       nextSlug: 'internet',
       nextLabel: '월 인터넷 요금 비교하기 →',
-      bridgeUrl: 'https://biojuho.github.io/joolife-go/go/internet/',
-      bridgeLabel: '약정 만료 최대 사은품·현금 혜택 확인하기 →'
+      bridgeUrl: 'https://l7nopd392j.sens.kr',
+      bridgeLabel: '약정 만료 인터넷 조건 비교 확인하기 (광고) →'
     },
     'moving': {
       title: '포장이사 추가요금 방지 10초 체크',
@@ -67,8 +84,8 @@
       eligibilityNote: '60일 이내 확정 · 투룸 이상 가정이사 대상 (원룸·용달·제주·손 없는날 제외).',
       nextSlug: 'area',
       nextLabel: '평수·제곱미터 환산하기 →',
-      bridgeUrl: 'https://albarich.com/pt/FKNex47fnx',
-      bridgeLabel: '포장이사 24번가 비교견적 확인하기 (광고) →'
+      bridgeUrl: 'https://albarich.com/pt/x7KL8MioHX',
+      bridgeLabel: '포장이사 비교견적 확인하기 (광고 · 모두이사) →'
     },
     'salary': {
       title: '연봉·세금 환급 가능성 빠른 체크',
@@ -270,6 +287,10 @@
       window.karrotPixel.track('ViewPage');
     }
 
+    const blockedOrigin = window.__lcCpaGuard && typeof window.__lcCpaGuard.detectBlockedOrigin === 'function'
+      ? window.__lcCpaGuard.detectBlockedOrigin(location.search, document.referrer || '')
+      : null;
+    const allowBridge = !!(cfg.bridgeUrl && !blockedOrigin);
     const card = document.createElement('section');
     card.className = 'lc-prequal-card';
     card.innerHTML = `
@@ -294,7 +315,7 @@
       <div class="lc-prequal-result" aria-live="polite"></div>
       ${cfg.eligibilityNote ? `<div class="lc-prequal-eligibility">기준 안내: ${cfg.eligibilityNote}</div>` : ''}
       <div class="lc-prequal-actions">
-        ${cfg.bridgeUrl ? `<a class="btn primary" href="${buildTrackedUrl(cfg.bridgeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" data-cpa-bridge="1">${cfg.bridgeLabel}</a>` : ''}
+        ${allowBridge ? `<a class="btn primary" href="${buildTrackedUrl(cfg.bridgeUrl)}" target="_self" rel="sponsored nofollow noopener noreferrer" data-cpa-bridge="1">${cfg.bridgeLabel}</a>` : ''}
         <a class="btn" href="${buildTrackedUrl('../' + cfg.nextSlug + '/')}">${cfg.nextLabel}</a>
         <button type="button" class="lc-copy-btn">진단 결과 복사</button>
         ${navigator.share ? `<button type="button" class="lc-copy-btn lc-share-btn">공유</button>` : ''}

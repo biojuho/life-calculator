@@ -24,7 +24,7 @@ test('daangn-moving 직통 퍼널: 최상단 FTC 고지·3탭 자격 필터·알
   assert.doesNotMatch(html, /위매치|모두이사|짐싸/);
 });
 
-test('tools/moving & cpa-prequal: 28,000원 오퍼 단일화 및 Karrot Pixel Lead 연결', () => {
+test('tools/moving & cpa-prequal: EPC 1순위 모두이사 오퍼 적용 및 Karrot Pixel Lead 연결', () => {
   const moving = fs.readFileSync(path.join(ROOT, 'tools/moving/index.html'), 'utf8');
   assert.match(moving, /1796030731978565001/);
   assert.match(moving, /ViewContent/);
@@ -32,7 +32,7 @@ test('tools/moving & cpa-prequal: 28,000원 오퍼 단일화 및 Karrot Pixel Le
 
   const prequal = fs.readFileSync(path.join(ROOT, 'js/cpa-prequal.js'), 'utf8');
   const movingSlice = prequal.slice(prequal.indexOf("'moving':"), prequal.indexOf("'salary':"));
-  assert.match(movingSlice, /https:\/\/albarich\.com\/pt\/FKNex47fnx/);
+  assert.match(movingSlice, /https:\/\/albarich\.com\/pt\/x7KL8MioHX/);
   assert.doesNotMatch(prequal, /joolife-go\/go\/isabang/);
   assert.doesNotMatch(movingSlice, /20~40만 원/);
 });

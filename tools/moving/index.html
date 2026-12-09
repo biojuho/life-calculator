@@ -34,6 +34,8 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
 <script src="/life-calculator/js/ux-upgrade.js" defer></script>
 <script src="/life-calculator/js/cpa-prequal.js" defer></script>
+<script src="/life-calculator/js/cpa-source-guard.js" defer></script>
+<script src="/life-calculator/js/cpa-router.js" defer></script>
 </head>
 <body>
 <header class="site">
@@ -108,27 +110,27 @@
       <div class="actions"><button type="submit">계산하기</button></div>
     </form>
     <div class="out" id="out" hidden></div>
-    <section class="cta-box cta" id="cta" data-cta data-campaign="albarich_24bunga_671" data-promo-url="https://albarich.com/pt/FKNex47fnx" data-cta-enabled="true">
-      <p class="aff-label">광고 · 제휴 링크 · 포장이사 24번가</p>
+    <section class="cta-box cta" id="cta" data-cta data-campaign="albarich_modoo_186" data-promo-url="https://albarich.com/pt/x7KL8MioHX" data-cta-enabled="true">
+      <p class="aff-label">광고 · 제휴 링크 · 모두이사</p>
       <p class="cta-headline">이사 날짜 정해졌나요?</p>
-      <p class="fine">포장이사 24번가 비교견적으로 이사 조건부터 확인해 보세요</p>
-      <p class="fine">평수와 짐 목록을 정리했다면, 가정이사 견적 상담을 한 번에 신청할 수 있어요.</p>
-      <p class="fine">견적 금액은 상담·방문 확인 후 확정되며, 제주 지역 및 손 없는날 지정 건은 제외됩니다.</p>
-      <p class="gate-q">먼저 두 가지만 확인할게요</p>
+      <p class="fine">복수 포장이사 비교견적으로 방문 전 이사 조건부터 한 번에 확인해 보세요</p>
+      <p class="fine">평수와 짐 목록을 정리했다면, 가정이사 견적 상담을 바로 신청할 수 있어요.</p>
+      <p class="fine">견적 금액은 상담·방문 확인 후 확정되며, 원룸·용달 및 제주 지역·손 없는날 지정 건은 제외될 수 있습니다.</p>
+      <p class="gate-q">해당 조건이 아니면 아래에서 걸러 드려요 (선택 체크)</p>
       <fieldset class="gate">
         <legend>① 이사 날짜가 오늘부터 60일 안으로 정해져 있나요?</legend>
-        <label><input type="radio" name="q60" value="yes"> 예</label>
+        <label><input type="radio" name="q60" value="yes" checked> 예 (60일 이내)</label>
         <label><input type="radio" name="q60" value="no"> 아니요·아직 미정</label>
       </fieldset>
       <fieldset class="gate">
         <legend>② 어떤 이사인가요?</legend>
-        <label><input type="radio" name="qtype" value="family"> 투룸 이상 가정이사</label>
+        <label><input type="radio" name="qtype" value="family" checked> 투룸 이상 가정이사</label>
         <label><input type="radio" name="qtype" value="oneroom"> 원룸·용달 이사</label>
       </fieldset>
       <p class="fine" id="ctaGate"></p>
       <p class="fine" id="ctaHideNote"></p>
       <button type="button" class="btn" id="dateRetry" hidden>D-day 다시 계산하기</button>
-      <a class="btn cta-go" id="ctaGo" href="https://albarich.com/pt/FKNex47fnx" target="_blank" rel="sponsored nofollow noopener noreferrer" data-campaign="albarich_24bunga_671" hidden>포장이사 24번가 비교견적 상담 신청 (광고)</a>
+      <a class="btn cta-go" id="ctaGo" href="https://albarich.com/pt/x7KL8MioHX" target="_self" rel="sponsored nofollow noopener noreferrer" data-campaign="albarich_modoo_186" data-cpa-route="moving">모두이사 포장이사 비교견적 신청 (광고)</a>
       <p class="fine">이 버튼을 통한 상담 신청 시 운영자(쥬라프)는 제휴 수수료를 제공받습니다.</p>
       <p class="fine">상담만 신청하고, 계약은 견적을 비교한 뒤 결정하면 됩니다.</p>
     </section>
@@ -245,7 +247,10 @@ function run(e){
   const best=cmp.filled>=2?cmp.rows.find(r=>r.total===cmp.min):null;
   const verdict=best?`<p class="verdict">넣은 견적 중 총액이 가장 적은 곳: ${best.label} ${won(best.total)}</p>`:`<p class="verdict">전용 ${m2.toLocaleString('ko-KR')}㎡는 약 ${py.toLocaleString('ko-KR',{maximumFractionDigits:2})}평입니다. 견적을 2곳 이상 넣으면 같은 기준으로 비교합니다.</p>`;
   const facts=tableRows(['항목','값'],[['전용면적',`${m2.toLocaleString('ko-KR')}㎡`],['평 환산',`${py.toLocaleString('ko-KR',{maximumFractionDigits:2})}평`],['이사일',days===null?'미입력':dayLine]]);
-  o.innerHTML=`<p class="sub">전용 ${m2.toLocaleString('ko-KR')}㎡</p><p class="big">${py.toLocaleString('ko-KR',{maximumFractionDigits:2})}평</p><p class="sub">${dayLine}</p>${verdict}${facts}${table}`;
+  const bundleBox=`<div style="margin:12px 0 6px;padding:12px;border-radius:10px;background:#eef5f0;border:1px solid #1e4d3b"><p class="fine" style="margin:0 0 6px;color:#1e4d3b;font-weight:700">[광고 · 제휴] ${py.toLocaleString('ko-KR',{maximumFractionDigits:2})}평 포장이사 방문 견적 바로 비교 (1-Hop)</p><a class="btn cta-go" href="https://albarich.com/pt/x7KL8MioHX" target="_self" rel="sponsored nofollow noopener noreferrer" data-cta="albarich_modoo_186" data-campaign="albarich_modoo_186" data-cpa-route="moving" style="display:inline-block;text-decoration:none">방금 입력한 조건으로 포장이사 비교 (광고) →</a></div><div style="margin:10px 0 4px;padding:12px;border-radius:10px;background:#faf7f0;border:1px solid #d6cfc2"><p class="fine" style="margin:0 0 8px;font-weight:700">이사 전후 한 번에 챙기는 3종 번들 체크 (이사 + 청소 + 인터넷)</p><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn cta-go" href="https://albarich.com/pt/O2rhjl4BTq" target="_self" rel="sponsored nofollow noopener noreferrer" data-cta="albarich_cleaning_692" data-campaign="albarich_cleaning_692" data-cpa-route="cleaning" style="text-decoration:none;font-size:.86rem">입주청소 견적 비교 (광고) →</a><a class="btn" href="../internet/" style="text-decoration:none;font-size:.86rem">인터넷 이전·약정 비교 →</a><a class="btn" href="../water-rental/" style="text-decoration:none;font-size:.86rem">정수기·가전 렌탈 총액 →</a></div></div>`;
+  o.innerHTML=`<p class="sub">전용 ${m2.toLocaleString('ko-KR')}㎡</p><p class="big">${py.toLocaleString('ko-KR',{maximumFractionDigits:2})}평</p><p class="sub">${dayLine}</p>${verdict}${facts}${table}${bundleBox}`;
+  window.__lcCpaRouter?.applyDomRouting?.(document, window.location);
+  window.__lcCpaGuard?.applyGuard?.(document, window.location);
   gate();
 }
 let vcSent=false;

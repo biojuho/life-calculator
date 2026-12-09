@@ -125,7 +125,7 @@
       var im = new Image(1, 1); im.src = url;
     } catch (e) {}
   }
-  var EVKEY = { pageview: 'pv', calc_done: 'cd', scroll: 'c', dwell: 'dw', cta_click: 'cta', phone_click: 'tel', form_submit: 'sub' };
+  var EVKEY = { pageview: 'pv', calc_done: 'cd', scroll: 'c', dwell: 'dw', cta_view: 'ctav', cta_click: 'cta', phone_click: 'tel', form_submit: 'sub' };
   function counter(ev, target) {
     var slug = pageSlug(), k0 = EVKEY[ev];
     if (!slug || !k0) return;
@@ -267,6 +267,25 @@
   /* 공유 시트 */
   try {
     if (n.share) { var orig = n.share.bind(n); n.share = function (data) { send('share', 'native'); return orig(data); }; }
+  } catch (e) {}
+
+  /* CTA 가시성(cta_view) — 세션당 1회 계측 */
+  try {
+    if (w.IntersectionObserver && d.querySelectorAll) {
+      var ctaSeen = 0;
+      var obs = new w.IntersectionObserver(function (entries) {
+        if (ctaSeen) return;
+        for (var j = 0; j < entries.length; j++) {
+          if (entries[j].isIntersecting) {
+            ctaSeen = 1;
+            send('cta_view', ctaTarget(entries[j].target, new URL(entries[j].target.getAttribute('href') || location.href, location.href)));
+            obs.disconnect();
+            break;
+          }
+        }
+      }, { threshold: 0.25 });
+      d.querySelectorAll('.cta-go,[data-cta]').forEach(function (el) { obs.observe(el); });
+    }
   } catch (e) {}
 
   send('pageview');

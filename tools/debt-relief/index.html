@@ -103,6 +103,8 @@
   <script src="../../js/track.js" defer></script>
   <script src="../../js/embed-mode.js" defer></script>
   <script src="../../js/share.js" defer></script>
+  <script src="/life-calculator/js/cpa-source-guard.js" defer></script>
+  <script src="/life-calculator/js/cpa-router.js" defer></script>
 </head>
 <body data-no-sns="true">
   <a class="skip-link" href="#mainContent">본문 바로가기</a>
@@ -153,12 +155,12 @@
         </select>
       </div>
 
-      <div class="result-box cta" id="resultBox" data-lc-result="debt-relief" data-campaign="albarich_seonyul_394" data-promo-url="https://albarich.com/pt/FSwA1tWzve" data-cta-enabled="true">
-        <div class="res-badge" id="legalBadge">36개월 원금 감면 검토 가능</div>
+      <div class="result-box" id="resultBox" data-lc-result="debt-relief">
+        <div class="res-badge" id="legalBadge">36개월 예상 시뮬레이션 범위</div>
         <p class="res-main" id="legalMain" aria-live="polite">예상 월 변제금: 약 126만 원 (예상 탕감률 43%)</p>
         <p class="res-sub" id="legalSub">36개월 총 예상 변제액은 약 4,536만 원이며 원금 약 3,464만 원이 줄어드는 계산입니다.</p>
-        <p class="legal-disclaimer">※ 실제 법원 인가 여부와 변제 기간은 보유 재산의 청산가치, 추가 생계비 소명, 관할 법원 보정 기준에 따라 달라집니다.</p>
-        <a class="cta-btn js-tracked-cta" id="legalCta" href="https://albarich.com/pt/FSwA1tWzve" target="_blank" rel="sponsored nofollow noopener noreferrer" data-cta="albarich_seonyul_394" data-campaign="albarich_seonyul_394" data-placement="legal_result">법무법인 서앤율 1:1 비밀상담 신청 (광고)</a>
+        <p class="legal-disclaimer" data-search-strict="true" data-cpa-route="debt-relief" data-offer-id="albarich_seonyul_394">※ 법적 자격 판단이나 인가 보장이 아닌 입력값 기반 단순 시뮬레이션입니다. 실제 법원 인가 여부와 변제 기간은 청산가치·생계비 소명·법원 보정 기준에 따라 달라집니다. (광고책임 변호사 구제준 · 이 버튼을 통한 상담 신청 시 운영자(쥬라프)는 제휴 수수료를 제공받습니다.)</p>
+        <a class="cta-btn js-tracked-cta" id="legalCta" href="https://albarich.com/pt/FSwA1tWzve" target="_self" rel="sponsored nofollow noopener noreferrer" data-cta="albarich_seonyul_394" data-campaign="albarich_seonyul_394" data-offer-id="albarich_seonyul_394" data-placement="legal_result" data-cpa-route="debt-relief" data-search-strict="true">법무법인 서앤율 1:1 비밀상담 신청 (광고)</a>
       </div>
     </section>
 
@@ -175,12 +177,12 @@
     </section>
   </main>
 
-  <div class="sticky-cta cta">
+  <div class="sticky-cta cta" data-search-strict="true">
     <div class="sticky-cta-info">
       <strong id="stickyLegalMain">예상 월 변제금 약 126만 원</strong><br>
       <span id="stickyLegalSub">예상 원금 탕감률 약 43%</span>
     </div>
-    <a class="js-tracked-cta" href="https://albarich.com/pt/FSwA1tWzve" target="_blank" rel="sponsored nofollow noopener noreferrer" data-cta="albarich_seonyul_394" data-campaign="albarich_seonyul_394" data-placement="legal_sticky">1:1 비밀상담 (광고)</a>
+    <a class="js-tracked-cta" href="https://albarich.com/pt/FSwA1tWzve" target="_self" rel="sponsored nofollow noopener noreferrer" data-cta="albarich_seonyul_394" data-campaign="albarich_seonyul_394" data-placement="legal_sticky" data-search-strict="true">1:1 비밀상담 (광고)</a>
   </div>
 
   <footer class="wrap">
@@ -236,8 +238,8 @@
             sMain.textContent = "월 변제금 약 " + monthly.toLocaleString("ko-KR") + "만 원";
             sSub.textContent = "원금 전액·이자 조정 검토";
           } else {
-            badgeEl.textContent = "36개월 원금 감면 검토 가능";
-            mainEl.textContent = "예상 월 변제금: 약 " + monthly.toLocaleString("ko-KR") + "만 원 (예상 탕감률 " + rate + "%)";
+            badgeEl.textContent = "36개월 예상 시뮬레이션 범위";
+            mainEl.textContent = "예상 월 변제금: 약 " + monthly.toLocaleString("ko-KR") + "만 원 (참고 계산 탕감률 " + rate + "%)";
             subEl.textContent = "36개월 총 예상 변제액은 약 " + total36.toLocaleString("ko-KR") + "만 원이며 원금 약 " + saved.toLocaleString("ko-KR") + "만 원이 줄어드는 계산입니다.";
             sMain.textContent = "예상 월 변제금 약 " + monthly.toLocaleString("ko-KR") + "만 원";
             sSub.textContent = "예상 원금 탕감률 약 " + rate + "%";
