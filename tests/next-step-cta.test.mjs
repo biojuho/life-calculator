@@ -132,7 +132,7 @@ test('약정 만료일 계산기는 제휴 URL 없이 승인된 인터넷 비교
   assert.match(h, /data-campaign="internal_internet_contract"/);
   assert.match(h, /data-cta="internal_internet_contract"/);
   assert.match(h, /제휴 수수료를 받습니다/);
-  assert.match(h, /이 페이지 자체에는 제휴 링크가 없습니다/);
+  assert.match(h, /디비센스로부터 제휴 수수료를 받습니다/);
   assert.match(h, /공공 안내 대안/);
 });
 
