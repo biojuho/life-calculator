@@ -121,6 +121,13 @@
     if (/\/life-calculator\/tools\/demolition\/?$/.test(path)) return 'lc-demolition';
     if (/\/life-calculator\/tools\/water-rental\/?$/.test(path)) return 'lc-water-rental';
     if (/\/life-calculator\/gaseongbicut\/?$/.test(path)) return 'lc-gaseongbicut';
+    // 2026-12-11: 명시 매핑이 없던 계산기(ko 49장·tools 19장)도 카운터 슬러그가 생기게 일반 규칙을 둔다.
+    //   tools/<slug>/ → lc-<slug>   ·   ko/<slug>/ → ko-<slug>   ·   en/<slug>/ → en-<slug>
+    //   cpa_report 는 work/cpa-tracking/landings.json 의 slug 로 읽으므로, 새 페이지를 계측에 넣을 때는 그 목록에도 넣는다.
+    var mT = /^\/life-calculator\/tools\/([a-z0-9-]+)\/?$/.exec(path);
+    if (mT) return 'lc-' + mT[1];
+    var mK = /^\/life-calculator\/(ko|en)\/([a-z0-9-]+)\/?$/.exec(path);
+    if (mK) return mK[1] + '-' + mK[2];
     var m = /^\/go\/([a-z0-9-]+)\//.exec(path);
     if (m) return m[1];
     return /^\/go\/?$/.test(path) ? 'go-index' : null;   // /go/ 목록은 따로

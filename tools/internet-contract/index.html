@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<script src="/life-calculator/js/cpa-source-guard.js" defer></script>
 <link rel="stylesheet" href="../../css/style.css">
 
 <script src="/life-calculator/js/track.js" defer></script>
@@ -32,6 +33,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
 <script src="/life-calculator/js/ux-upgrade.js" defer></script>
 <script src="/life-calculator/js/cpa-prequal.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"인터넷 약정 만료일","item":"https://biojuho.github.io/life-calculator/tools/internet-contract/"}]}</script>
 </head>
 <body>
 <header class="site">
@@ -100,12 +102,18 @@
   <div class="actions"><button type="submit">만료일 계산</button></div>
 </form>
     <div class="out" id="out" hidden></div>
-    <div class="box" id="next" hidden style="margin-top:14px" data-campaign="internal_internet_contract">
-      <p class="sub" id="nextMsg"></p>
-      <p style="margin-top:8px"><a id="nextLink" href="../internet/?utm_source=lc&amp;utm_medium=internal&amp;utm_campaign=internet_contract">위약금까지 넣은 3년 총비용 비교하기 →</a></p>
-      <p class="fine" style="margin-top:8px">광고·제휴 안내: 연결되는 인터넷 요금 비교 페이지에는 디비센스 제휴 상담 버튼이 있습니다. 그 버튼으로 상담을 신청하면 운영자는 디비센스로부터 제휴 수수료를 받습니다. 이 페이지 자체에는 제휴 링크가 없습니다.</p>
-    </div>
-    <p class="note" id="note"></p>
+        <p class="note" id="note"></p>
+        <section class="info-box" id="nextStep">
+      <p class="aff-label">광고 · 제휴 · 디비센스</p>
+      <h2 style="margin:6px 0 8px;font-family:var(--serif);font-size:20px;letter-spacing:-.02em;line-height:1.4">약정이 끝나는 달을 확인했다면, 그대로 둘 때와 바꿀 때의 3년 총비용을 비교하세요</h2>
+      <p class="fine">약정이 끝나도 요금은 보통 그대로 청구됩니다. 만료 60일 전쯤 선택지를 비교해 두면 위약금 없이 판단할 수 있습니다.</p>
+      <a class="btn cta-go" id="ctaGo" href="https://l7nopd392j.sens.kr" target="_self" rel="sponsored nofollow noopener noreferrer" data-campaign="dbsense_internet_l7no" data-cta="dbsense_internet_l7no" data-cpa-route="internet" data-cpa-bridge="1" style="margin-top:10px">인터넷 비교원 상담 신청 (광고) →</a>
+      <p class="fine">연체·미성년자·신용불량자는 신청이 불가합니다. 상담에서 확정됩니다.</p>
+      <p class="fine">이 버튼을 통한 상담 신청 시 운영자는 제휴 수수료를 제공받습니다.</p>
+      <p class="fine">공공 안내 대안: 통신사 고객센터에서도 약정 만료일과 위약금을 확인할 수 있습니다.</p>
+      <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn" href="../internet/" data-cta="internal_lc_internet_contract" data-cta-slot="rel1">위약금까지 넣은 3년 총비용 비교 →</a><a class="btn" href="../../ko/internet-tv-net-benefit/" data-cta="internal_lc_internet_contract" data-cta-slot="rel2">TV·인터넷 결합 혜택 계산 →</a><a class="btn" href="../../ko/mobile-mvno-savings/" data-cta="internal_lc_internet_contract" data-cta-slot="rel3">알뜰폰 절약액 →</a></div>
+    </section>
+
     <h2 style="margin-top:22px">자주 묻는 질문</h2>
     <details><summary>인터넷 약정 만료일은 어디서 확인하나요?</summary><p>통신사 앱의 '가입 정보·약정 정보' 메뉴나 고객센터에서 확인할 수 있습니다. 이 계산기는 가입(개통)일 기준 추정치이며, 통신사 기준일과 하루 이틀 다를 수 있습니다.</p></details><details><summary>약정이 끝나면 요금이 자동으로 내려가나요?</summary><p>보통은 그대로입니다. 약정이 끝나도 별도로 재약정이나 변경을 하지 않으면 같은 요금이 계속 청구되는 경우가 많으니, 만료 60일 전쯤 선택지를 비교해 두는 것이 좋습니다.</p></details><details><summary>만료 전에 바꾸면 손해인가요?</summary><p>남은 기간에 따라 위약금(할인 반환금)이 생길 수 있습니다. 위약금까지 넣은 총비용은 인터넷 요금 비교 계산기에서 확인하세요.</p></details>
     <p class="source" id="source"></p>
@@ -153,9 +161,7 @@ function run(e){ e?.preventDefault();
   }
   const o=$('#out'); o.hidden=false;
   o.innerHTML=`<p class="sub">${start} 가입 · ${$('#months').value}개월 약정</p><p class="big">${r.end}</p><p class="sub">${label} · 약정 진행 ${r.pct}%</p><p class="sub verdict">${msgs[r.stage]}</p>${extra}`;
-  const show = r.stage==='soon'||r.stage==='expired';
-  $('#next').hidden=!show;
-  if(show) $('#nextMsg').textContent = r.stage==='expired' ? '약정이 끝났다면, 유지·재약정·변경 세 가지의 3년 총비용을 한 번에 비교해 보세요.' : '만료 전이라면 남은 위약금까지 넣어서 지금 바꾸는 게 이득인지 비교해 보세요.';
+  // 2026-12-11: 다음 행동 블록(#nextStep)은 정적 CTA로 바뀌었다. 계산 단계 안내는 결과 문구(verdict)에서만 한다.
 }
 $('#f').addEventListener('submit',run);
 </script>
