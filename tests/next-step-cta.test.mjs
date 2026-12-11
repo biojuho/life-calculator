@@ -50,6 +50,7 @@ const blockOf = (html, id) => {
 };
 
 const resolveLink = (fromPage, href) => {
+  href = href.split(/[?#]/)[0];
   if (href.startsWith('/life-calculator/')) return href.slice('/life-calculator/'.length).replace(/^\//, '');
   if (href.startsWith('../../')) return href.slice(6);
   if (href.startsWith('../')) {
@@ -124,15 +125,15 @@ test('제휴 CTA가 있는 페이지는 가드·고지·sponsored·계측을 모
   }
 });
 
-test('약정 만료일 계산기의 제휴 CTA는 승인 캠페인(디비센스 인터넷)만 쓴다', () => {
+test('약정 만료일 계산기는 제휴 URL 없이 승인된 인터넷 비교 페이지로만 잇는다', () => {
   const h = read('tools/internet-contract/index.html');
   assert.match(h, /id="nextStep"/);
-  assert.match(h, /href="https:\/\/l7nopd392j\.sens\.kr"/);
-  assert.match(h, /data-campaign="dbsense_internet_l7no"/);
-  assert.match(h, /data-cpa-route="internet"/);
-  assert.match(h, /연체·미성년자·신용불량자는 신청이 불가합니다/);
+  assert.doesNotMatch(h, /sens\.kr|albarich\.com\/pt/, '제휴 URL은 승인된 인터넷 페이지에만');
+  assert.match(h, /data-campaign="internal_internet_contract"/);
+  assert.match(h, /data-cta="internal_internet_contract"/);
+  assert.match(h, /제휴 수수료를 받습니다/);
+  assert.match(h, /이 페이지 자체에는 제휴 링크가 없습니다/);
   assert.match(h, /공공 안내 대안/);
-  assert.doesNotMatch(h, /최대 48만원|현금 혜택|지원금/);
 });
 
 test('계산기 페이지마다 data-cta 클릭이 track.js로 계측된다', () => {
