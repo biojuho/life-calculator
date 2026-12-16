@@ -17,6 +17,7 @@
       nextSlug: 'loan',
       nextLabel: '할부 금리·이자 함께 계산하기 →',
       bridgeUrl: 'https://albarich.com/pt/X2eOnRWvHu',
+      campaignId: 'albarich_carchelin_412',
       bridgeLabel: '카슐랭 장기렌트·리스 조건 비교하기 (광고) →'
     },
     'demolition': {
@@ -34,6 +35,7 @@
       nextSlug: 'area',
       nextLabel: '평수·제곱미터 환산하기 →',
       bridgeUrl: 'https://albarich.com/pt/H8FyLRDP2j',
+      campaignId: 'albarich_muchon_1001',
       bridgeLabel: '무촌철거 현장 무료 방문견적 신청 (광고) →'
     },
     'internet': {
@@ -51,6 +53,7 @@
       nextSlug: 'internet-contract',
       nextLabel: '해지 위약금 먼저 계산하기 →',
       bridgeUrl: 'https://l7nopd392j.sens.kr',
+      campaignId: 'dbsense_internet_l7no',
       bridgeLabel: '약정 만료 인터넷 조건 비교 확인하기 (광고) →'
     },
     'internet-contract': {
@@ -68,6 +71,7 @@
       nextSlug: 'internet',
       nextLabel: '월 인터넷 요금 비교하기 →',
       bridgeUrl: 'https://l7nopd392j.sens.kr',
+      campaignId: 'dbsense_internet_l7no',
       bridgeLabel: '약정 만료 인터넷 조건 비교 확인하기 (광고) →'
     },
     'moving': {
@@ -85,6 +89,7 @@
       nextSlug: 'area',
       nextLabel: '평수·제곱미터 환산하기 →',
       bridgeUrl: 'https://albarich.com/pt/x7KL8MioHX',
+      campaignId: 'albarich_modoo_186',
       bridgeLabel: '포장이사 비교견적 확인하기 (광고 · 모두이사) →'
     },
     'salary': {
@@ -315,7 +320,7 @@
       <div class="lc-prequal-result" aria-live="polite"></div>
       ${cfg.eligibilityNote ? `<div class="lc-prequal-eligibility">기준 안내: ${cfg.eligibilityNote}</div>` : ''}
       <div class="lc-prequal-actions">
-        ${allowBridge ? `<a class="btn primary" href="${buildTrackedUrl(cfg.bridgeUrl)}" target="_self" rel="sponsored nofollow noopener noreferrer" data-cpa-bridge="1">${cfg.bridgeLabel}</a>` : ''}
+        ${allowBridge ? `<a class="btn primary" href="${buildTrackedUrl(cfg.bridgeUrl)}" target="_self" rel="sponsored nofollow noopener noreferrer" data-cpa-bridge="1" data-campaign="${cfg.campaignId || ''}" data-cta="${cfg.campaignId || 'lc_prequal_bridge'}" data-cta-slot="prequal">${cfg.bridgeLabel}</a>` : ''}
         <a class="btn" href="${buildTrackedUrl('../' + cfg.nextSlug + '/')}">${cfg.nextLabel}</a>
         <button type="button" class="lc-copy-btn">진단 결과 복사</button>
         ${navigator.share ? `<button type="button" class="lc-copy-btn lc-share-btn">공유</button>` : ''}
