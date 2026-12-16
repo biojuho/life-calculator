@@ -299,7 +299,7 @@
           }
         }
       }, { threshold: 0.25 });
-      d.querySelectorAll('.cta-go,[data-cta]').forEach(function (el) { obs.observe(el); });
+      d.querySelectorAll('.cta-go,[data-cta],[data-cpa-bridge]').forEach(function (el) { obs.observe(el); });
     }
   } catch (e) {}
 
