@@ -30,6 +30,7 @@
 <script src="../../js/embed-mode.js" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
 <script src="/life-calculator/js/ux-upgrade.js" defer></script>
+<script src="/life-calculator/js/next-compare.js" defer></script>
 <script src="/life-calculator/js/cpa-prequal.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"연봉 실수령액 계산기 (2026년 4대보험·간이세액표)","description":"2026년 4대보험 요율과 국세청 근로소득 간이세액표로 월 실수령액과 공제 내역을 계산합니다.","url":"https://biojuho.github.io/life-calculator/tools/salary/","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"생활계산서","url":"https://biojuho.github.io/life-calculator/"},"applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"생활계산서","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"연봉 실수령액 계산기 (2026년 4대보험·간이세액표)","item":"https://biojuho.github.io/life-calculator/tools/salary/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"부양가족 1명은 본인만인가요?","acceptedAnswer":{"@type":"Answer","text":"별표 2는 공제대상가족 수를 셀 때 본인도 1명으로 봅니다. 이 예시의 1명은 본인만 있는 경우입니다."}},{"@type":"Question","name":"식대 20만 원을 넣으면 뭐가 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"과세 월급이 20만 원 줄어 4대보험과 소득세 구간이 달라집니다. 현물 식사를 받는 사람은 현금 식대가 비과세가 아닐 수 있으니 명세서의 비과세액을 넣으세요."}},{"@type":"Question","name":"80%·120% 원천징수는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"간이세액표 세액에 80% 또는 120%를 곱한 뒤 원 미만을 버리는 맞춤형 원천징수입니다. 예시 표는 100%입니다."}}]}]}</script>
 </head>
@@ -106,6 +107,19 @@
   <div class="actions"><button type="submit">실수령액 계산</button><button type="reset" class="sec">지우기</button></div>
 </form>
     <div class="out" id="out" hidden></div>
+    <section class="card next-compare" id="nextCompare" data-page="salary" hidden aria-labelledby="nextCompareTitle">
+      <h2 id="nextCompareTitle" class="nc-title">이 결과로 이어서 볼 계산 3개</h2>
+      <p class="nc-lead">연봉 실수령액 결과를 기준으로, 다음 판단에 바로 쓰는 계산만 골랐습니다.</p>
+      <table class="nc-table">
+        <thead><tr><th>계산기</th><th>답하는 질문</th><th>이동</th></tr></thead>
+        <tbody>
+          <tr><td>대출 이자</td><td>같은 소득으로 빌릴 때 매달 나가는 이자</td><td><a href="../loan/">열기</a></td></tr>
+          <tr><td>퇴직금</td><td>이직·퇴사 시점에 받을 금액</td><td><a href="../severance/">열기</a></td></tr>
+          <tr><td>장기렌트·리스</td><td>차량 비용을 36개월 총액으로 비교</td><td><a href="../car-lease/">열기</a></td></tr>
+        </tbody>
+      </table>
+      <p class="nc-note">이 블록은 계산 결과를 본 뒤에만 나타납니다. 이동한 계산기의 일부 상담 버튼은 광고(제휴) 링크이고, 그 버튼으로 상담을 신청하면 운영자(쥬라프)는 제휴 수수료를 제공받습니다. 계산식과 결과는 제휴 여부와 관계없이 같습니다.</p>
+    </section>
     <p class="note" id="note"></p>
     <p class="source" id="source"></p>
 

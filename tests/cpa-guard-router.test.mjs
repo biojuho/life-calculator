@@ -150,3 +150,18 @@ test('cpa-router: EPC 순위, Kill-Switch, Stale 체크, 5단 SubID 검증', () 
   );
   assert.equal(router.selectActiveOffer('taea-insurance'), null);
 });
+
+test('cpa-prequal: 사전자격 키가 중복 정의되지 않고 철거 키에 브릿지가 남아 있다', () => {
+  const src = require('node:fs').readFileSync(new URL('../js/cpa-prequal.js', import.meta.url), 'utf8');
+  const start = src.indexOf('const PREQUAL_CONFIG = {');
+  const end = src.indexOf('function buildTrackedUrl');
+  assert.ok(start > 0 && end > start, 'PREQUAL_CONFIG 구획을 찾지 못함');
+  const block = src.slice(start, end);
+  const keys = [...block.matchAll(/^ {4}'([a-z0-9-]+)': \{/gm)].map((m) => m[1]);
+  assert.ok(keys.length >= 14, `사전자격 키 ${keys.length}개`);
+  assert.equal(keys.length, new Set(keys).size, `중복 키: ${keys.filter((k, i) => keys.indexOf(k) !== i).join(', ')}`);
+
+  const demolition = block.slice(block.indexOf("'demolition':"), block.indexOf("'area':"));
+  assert.match(demolition, /bridgeUrl: 'https:\/\/albarich\.com\/pt\/H8FyLRDP2j'/);
+  assert.match(demolition, /campaignId: 'albarich_muchon_1001'/);
+});
