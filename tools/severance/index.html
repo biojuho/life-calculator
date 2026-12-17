@@ -30,6 +30,7 @@
 <script src="../../js/embed-mode.js" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
 <script src="/life-calculator/js/ux-upgrade.js" defer></script>
+<script src="/life-calculator/js/next-compare.js" defer></script>
 <script src="/life-calculator/js/cpa-prequal.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"퇴직금 계산기 (평균임금·재직일수)","description":"근로자퇴직급여 보장법에 따라 평균임금과 재직 일수로 퇴직금을 계산합니다.","url":"https://biojuho.github.io/life-calculator/tools/severance/","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"생활계산서","url":"https://biojuho.github.io/life-calculator/"},"applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"생활계산서","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"퇴직금 계산기 (평균임금·재직일수)","item":"https://biojuho.github.io/life-calculator/tools/severance/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"3개월 일수는 왜 90일이 아닌가요?","acceptedAnswer":{"@type":"Answer","text":"평균임금의 3개월은 달력의 총 일수입니다. 예시의 31+30+31은 92일입니다. 퇴사일 기준으로 실제 세 달의 일수를 넣으세요."}},{"@type":"Question","name":"통상임금을 넣으면 언제 쓰이나요?","acceptedAnswer":{"@type":"Answer","text":"1일 통상임금이 평균임금보다 클 때만 그 통상임금으로 퇴직금을 계산합니다. 비워 두면 평균임금만 씁니다."}},{"@type":"Question","name":"1년 미만도 금액이 나오나요?","acceptedAnswer":{"@type":"Answer","text":"나옵니다. 산식만 보여 주고, 법 제4조의 적용 제외인지는 판단하지 않습니다. 재직 일수가 365일 미만이면 화면이 그 사실을 함께 적습니다."}}]}]}</script>
 </head>
@@ -111,6 +112,19 @@
   <div class="actions"><button type="submit">퇴직금 계산</button></div>
 </form>
     <div class="out" id="out" hidden></div>
+    <section class="card next-compare" id="nextCompare" data-page="severance" hidden aria-labelledby="nextCompareTitle">
+      <h2 id="nextCompareTitle" class="nc-title">이 결과로 이어서 볼 계산 3개</h2>
+      <p class="nc-lead">퇴직금 결과를 기준으로, 상환·소득 계획에 쓰는 계산으로 이어집니다.</p>
+      <table class="nc-table">
+        <thead><tr><th>계산기</th><th>답하는 질문</th><th>이동</th></tr></thead>
+        <tbody>
+          <tr><td>연봉 실수령액</td><td>퇴직 후 소득 공백을 실수령액으로 비교</td><td><a href="../salary/">열기</a></td></tr>
+          <tr><td>대출 이자</td><td>퇴직금으로 상환할 때 줄어드는 이자</td><td><a href="../loan/">열기</a></td></tr>
+          <tr><td>개인회생·파산</td><td>채무가 상환 범위를 넘을 때 확인할 절차</td><td><a href="../debt-relief/">열기</a></td></tr>
+        </tbody>
+      </table>
+      <p class="nc-note">이 블록은 계산 결과를 본 뒤에만 나타납니다. 이동한 계산기의 일부 상담 버튼은 광고(제휴) 링크이고, 그 버튼으로 상담을 신청하면 운영자(쥬라프)는 제휴 수수료를 제공받습니다. 계산식과 결과는 제휴 여부와 관계없이 같습니다.</p>
+    </section>
 
     <section class="info-box" id="ctaBridge">
       <p class="aff-label">무료 안내 · 공공기관 (광고·제휴 아님)</p>
