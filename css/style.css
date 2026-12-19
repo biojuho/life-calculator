@@ -287,3 +287,10 @@ footer.site a{color:var(--green)}
 .nc-table a{color:#1e4d3b;font-weight:700;text-decoration:underline}
 .next-compare .nc-note{margin:10px 0 0;font-size:.85rem;color:#5b5346;line-height:1.55}
 @media (max-width:420px){.nc-table th,.nc-table td{padding:7px 4px;font-size:.9rem}}
+
+/* 2026-12-19 전환 동선 100점 보강: 결과 카드 직하 손실회피 1줄 + 단일 CTA */
+.result-cta{margin-top:14px;padding:14px 16px;border:1px solid #d9d2c4;border-radius:12px;background:#fffdf6}
+.result-cta .loss-line,.loss-line{margin:10px 0;padding:8px 10px;border-left:3px solid #b45309;background:#fff7e6;border-radius:8px;font-weight:700;color:#7a3d00;line-height:1.45}
+.result-cta .cta-go{display:block;width:100%;box-sizing:border-box;text-align:center;padding:14px 18px;font-size:16px;min-height:48px}
+.result-cta .fine{margin:8px 0 0}
+.result-cta .self-check{margin:8px 0 10px;padding-left:20px;font-size:.95rem;line-height:1.6;color:#3f3f3b}

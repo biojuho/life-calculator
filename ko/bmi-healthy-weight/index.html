@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="/life-calculator/css/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"BMI 체질량지수·표준체중 계산기","url":"https://biojuho.github.io/life-calculator/ko/bmi-healthy-weight/","applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"BMI 23이면 살을 빼야 하나요?","acceptedAnswer":{"@type":"Answer","text":"국내 기준으로는 과체중 구간이 시작되는 값입니다. 허리둘레, 혈압, 혈당 같은 다른 지표가 정상이라면 급하게 감량하기보다 추이를 지켜보는 쪽이 일반적입니다."}},{"@type":"Question","name":"운동을 많이 해서 근육이 많은데 비만으로 나와요.","acceptedAnswer":{"@type":"Answer","text":"BMI는 체중 전체로 계산하기 때문에 근육량이 많으면 높게 나옵니다. 이런 경우 체지방률이나 허리둘레로 다시 판단하세요."}},{"@type":"Question","name":"표준체중은 어떻게 정해진 숫자인가요?","acceptedAnswer":{"@type":"Answer","text":"BMI 22에 해당하는 체중을 계산한 값입니다. 질병 위험이 낮은 구간의 가운데쯤이라 참고로 쓰지만 개인에게 맞는 목표 체중은 아닙니다."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"BMI 체질량지수·표준체중 계산기","item":"https://biojuho.github.io/life-calculator/ko/bmi-healthy-weight/"}]}]}</script>
 <script src="/life-calculator/js/track.js" defer></script>
+<script src="/life-calculator/js/cpa-source-guard.js" defer></script>
 <script src="/life-calculator/js/share.js" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
 <style>
@@ -56,6 +57,18 @@
       <button class="btn primary" type="submit">계산하기</button>
     </form>
     <div id="out" class="out-box"></div>
+  </section>
+  <section class="pseo-box result-cta cta" id="resultCta" aria-label="직업병 보상 상담 안내">
+    <h2>무거운 일·반복 작업 뒤 무릎·허리 통증이 있다면</h2>
+    <p class="fine">BMI와 별개로, 오래 서거나 무거운 물건을 반복해서 드는 업무를 했다면 직업병(근골격계) 산재 보상 대상인지 확인해 볼 수 있습니다.</p>
+    <ul class="self-check">
+      <li>무거운 물건을 반복해서 드는 일을 1년 이상 했습니다</li>
+      <li>쪼그려 앉기·계단 오르내리기에서 무릎·허리 통증이 있습니다</li>
+      <li>같은 작업을 오래 해 증상이 반복됩니다</li>
+    </ul>
+    <p class="loss-line" id="lossLine">표준체중과의 차이를 봤다면, 일하다 생긴 관절·허리 통증은 보상 대상인지도 확인하세요.</p>
+    <p><a class="btn primary cta-go" href="https://albarich.com/pt/NTv159m1Ao" target="_blank" rel="sponsored nofollow noopener noreferrer" data-cta="albarich_sanjae_885" data-campaign="albarich_sanjae_885" data-cta-slot="result_below">인공관절·직업병 보상 상담 신청 (광고) →</a></p>
+    <p class="fine">광고 · 제휴: 이 버튼은 알바리치 인공관절직업병보상센터 제휴 링크입니다. 상담을 신청하면 운영자(쥬라프)는 제휴 수수료를 받으며, 계산식과 계산 결과는 제휴 여부와 관계없이 같습니다. 이 페이지는 의학적 진단·치료나 노무·법률 자문이 아닙니다. 가격·타사 비교 문구는 쓰지 않습니다.</p>
   </section>
   <section class="pseo-box">
     <h2>함께 계산하면 정확한 관련 도구</h2>
@@ -96,7 +109,7 @@
   </section>
 <!-- LC_ADSENSE_GUIDE_END -->
 </main>
-<footer class="site"><div class="wrap"><p><strong>생활계산서</strong> · <a href="/life-calculator/privacy/">Privacy</a> · <a href="/life-calculator/contact/">Contact</a> · <a href="/life-calculator/terms/">Terms</a> · <a href="/life-calculator/disclosure/">Disclosure</a></p></div></footer>
+<footer class="site"><div class="wrap"><p><strong>생활계산서</strong> · <a href="/life-calculator/privacy/">Privacy</a> · <a href="/life-calculator/contact/">Contact</a> · <a href="/life-calculator/terms/">Terms</a> · <a href="/life-calculator/disclosure/">Disclosure</a></p><p class="fine foot-disclosure">일부 계산기의 상담 버튼은 광고(제휴) 링크입니다. 버튼을 통해 상담을 신청하면 운영자(쥬라프)는 제휴 수수료를 제공받으며, 계산식과 계산 결과는 제휴 여부와 관계없이 같습니다.</p></div></footer>
 <script>
 function v(k){ return Number(document.getElementById('in_'+k)?.value)||0; }
 function fmtUSD(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
@@ -108,6 +121,13 @@ function render(e){
   if(e) e.preventDefault();
   const r = calc();
   document.getElementById('out').innerHTML = `<p class="big">${r.big}</p><p>${r.sub}</p><p><strong>${r.verdict}</strong></p>`;
+  const loss = document.getElementById('lossLine');
+  if (loss) {
+    const h=v('cm')/100, bmi=v('kg')/(h*h), std=h*h*22, diff=v('kg')-std;
+    loss.textContent = diff>0
+      ? `표준체중 ${std.toFixed(1)}kg보다 ${diff.toFixed(1)}kg 무거워요 — 무릎·허리 관절 부담도 함께 점검하세요.`
+      : `표준체중 ${std.toFixed(1)}kg 기준과 ${Math.abs(diff).toFixed(1)}kg 차이 — 체중보다 중요한 건 허리둘레와 관절 상태입니다.`;
+  }
 }
 document.getElementById('calcForm').addEventListener('submit', render);
 render();

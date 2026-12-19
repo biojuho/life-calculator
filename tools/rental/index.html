@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../../css/style.css">
 
 <script src="/life-calculator/js/track.js" defer></script>
+<script src="/life-calculator/js/cpa-source-guard.js" defer></script>
 <script src="/life-calculator/js/share.js" defer></script>
 <script src="../../js/embed-mode.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"정수기 렌탈 총비용은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"월 렌탈료 × 의무 사용 개월 + 등록·설치비 − (월 카드 할인 × 할인 개월) − 현금·사은품 혜택입니다. 카드 할인은 전월 실적 조건이 붙는 경우가 많아, 조건을 못 채우면 할인이 0원이 됩니다."}},{"@type":"Question","name":"렌탈과 일시불 구매 중 뭐가 싸나요?","acceptedAnswer":{"@type":"Answer","text":"기간이 길수록 구매가 유리해지는 경우가 많지만, 구매는 필터 교체·방문 관리 비용이 따로 듭니다. 관리비까지 넣고 비교해야 정확합니다."}},{"@type":"Question","name":"의무 사용 기간 전에 해지하면?","acceptedAnswer":{"@type":"Answer","text":"남은 기간에 따라 위약금과 등록비 반환이 생길 수 있습니다. 금액은 계약서의 해지 조항을 확인하세요."}}]}</script>
@@ -100,6 +101,12 @@
   <div class="actions"><button type="submit">총비용 계산</button></div>
 </form>
     <div class="out" id="out" hidden></div>
+    <section class="result-cta cta" id="resultCta" aria-label="렌탈 상담 안내">
+      <p class="loss-line" id="lossLine" hidden></p>
+      <p><a class="btn primary cta-go" href="https://y184iinoij.sens.kr" target="_blank" rel="sponsored nofollow noopener" data-campaign="dbsense_coway_y184" data-cta="dbsense_coway_y184" data-cta-slot="result_below">정수기 렌탈도 총비용으로 비교 — 코웨이 정수기 렌탈 상담 신청 (광고) →</a></p>
+      <p class="fine">광고 · 제휴: 이 버튼은 디비센스 코웨이 정수기 렌탈 제휴 링크입니다. 이 버튼으로 상담을 신청하면 운영자(쥬라프)는 제휴 수수료를 받으며, 계산식과 계산 결과는 제휴 여부와 관계없이 같습니다.</p>
+      <p class="fine">만 30세 이상 고객 대상 상담 · 평일 신청 · 렌탈료·의무사용기간·설치 조건은 상담에서 확정됩니다.</p>
+    </section>
     <div class="info-box" id="waterTeaser">
       <p class="pill">관련 계산</p>
       <p class="fine">정수기 렌탈만 의무기간 총비용으로 보고 싶다면 정수기 렌탈 총비용 계산기를 쓰세요.</p>
@@ -113,7 +120,7 @@
       <p style="margin-top:10px"><a class="btn" href="https://www.consumer.go.kr/" target="_blank" rel="noopener noreferrer" data-cta="internal_lc_rental" data-cta-slot="official">소비자24에서 렌탈 계약 분쟁 상담 안내 (공공기관 안내) →</a></p>
       <p class="fine">공공기관 안내(광고·제휴 아님)이며, 이동하는 페이지에서도 입력값은 전송되지 않습니다.</p>
       <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn" href="../water-rental/">정수기 렌탈 총비용 →</a><a class="btn" href="../../ko/appliance-rental-vs-cash/">가전 렌탈 vs 구매 →</a><a class="btn" href="../../ko/subscription-audit-annual/">연 구독 지출 점검 →</a></div>
-      <p class="fine" style="margin-top:8px">광고·제휴 안내: 정수기 렌탈 총비용 페이지의 상담 버튼은 제휴 링크이며, 그 버튼으로 상담을 신청하면 운영자는 제휴 수수료를 받습니다. 이 페이지 자체에는 제휴 링크가 없습니다.</p>
+      <p class="fine" style="margin-top:8px">광고·제휴 안내: 이 페이지의 상담 버튼은 제휴 링크이며, 그 버튼으로 상담을 신청하면 운영자는 제휴 수수료를 받습니다. 계산식과 계산 결과는 제휴 여부와 관계없이 같습니다.</p>
     </section>
 
     <h2 style="margin-top:22px">자주 묻는 질문</h2>
@@ -161,6 +168,13 @@ function run(e){ e?.preventDefault();
   }
   const o=$('#out'); o.hidden=false;
   o.innerHTML=`<p class="sub">${r.months}개월 렌탈 실제 총비용</p><p class="big">${won(r.rental)}</p><p class="sub">한 달 평균 ${won(r.rentalMonthly)}</p><p class="verdict">하루로 치면 약 ${won(Math.round(r.rentalMonthly/30))}이에요.</p>${cmp}`;
+  const loss=$('#lossLine');
+  if(loss){
+    loss.textContent = r.buy!==null
+      ? (r.diff>0 ? `같은 기간 일시불로 샀다면 ${won(r.diff)} 아꼈습니다 — 렌탈을 고르기 전에 이 차액을 확인하세요.` : `렌탈이 일시불 구매보다 ${won(-r.diff)} 적게 듭니다 — 계약서 조건이 같을 때의 숫자입니다.`)
+      : `${r.months}개월 동안 월 렌탈료만 보면 놓치는 등록·설치비를 더한 총비용입니다 — 구매가를 넣으면 차액도 계산합니다.`;
+    loss.hidden=false;
+  }
 }
 $('#f').addEventListener('submit',run);
 </script>

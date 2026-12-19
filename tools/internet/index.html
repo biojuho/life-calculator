@@ -189,7 +189,12 @@
 </form>
     <div class="out" id="out" hidden></div>
     <div class="diag" id="diag" hidden></div>
-    <div class="cta" id="cta" hidden></div>
+    <div class="cta" id="cta">
+      <p class="aff-label">광고 · 제휴 링크 · 알바리치</p>
+      <p class="cta-headline">인터넷 약정이 끝났다면, 가입 조건을 한 번에 비교해 보세요</p>
+      <p><a class="btn cta-go" id="fallbackCta" href="https://albarich.com/pt/vM0b5AW0ex" target="_blank" rel="sponsored nofollow noopener noreferrer" data-cta="albarich_internet_283" data-campaign="albarich_internet_283" data-cta-slot="result_below_fallback">인터넷 가입 조건 비교 상담 신청 (광고) →</a></p>
+      <p class="fine">광고 · 제휴: 이 버튼은 알바리치 인터넷플러스 제휴 링크입니다. 상담을 신청하면 운영자(쥬라프)는 제휴 수수료를 받으며, 계산식과 계산 결과는 제휴 여부와 관계없이 같습니다.</p>
+    </div>
     <p class="note" id="note"></p>
     <section class="guide" id="guide">
       <h2>계산 방법</h2>
@@ -370,9 +375,13 @@ function run(e){ e?.preventDefault();
   rows.push(['갈아탈 때 한 번에 드는 순비용',won(r.upfront)]);
   rows.push(['위약금 회수 기간',pay]);
   const out=$('#out'); out.hidden=false;
+  const bestTotal = r.best==='stay' ? r.stayTotal : (r.best==='now' ? r.switchNowTotal : r.waitTotal);
+  const gap = Math.abs(r.stayTotal - bestTotal);
+  const lossLine = gap>0 ? `그대로 두면 ${r.term}개월 동안 ${won(r.stayTotal)} — ‘${labels[r.best]}’ 쪽이 ${won(gap)} 적게 듭니다.` : '지금 조건을 유지하는 쪽이 가장 적게 듭니다 — 위약금·설치비를 다시 확인해 보세요.';
   out.innerHTML=`<p class="sub">지금 갈아타면 ${r.term}개월 동안 ${r.savingsNow>=0?'절약':'추가 지출'}</p><p class="big">${won(Math.abs(r.savingsNow))}</p>`+
    `<p class="sub">월 평균 ${won(Math.abs(r.monthlySavingsNow))} ${r.monthlySavingsNow>=0?'절감':'증가'}</p>`+
    `<p class="verdict${good?'':' warn'}">가장 적게 드는 선택: ${labels[r.best]}</p>`+
+   `<p class="loss-line" id="lossLine">${lossLine}</p>`+
    tableRows(['항목','금액'],rows);
   renderDiagAndCta(r, inputs);
 }

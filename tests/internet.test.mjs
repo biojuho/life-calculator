@@ -92,8 +92,15 @@ test('CTA: 사전검수 통과로 켜져 있고, enabled가 false이면 버튼�
   assert.equal(isAffiliateUrlReady('https://dbsense.kr/promo/abc'), true);
   const page = read('tools/internet/index.html');
   assert.match(page, /isCtaLive/);
+  // JS가 그리는 1순위 CTA(디비센스 sens.kr)는 HTML에 하드코딩하지 않는다.
+  // 2026-12-19: JS 미실행 대비 정적 대체 CTA 1개(알바리치 인터넷플러스 #283)만 허용.
   assert.ok(!page.includes('href="https://l7nopd392j.sens.kr"'), '페이지 HTML에 제휴 href를 하드코딩하지 않음');
   assert.ok(!page.includes('href="https://dbsense'), '페이지 HTML에 제휴 href를 하드코딩하지 않음');
+  const fallback = [...page.matchAll(/<a\b[^>]*id="fallbackCta"[^>]*>/g)].map((m) => m[0]);
+  assert.equal(fallback.length, 1, '정적 대체 CTA 1개');
+  assert.match(fallback[0], /href="https:\/\/albarich\.com\/pt\/vM0b5AW0ex"/);
+  assert.match(fallback[0], /rel="sponsored nofollow noopener noreferrer"/);
+  assert.match(fallback[0], /data-campaign="albarich_internet_283"/);
 });
 
 test('진단 점수: 만료·절약 구간·위약금 감점 규칙이 고정돼 있다', () => {
@@ -343,10 +350,12 @@ test('페이지: SEO 메타·canonical·모바일 viewport, 금지 문구 없음
   assert.match(html, /예시값/);
   for (const bad of ['사은품', '현금', '상품권', '최대 지원', '후기']) assert.ok(!html.includes(bad), bad);
   // 외부 링크는 공식 출처(정부·공공·통신사 공식 사이트)만 허용 (2026-11-25 승인)
+  // 2026-12-19: JS 미실행 대체 CTA용 승인 제휴 링크(albarich.com/pt/vM0b5AW0ex, #283)만 예외 — sponsored + 고지 검증됨
   const official = ['www.smartchoice.or.kr', 'www.ccn.go.kr', 'www.kca.go.kr', 'www.kt.com', 'www.skbroadband.com', 'www.lguplus.com'];
   const allowed = /^(biojuho\.github\.io|cdn\.jsdelivr\.net|fonts\.googleapis\.com|schema\.org)$/;
+  const approvedAffiliate = ['albarich.com'];
   for (const [, host] of html.matchAll(/href="https?:\/\/([^/"]+)/g)) {
-    assert.ok(allowed.test(host) || official.includes(host), `허용되지 않은 외부 링크: ${host}`);
+    assert.ok(allowed.test(host) || official.includes(host) || approvedAffiliate.includes(host), `허용되지 않은 외부 링크: ${host}`);
   }
   for (const [tag] of html.matchAll(/<a [^>]*href="https:\/\/(?:www\.)?(?:smartchoice|ccn|kca|kt|skbroadband|lguplus)\.[^"]*"[^>]*>/g)) {
     assert.match(tag, /rel="noopener"/, '공식 출처 링크는 rel=noopener');
