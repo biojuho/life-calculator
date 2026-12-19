@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="/life-calculator/css/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"신차 할부 월 납입금 계산기","url":"https://biojuho.github.io/life-calculator/ko/car-installment-monthly/","applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"36개월 할부는 계산할 수 없나요?","acceptedAnswer":{"@type":"Answer","text":"현재 계산식은 60개월로 고정돼 있습니다. 36개월 결과가 필요하면 신용대출 원리금균등 계산기에서 같은 원금과 금리, 36개월을 넣으면 같은 공식으로 계산됩니다."}},{"@type":"Question","name":"선수금을 많이 낼수록 항상 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"이자는 줄지만 그 돈을 다른 곳에 쓰거나 예금에 넣었을 때의 수익을 포기하는 셈입니다. 할부 금리가 예금 금리보다 높다면 선수금을 늘리는 쪽이 대체로 유리합니다."}},{"@type":"Question","name":"무이자 할부도 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"금리 칸에 0을 넣으면 할부원금을 60으로 나눈 금액이 나옵니다. 무이자 조건이라도 차량가 할인이 줄어드는지 함께 확인하세요."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biojuho.github.io/life-calculator/"},{"@type":"ListItem","position":2,"name":"신차 할부 월 납입금 계산기","item":"https://biojuho.github.io/life-calculator/ko/car-installment-monthly/"}]}]}</script>
 <script src="/life-calculator/js/track.js" defer></script>
+<script src="/life-calculator/js/cpa-source-guard.js" defer></script>
 <script src="/life-calculator/js/share.js" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
 <style>
@@ -95,12 +96,12 @@ function v(k){ return Number(document.getElementById('in_'+k)?.value)||0; }
 function fmtUSD(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
 function fmtKRW(x){ return Math.round(x).toLocaleString('ko-KR') + '원'; }
 function calc(){
-  const P=Math.max(0,(v('price')-v('down'))*10000), r=v('rate')/100/12, n=60; const m=r>0?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n; return {big:fmtKRW(m)+'/월', sub:`할부원금 ${fmtKRW(P)} · 60개월 기준`, verdict:`선수금 제외 매월 약 ${fmtKRW(m)}씩 60개월 납입합니다.`};
+  const P=Math.max(0,(v('price')-v('down'))*10000), r=v('rate')/100/12, n=60; const m=r>0?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n; const total=m*n; const interest=Math.max(0,total-P); return {big:fmtKRW(m)+'/월', sub:`할부원금 ${fmtKRW(P)} · 60개월 기준`, verdict:`선수금 제외 매월 약 ${fmtKRW(m)}씩 60개월 납입합니다.`, total, interest};
 }
 function render(e){
   if(e) e.preventDefault();
   const r = calc();
-  document.getElementById('out').innerHTML = `<p class="big">${r.big}</p><p>${r.sub}</p><p><strong>${r.verdict}</strong></p>`;
+  document.getElementById('out').innerHTML = `<p class="big">${r.big}</p><p>${r.sub}</p><p><strong>${r.verdict}</strong></p><p class="loss-line" id="lossLine">60개월 총납입 ${fmtKRW(r.total)} — 이자로만 ${fmtKRW(r.interest)}이 차값과 별도로 나갑니다.</p>`;
 }
 document.getElementById('calcForm').addEventListener('submit', render);
 render();

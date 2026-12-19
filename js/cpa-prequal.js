@@ -51,10 +51,7 @@
       },
       eligibilityNote: '본인 명의 개통·최근 3개월 내 동일 통신사 해지 이력 없을 시 적용.',
       nextSlug: 'internet-contract',
-      nextLabel: '해지 위약금 먼저 계산하기 →',
-      bridgeUrl: 'https://l7nopd392j.sens.kr',
-      campaignId: 'dbsense_internet_l7no',
-      bridgeLabel: '약정 만료 인터넷 조건 비교 확인하기 (광고) →'
+      nextLabel: '해지 위약금 먼저 계산하기 →'
     },
     'internet-contract': {
       title: '인터넷 갈아타기 실익 10초 체크',
@@ -254,7 +251,7 @@
 
     const panel = document.querySelector('article.panel');
     if(!panel || panel.querySelector('.lc-prequal-card')) return;
-    const anchor = panel.querySelector('.out') || panel.querySelector('form#f');
+    const anchor = panel.querySelector('.result-cta') || panel.querySelector('.out') || panel.querySelector('form#f');
     if(!anchor) return;
 
     const utmSrc = (() => {

@@ -57,12 +57,12 @@
       <button class="btn primary" type="submit">계산하기</button>
     </form>
     <div id="out" class="out-box"></div>
-  </section>
-  <section class="pseo-box" id="affCta">
-    <h2>계산한 1년 순이익, 실제 조건으로도 남는지 확인</h2>
-    <p>이 계산은 입력한 위약금·지원금이 정확하다는 전제로 합니다. 실제 해지 위약금과 가입 지원 조건은 통신사·판매처에서 숫자로 확인해야 최종 판단이 됩니다.</p>
-    <p><a class="btn primary cta-go" href="https://l7nopd392j.sens.kr" target="_blank" rel="sponsored nofollow noopener noreferrer" data-cta="dbsense_internet_l7no" data-cta-slot="aff1" data-campaign="dbsense_internet_l7no">인터넷 약정 만료 조건 비교 상담 신청 (광고) →</a></p>
-    <p class="fine">광고 · 제휴: 이 버튼은 디비센스 인터넷 비교원 제휴 링크입니다. 버튼을 통해 상담을 신청하면 운영자(쥬라프)는 제휴 수수료를 받으며, 계산식과 계산 결과는 제휴 여부와 관계없이 같습니다. 연체·미성년자·신용불량자는 신청이 제한될 수 있습니다.</p>
+    <div id="affCta" class="result-cta cta">
+      <p id="lossLine" class="loss-line" hidden></p>
+      <p class="cta-note">이 계산은 입력한 위약금·지원금이 정확하다는 전제로 합니다. 실제 해지 위약금과 가입 지원 조건은 통신사·판매처에서 숫자로 확인해야 최종 판단이 됩니다.</p>
+      <p><a class="btn primary cta-go" href="https://l7nopd392j.sens.kr" target="_blank" rel="sponsored nofollow noopener noreferrer" data-cta="dbsense_internet_l7no" data-cta-slot="result_below" data-campaign="dbsense_internet_l7no">인터넷 약정 만료 조건 비교 상담 신청 (광고) →</a></p>
+      <p class="fine">광고 · 제휴: 이 버튼은 디비센스 인터넷 비교원 제휴 링크입니다. 버튼을 통해 상담을 신청하면 운영자(쥬라프)는 제휴 수수료를 받으며, 계산식과 계산 결과는 제휴 여부와 관계없이 같습니다. 연체·미성년자·신용불량자는 신청이 제한될 수 있습니다.</p>
+    </div>
   </section>
   <section class="pseo-box">
     <h2>함께 계산하면 정확한 관련 도구</h2>
@@ -102,12 +102,19 @@ function v(k){ return Number(document.getElementById('in_'+k)?.value)||0; }
 function fmtUSD(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
 function fmtKRW(x){ return Math.round(x).toLocaleString('ko-KR') + '원'; }
 function calc(){
-  const net=v('gift')+v('save')*12-v('pen'); return {big:fmtKRW(net)+' (1년 순이익)', sub:`지원금+1년절약 ${fmtKRW(v('gift')+v('save')*12)} - 위약금 ${fmtKRW(v('pen'))}`, verdict:net>0?`위약금을 내고 갈아타도 1년 기준 ${fmtKRW(net)} 이득입니다.`:`현재는 유지가 유리합니다.`};
+  const net=v('gift')+v('save')*12-v('pen'); return {net, big:fmtKRW(net)+' (1년 순이익)', sub:`지원금+1년절약 ${fmtKRW(v('gift')+v('save')*12)} - 위약금 ${fmtKRW(v('pen'))}`, verdict:net>0?`위약금을 내고 갈아타도 1년 기준 ${fmtKRW(net)} 이득입니다.`:`현재는 유지가 유리합니다.`};
 }
 function render(e){
   if(e) e.preventDefault();
   const r = calc();
   document.getElementById('out').innerHTML = `<p class="big">${r.big}</p><p>${r.sub}</p><p><strong>${r.verdict}</strong></p>`;
+  const loss = document.getElementById('lossLine');
+  if (loss) {
+    loss.textContent = r.net > 0
+      ? `지금 조건을 확인하지 않고 그대로 두면 1년 기준 ${fmtKRW(r.net)}을 놓칩니다.`
+      : `지금 옮기면 1년 기준 ${fmtKRW(Math.abs(r.net))} 손해입니다 — 약정 만료 시점을 기다리는 편이 낫습니다.`;
+    loss.hidden = false;
+  }
 }
 document.getElementById('calcForm').addEventListener('submit', render);
 render();

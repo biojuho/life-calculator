@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../../css/style.css">
 
 <script src="/life-calculator/js/track.js" defer></script>
+<script src="/life-calculator/js/cpa-source-guard.js" defer></script>
 <script src="/life-calculator/js/share.js" defer></script>
 <script src="../../js/embed-mode.js" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7880835689092175" crossorigin="anonymous"></script>
@@ -112,6 +113,11 @@
   <div class="actions"><button type="submit">퇴직금 계산</button></div>
 </form>
     <div class="out" id="out" hidden></div>
+    <section class="result-cta cta" id="resultCta" aria-label="인터넷 요금 상담 안내">
+      <p class="loss-line" id="lossLine">퇴직 후 3개월, 매달 나가는 고정비부터 점검하세요</p>
+      <p><a class="btn primary cta-go" href="https://albarich.com/pt/vM0b5AW0ex" target="_blank" rel="sponsored nofollow noopener noreferrer" data-cta="albarich_internet_283" data-campaign="albarich_internet_283" data-cta-slot="result_below">퇴직 후 인터넷·TV 요금 조건 비교 상담 신청 (광고) →</a></p>
+      <p class="fine">광고 · 제휴: 이 버튼은 알바리치 인터넷플러스 제휴 링크입니다. 상담을 신청하면 운영자(쥬라프)는 제휴 수수료를 받으며, 계산식과 계산 결과는 제휴 여부와 관계없이 같습니다. 가입 조건과 혜택은 상담에서 확정됩니다.</p>
+    </section>
     <section class="card next-compare" id="nextCompare" data-page="severance" hidden aria-labelledby="nextCompareTitle">
       <h2 id="nextCompareTitle" class="nc-title">이 결과로 이어서 볼 계산 3개</h2>
       <p class="nc-lead">퇴직금 결과를 기준으로, 상환·소득 계획에 쓰는 계산으로 이어집니다.</p>
@@ -212,6 +218,8 @@ function run(e){ e?.preventDefault();
     ['재직 일수 (입력 날짜 차)',service+'일'],
     ['퇴직금',won(r.amount)],
   ]);
+  const loss=$('#lossLine');
+  if(loss) loss.textContent=`추정 퇴직금 ${won(r.amount)} — 퇴직 후 매달 나가는 인터넷·TV 요금부터 점검하세요.`;
 }
 $('#f').addEventListener('submit',run);
 run({preventDefault(){}});
