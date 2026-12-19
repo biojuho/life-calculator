@@ -16,7 +16,7 @@
       eligibilityNote: '만 21세 이상·신용/소득 기준 충족 시 무보증/저금리 비교 가능(연체·신용불량자 제외).',
       nextSlug: 'loan',
       nextLabel: '할부 금리·이자 함께 계산하기 →',
-      bridgeUrl: 'https://albarich.com/pt/X2eOnRWvHu',
+      bridgeUrl: '', // 2026-12-19 리스 포함 여부 확인 전 보류
       campaignId: 'albarich_carchelin_412',
       bridgeLabel: '카슐랭 장기렌트·리스 조건 비교하기 (광고) →'
     },

@@ -110,7 +110,7 @@
   <div class="actions"><button type="submit">총비용 비교</button></div>
     </form>
     <div class="out" id="out" data-lc-result="car-lease" hidden></div>
-    <section class="cta-box cta" id="cta" data-cta data-campaign="albarich_carchelin_412" data-promo-url="https://albarich.com/pt/X2eOnRWvHu" data-cta-enabled="true">
+    <section class="cta-box cta" id="cta" data-cta data-campaign="albarich_carchelin_412" data-promo-url="" data-cta-enabled="false" hidden>
       <p class="aff-label">광고 · 제휴 링크 · 카슐랭</p>
       <p class="cta-headline">방금 비교한 총비용 기준으로 장기렌트 조건 1회 비교해 보세요</p>
       <p class="fine">선납금·보증금·만기 인수가·주행거리 초과 정산 조건을 계약 전 한 번에 확인하는 비교 상담입니다.</p>
@@ -121,7 +121,7 @@
       <p class="fine" id="ctaGate"></p>
       <p class="fine">이 버튼을 통한 상담 신청 시 운영자(쥬라프)는 제휴 수수료를 제공받습니다.</p>
       <p class="fine">상담만 요청, 계약은 나중에</p>
-      <a class="btn cta-go" id="ctaGo" href="https://albarich.com/pt/X2eOnRWvHu" target="_self" rel="sponsored nofollow noopener noreferrer" data-campaign="albarich_carchelin_412">카슐랭 장기렌트 비교 상담 신청 (광고)</a>
+      <a hidden aria-hidden="true" class="btn cta-go" id="ctaGo" href="#unavailable" target="_self" rel="sponsored nofollow noopener noreferrer" data-campaign="albarich_carchelin_412">카슐랭 장기렌트 비교 상담 신청 (광고)</a>
     </section>
     <p class="note" id="note"></p>
     <section class="card" style="margin-top:18px;padding:16px;border:1px solid #d6cfc2;border-radius:12px;background:#faf7f0">
@@ -219,7 +219,7 @@ function run(e){ e?.preventDefault();
       : `<p class="sub">할부 총비용 ${won(r.installment)} (월 납입 약 ${won(r.installmentMonthly)}, 이자 합계 ${won(r.installmentInterest)}) 대비 렌트가 <strong>${won(-r.diff)}</strong> 더 적습니다.</p>`;
   }
   const o=$('#out'); o.hidden=false;
-  o.innerHTML=`<p class="sub">${r.months}개월 장기렌트·리스 총비용</p><p class="big">${won(r.lease)}</p><p class="sub">한 달 평균 ${won(r.leaseMonthlyAvg)}</p><p class="verdict">하루로 치면 약 ${won(Math.round(r.leaseMonthlyAvg/30))}이에요.</p>${cmp}<div style="margin:10px 0 4px;padding:12px;border-radius:10px;background:#eef5f0;border:1px solid #1e4d3b"><p class="fine" style="margin:0 0 6px;color:#1e4d3b;font-weight:700">[광고 · 제휴] 만 21~69세 · 단기(24개월 미만) 제외 조건 1:1 비교</p><a class="btn cta-go" href="https://albarich.com/pt/X2eOnRWvHu" target="_self" rel="sponsored nofollow noopener noreferrer" data-cta="albarich_carchelin_412" data-campaign="albarich_carchelin_412" data-cpa-route="car-lease" style="display:inline-block;text-decoration:none">방금 계산한 조건으로 카슐랭 비교 상담 (광고) →</a></div>`;
+  o.innerHTML=`<p class="sub">${r.months}개월 장기렌트·리스 총비용</p><p class="big">${won(r.lease)}</p><p class="sub">한 달 평균 ${won(r.leaseMonthlyAvg)}</p><p class="verdict">하루로 치면 약 ${won(Math.round(r.leaseMonthlyAvg/30))}이에요.</p>${cmp}<div style="margin:10px 0 4px;padding:12px;border-radius:10px;background:#eef5f0;border:1px solid #1e4d3b"><p class="fine" style="margin:0 0 6px;color:#1e4d3b;font-weight:700">[광고 · 제휴] 만 21~69세 · 단기(24개월 미만) 제외 조건 1:1 비교</p><a hidden aria-hidden="true" class="btn cta-go" href="#unavailable" target="_self" rel="sponsored nofollow noopener noreferrer" data-cta="albarich_carchelin_412" data-campaign="albarich_carchelin_412" data-cpa-route="car-lease" style="display:inline-block;text-decoration:none">방금 계산한 조건으로 카슐랭 비교 상담 (광고) →</a></div>`;
   window.__lcCpaRouter?.applyDomRouting?.(document, window.location);
   window.__lcCpaGuard?.applyGuard?.(document, window.location);
   gate();

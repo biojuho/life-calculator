@@ -67,8 +67,7 @@ test('윈터타이어: 제휴카드 사용시에만 할인, 30~65세', () => {
 
 test('네 랜딩: 추적 스크립트, car-lease·demolition 활성 및 미승인 2종 CTA 비활성, 광고·수수료 표시', () => {
   for (const active of [
-    { slug: 'car-lease', url: 'https://albarich.com/pt/X2eOnRWvHu', campaign: 'albarich_carchelin_412' },
-    { slug: 'demolition', url: 'https://albarich.com/pt/H8FyLRDP2j', campaign: 'albarich_muchon_1001' },
+        { slug: 'demolition', url: 'https://albarich.com/pt/H8FyLRDP2j', campaign: 'albarich_muchon_1001' },
   ]) {
     const h = read(`tools/${active.slug}/index.html`);
     assert.match(h, /js\/track\.js/, active.slug);

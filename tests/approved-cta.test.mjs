@@ -82,10 +82,10 @@ test('모두이사 랜딩(EPC 1순위): CTA 활성, 알바리치 링크, 제외 
   assert.doesNotMatch(h, /위매치|24번가|짐싸/);
 });
 
-test('카슐랭 장기렌트 랜딩: CTA 활성, 알바리치 링크, 만21~69세·단기 제외 고지, 추적', () => {
+test('카슐랭 장기렌트 랜딩: 리스 포함 확인 전 CTA 보류(2026-12-19), 고지·추적 유지', () => {
   const h = read('tools/car-lease/index.html') + read('js/car-lease.mjs');
-  assert.match(h, /data-cta-enabled="true"/);
-  assert.match(h, /href="https:\/\/albarich\.com\/pt\/X2eOnRWvHu"/);
+  assert.match(h, /data-cta-enabled="false" hidden/);
+  assert.doesNotMatch(h, /href="https:\/\/albarich\.com\/pt\/X2eOnRWvHu"/);
   assert.match(h, /data-campaign="albarich_carchelin_412"/);
   assert.match(h, /rel="sponsored nofollow(?: noopener noreferrer)?"/);
   assert.match(h, /js\/track\.js/);

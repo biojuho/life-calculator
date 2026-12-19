@@ -17,14 +17,14 @@
       { id: 'albarich_muchon_1001', network: 'albarich', name: '무촌철거 1등 철거 플랫폼', payout: 24000, epc: 480.0, allowMedia: ['search', 'blog', 'youtube'], status: 'ACTIVE', url: 'https://albarich.com/pt/H8FyLRDP2j' }
     ],
     'car-lease': [
-      { id: 'albarich_carchelin_412', network: 'albarich', name: '카슐랭', payout: 45000, epc: 1615.5, allowMedia: ['search', 'blog', 'youtube'], status: 'ACTIVE', url: 'https://albarich.com/pt/X2eOnRWvHu' }
+      { id: 'albarich_carchelin_412', network: 'albarich', name: '카슐랭', payout: 45000, epc: 1615.5, allowMedia: ['search', 'blog', 'youtube'], status: 'HOLD_COMPLIANCE', url: 'https://albarich.com/pt/X2eOnRWvHu' }
     ],
     internet: [
       { id: 'dbsense_internet_l7no', network: 'dbsense', name: '인터넷 비교원', payout: 22000, epc: 440.0, allowMedia: ['search', 'blog'], status: 'ACTIVE', url: 'https://l7nopd392j.sens.kr' },
       { id: 'albarich_internet_283', network: 'albarich', name: '인터넷플러스', payout: 20000, epc: 392.3, allowMedia: ['search', 'blog'], status: 'ACTIVE', url: 'https://albarich.com/pt/vM0b5AW0ex' }
     ],
     'debt-relief': [
-      { id: 'albarich_seonyul_394', network: 'albarich', name: '법무법인 서앤율', payout: 70000, epc: 1640.8, allowMedia: ['search', 'blog'], status: 'ACTIVE', url: 'https://albarich.com/pt/FSwA1tWzve' }
+      { id: 'albarich_seonyul_394', network: 'albarich', name: '법무법인 서앤율', payout: 70000, epc: 1640.8, allowMedia: ['search', 'blog'], status: 'HOLD_COMPLIANCE', url: 'https://albarich.com/pt/FSwA1tWzve' }
     ],
     'taea-insurance': [
       { id: 'albarich_taea_471', network: 'albarich', name: '태아보험 상담신청', payout: 70000, epc: 5125.5, allowMedia: [], status: 'HOLD_COMPLIANCE', url: 'https://albarich.com/pt/zwFNVlTJjh' }
