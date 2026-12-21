@@ -27,7 +27,8 @@
   var MIRROR = 'https://abacus.jasoncameron.dev/hit/joolife.io.kr/';
   var ENABLE_MIRROR = (location.hostname === 'joolife.io.kr' || location.hostname.endsWith('.joolife.io.kr') || location.hostname === 'biojuho.github.io' || location.hostname.endsWith('.biojuho.github.io'));
   var SRC_OK = { naver: 1, daangn: 1, daangn_ads: 1, threads: 1, blogspot: 1, tistory: 1, x: 1, google: 1,
-                 kakao: 1, toss: 1, youtube: 1, meta: 1, email: 1, direct: 1, widget: 1, blog: 1, share: 1, other: 1 };
+                 kakao: 1, toss: 1, youtube: 1, instagram: 1, ig: 1, meta: 1, email: 1, direct: 1, widget: 1, blog: 1, share: 1, other: 1 };
+  var FIRST_TOUCH_KEY = 'lc_first_touch_v1';
   var SCROLLS = [50, 90], DWELLS = [15, 60, 180];
   var MAX = 40, sent = 0;
 
@@ -66,30 +67,91 @@
 
   // R15-P05 / R16-P02: 가성비컷 허브(/gaseongbicut) 경로에서만 utm 값을 승인 목록으로 좁힌다. 다른 페이지(salary·internet_contract 등)의 기존 캠페인 이름은 그대로 둔다.
   var GC = location.pathname.indexOf('/gaseongbicut') >= 0;
-  var MED_OK = { shorts: 1, short: 1, video: 1, copy: 1, share: 1, social: 1, profile: 1, link: 1, cpc: 1, email: 1, qr: 1, referral: 1, other: 1 };
-  var CAMP_RE = /^(gaseongbicut_(bio|desc|pin|comment|share|community|ep\d{2,3})|ep\d{2,3}(_(shorts|desc|pin|comment|share)|_v\d{1,2}(_\d{1,2})?)?)$/;
-  var CONT_RE = /^(v\d{1,2}|ab_?[ab12]|hook\d{1,2}|rev\d{1,2}|thumb\d{1,2}|[ab])$/;
+  var MED_OK = { shorts: 1, short: 1, video: 1, reels: 1, reel: 1, ig_reel: 1, dm: 1, copy: 1, share: 1, social: 1, profile: 1, link: 1, cpc: 1, email: 1, qr: 1, referral: 1, other: 1 };
+  var CAMP_RE = /^(gaseongbicut_(bio|desc|pin|comment|share|community|ep\d{2,3})|ep\d{2,3}(_(shorts|reels|dm|desc|pin|comment|share)|_v\d{1,2}(_\d{1,2})?)?)$/;
+  var CONT_RE = /^[a-z0-9][a-z0-9_-]{0,39}$/;
   function allow(v, ok, fb) { if (!v) return null; return ok[v] ? v : fb; }
   function pattern(v, re, fb) { if (!v) return null; return re.test(v) ? v : fb; }
 
-  var src = clean(qs('utm_source'), 20);
-  if (src && src.indexOf('daangn') === 0) src = 'daangn';
-  else if (src && src.indexOf('tistory') === 0) src = 'tistory';
-  else if (src && (src.indexOf('blogger') === 0 || src.indexOf('blogspot') === 0)) src = 'blogspot';
-  else if (src && src.indexOf('naver') === 0) src = 'naver';
-  else if (src && src.indexOf('youtube') === 0) src = 'youtube';
-  else if (src && src.indexOf('threads') === 0) src = 'threads';
-  else if (src && src.indexOf('blog') === 0) src = 'blog';
-  else if (src && src.indexOf('widget') === 0) src = 'widget';
-  var hasSrc = !!(qs('utm_source') || '').length;
-  if (!src || !SRC_OK[src]) src = hasSrc ? 'other' : (refHost() ? 'other' : 'none');
+  function inferSourceFromHost(h) {
+    if (!h) return null;
+    h = String(h).toLowerCase();
+    if (h === 'instagram.com' || h.endsWith('.instagram.com')) return 'instagram';
+    if (h === 'naver.com' || h.endsWith('.naver.com')) return 'naver';
+    if (h === 'youtube.com' || h.endsWith('.youtube.com') || h === 'youtu.be') return 'youtube';
+    if (h === 'threads.net' || h === 'threads.com' || h.endsWith('.threads.net') || h.endsWith('.threads.com')) return 'threads';
+    if (h === 'x.com' || h === 'twitter.com' || h === 't.co') return 'x';
+    if (h === 'google.com' || h === 'google.co.kr' || h.indexOf('.google.') !== -1) return 'google';
+    if (h.endsWith('.blogspot.com')) return 'blogspot';
+    if (h.endsWith('.tistory.com')) return 'tistory';
+    return null;
+  }
+
+  function normalizeSource(rawUtm, rHost) {
+    var s = clean(rawUtm, 20);
+    if (s && s.indexOf('daangn') === 0) s = 'daangn';
+    else if (s && s.indexOf('tistory') === 0) s = 'tistory';
+    else if (s && (s.indexOf('blogger') === 0 || s.indexOf('blogspot') === 0)) s = 'blogspot';
+    else if (s && s.indexOf('naver') === 0) s = 'naver';
+    else if (s && s.indexOf('youtube') === 0) s = 'youtube';
+    else if (s && (s === 'ig' || s.indexOf('ig_') === 0 || s.indexOf('ig-') === 0 || s.indexOf('instagram') === 0)) s = 'instagram';
+    else if (s && s.indexOf('threads') === 0) s = 'threads';
+    else if (s && s.indexOf('blog') === 0) s = 'blog';
+    else if (s && s.indexOf('widget') === 0) s = 'widget';
+    if (s && SRC_OK[s]) return s;
+    var byHost = inferSourceFromHost(rHost);
+    if (byHost) return byHost;
+    if (rawUtm && String(rawUtm).length) return 'other';
+    return rHost ? 'other' : 'none';
+  }
+
+  var rawUtmSrc = qs('utm_source');
+  var rawUtmMed = qs('utm_medium');
+  var rHost = refHost();
+  var isInternalHop = clean(rawUtmSrc, 20) === 'lc' || clean(rawUtmMed, 20) === 'internal';
+  var savedFirst = null;
+  try {
+    var ftRaw = sessionStorage.getItem(FIRST_TOUCH_KEY);
+    if (ftRaw) savedFirst = JSON.parse(ftRaw);
+  } catch (e) {}
+
+  var curSrc = isInternalHop ? null : normalizeSource(rawUtmSrc, rHost);
+  if (!savedFirst && curSrc && curSrc !== 'none') {
+    savedFirst = {
+      src: curSrc,
+      utm_source: rawUtmSrc || curSrc,
+      utm_medium: rawUtmMed || (rHost ? 'referral' : null),
+      utm_campaign: qs('utm_campaign'),
+      utm_content: qs('utm_content'),
+      ref_host: rHost
+    };
+    try { sessionStorage.setItem(FIRST_TOUCH_KEY, JSON.stringify(savedFirst)); } catch (e) {}
+  }
+
+  var src = (isInternalHop && savedFirst && savedFirst.src)
+    ? savedFirst.src
+    : ((curSrc && curSrc !== 'none') ? curSrc : ((savedFirst && savedFirst.src) ? savedFirst.src : 'none'));
+  var effectiveUtmSrc = isInternalHop
+    ? ((savedFirst && savedFirst.utm_source) || src)
+    : (rawUtmSrc || (src !== 'none' ? src : null));
+  var effectiveUtmMed = isInternalHop
+    ? ((savedFirst && savedFirst.utm_medium) || rawUtmMed)
+    : rawUtmMed;
+  var effectiveUtmCamp = isInternalHop
+    ? ((savedFirst && savedFirst.utm_campaign) || qs('utm_campaign'))
+    : qs('utm_campaign');
+  var effectiveUtmCont = isInternalHop
+    ? ((savedFirst && savedFirst.utm_content) || qs('utm_content'))
+    : qs('utm_content');
+
   var base = {
     path: location.pathname,
-    ref_host: refHost(),
-    utm_source: GC ? src : qs('utm_source'),
-    utm_medium: GC ? allow(clean(qs('utm_medium'), 20), MED_OK, 'other') : qs('utm_medium'),
-    utm_campaign: GC ? pattern(clean(qs('utm_campaign'), 40), CAMP_RE, 'other') : qs('utm_campaign'),
-    utm_content: GC ? pattern(clean(qs('utm_content'), 40), CONT_RE, null) : qs('utm_content'),
+    ref_host: rHost || (savedFirst && savedFirst.ref_host) || null,
+    first_source: (savedFirst && savedFirst.src) || src,
+    utm_source: GC ? src : effectiveUtmSrc,
+    utm_medium: GC ? allow(clean(effectiveUtmMed, 20), MED_OK, 'other') : effectiveUtmMed,
+    utm_campaign: GC ? pattern(clean(effectiveUtmCamp, 40), CAMP_RE, 'other') : effectiveUtmCamp,
+    utm_content: GC ? pattern(clean(effectiveUtmCont, 40), CONT_RE, null) : effectiveUtmCont,
     device: device(),
     session_id: sid()
   };
@@ -121,6 +183,7 @@
     if (/\/life-calculator\/tools\/demolition\/?$/.test(path)) return 'lc-demolition';
     if (/\/life-calculator\/tools\/water-rental\/?$/.test(path)) return 'lc-water-rental';
     if (/\/life-calculator\/gaseongbicut\/?$/.test(path)) return 'lc-gaseongbicut';
+    if (/\/life-calculator\/packs\/?$/.test(path)) return 'lc-packs';
     // 2026-12-11: 명시 매핑이 없던 계산기(ko 49장·tools 19장)도 카운터 슬러그가 생기게 일반 규칙을 둔다.
     //   tools/<slug>/ → lc-<slug>   ·   ko/<slug>/ → ko-<slug>   ·   en/<slug>/ → en-<slug>
     //   cpa_report 는 work/cpa-tracking/landings.json 의 slug 로 읽으므로, 새 페이지를 계측에 넣을 때는 그 목록에도 넣는다.
@@ -140,7 +203,7 @@
       var im = new Image(1, 1); im.src = url;
     } catch (e) {}
   }
-  var EVKEY = { pageview: 'pv', calc_done: 'cd', scroll: 'c', dwell: 'dw', cta_view: 'ctav', cta_click: 'cta', phone_click: 'tel', form_submit: 'sub' };
+  var EVKEY = { pageview: 'pv', calc_done: 'cd', scroll: 'c', dwell: 'dw', cta_view: 'ctav', cta_click: 'cta', internal_nav: 'inav', phone_click: 'tel', form_submit: 'sub' };
   function counter(ev, target) {
     var slug = pageSlug(), k0 = EVKEY[ev];
     if (!slug || !k0) return;
@@ -251,23 +314,43 @@
   }
   w.__lcCtaTarget = ctaTarget;
 
+  function isInternalLink(el, u) {
+    var rel = (el.getAttribute('rel') || '').toLowerCase();
+    if (/sponsored/.test(rel)) return false;
+    var ctaAttr = String(el.getAttribute('data-cta') || '');
+    if (ctaAttr.indexOf('internal_') === 0 || el.hasAttribute('data-internal-nav')) return true;
+    var isBridgePath = /^\/(joolife-go\/)?go\//.test(u.pathname || '');
+    return u.hostname === location.hostname && !isBridgePath;
+  }
+
   d.addEventListener('click', function (e) {
     try {
       var t = e.target;
       var tel = t && t.closest ? t.closest('a[href^="tel:"]') : null;
       if (tel) { send('phone_click', String(tel.getAttribute('href')).slice(0, 40)); return; }
 
-      var el = t && t.closest ? t.closest('a,button,[data-share],[data-cta]') : null;
+      var el = t && t.closest ? t.closest('a,button,[data-share],[data-cta],[data-track],[data-internal-nav]') : null;
       if (!el) return;
       if (el.matches('[data-share],.share,[class*="share"] button,button[class*="share"],[aria-label*="공유"]')) {
         send('share', el.getAttribute('data-share') || (el.textContent || '').trim().slice(0, 40)); return;
       }
+      var dataTrack = el.getAttribute('data-track');
       var href = el.getAttribute('href') || el.getAttribute('data-cta');
-      if (!href && !el.hasAttribute('data-cta')) return;
+      if (!href && !el.hasAttribute('data-cta') && !dataTrack && !el.hasAttribute('data-internal-nav')) return;
       var u; try { u = new URL(href || '', location.href); } catch (x) { return; }
       var rel = (el.getAttribute('rel') || '').toLowerCase();
-      if (/sponsored/.test(rel) || el.hasAttribute('data-cta')) send('cta_click', ctaTarget(el, u));
-      else if (/^https?:$/.test(u.protocol) && u.hostname !== location.hostname) send('outbound', u.hostname);
+      var internal = isInternalLink(el, u);
+      if (internal && (el.hasAttribute('data-cta') || dataTrack || el.hasAttribute('data-internal-nav'))) {
+        var inavId = dataTrack || el.getAttribute('data-internal-nav') || el.getAttribute('data-cta') || '';
+        send('internal_nav', (inavId ? inavId + '@' : '') + u.pathname);
+        return;
+      }
+      if (/sponsored/.test(rel) || el.hasAttribute('data-cta') || dataTrack) {
+        var target = dataTrack ? (dataTrack + '@' + u.hostname + u.pathname) : ctaTarget(el, u);
+        send('cta_click', target);
+      } else if (/^https?:$/.test(u.protocol) && u.hostname !== location.hostname) {
+        send('outbound', u.hostname);
+      }
     } catch (x) {}
   }, true);
 
@@ -299,7 +382,14 @@
           }
         }
       }, { threshold: 0.25 });
-      d.querySelectorAll('.cta-go,[data-cta],[data-cpa-bridge]').forEach(function (el) { obs.observe(el); });
+      d.querySelectorAll('.cta-go,[data-cta],[data-cpa-bridge],[data-track]').forEach(function (el) {
+        var href = el.getAttribute('href') || '';
+        try {
+          var u = new URL(href || location.href, location.href);
+          if (isInternalLink(el, u)) return;
+        } catch (x) {}
+        obs.observe(el);
+      });
     }
   } catch (e) {}
 

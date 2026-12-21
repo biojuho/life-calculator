@@ -1,9 +1,18 @@
 {
-  "updated_at_kst": "2026-12-09T12:22:00+09:00",
-  "stale_after_hours": 48,
+  "updated_at_kst": "2026-12-21T20:10:00+09:00",
+  "stale_after_hours": 168,
   "global_kill": false,
-  "disabled_verticals": ["debt-relief"],
-  "disabled_offers": ["albarich_seonyul_394"],
-  "pending_confirm_note": "알바리치 394(서앤율) 3.(5) 외부계산기 서면 확인 완료 전까지 HOLD 격리 유지",
+  "disabled_verticals": ["debt-relief", "taea-insurance", "car-lease"],
+  "disabled_offers": ["albarich_seonyul_394", "albarich_taea_471", "albarich_carchelin_412"],
+  "verified_offers": {
+    "dbsense_internet_l7no": {
+      "campaign": "인터넷 비교원",
+      "payout_krw": 22000,
+      "checked_at_kst": "2026-12-21T20:08:00+09:00",
+      "status": "ACTIVE",
+      "blocked_media": ["daangn", "fb_lead_form", "kakao_bizform"]
+    }
+  },
+  "pending_confirm_note": "알바리치 394(서앤율)·471(태아보험)·412(카슐랭) 준법 보류 유지. 디비센스 인터넷 비교원(l7no) 22,000원 2026-12-21 실측 재확인 완료.",
   "rollback_command": "git revert --no-edit HEAD && git push origin HEAD:main"
 }

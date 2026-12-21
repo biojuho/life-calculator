@@ -271,7 +271,7 @@ document.querySelector('.hamb')?.addEventListener('click', (e)=>{
 import { internetSwitch } from '../../js/calc.mjs';
 import { $, num, won, tableRows, bindWonInputs } from '../../js/ui.js';
 import { CTA, isCtaLive, SHARE_PAGE_URL } from '../../js/cta-config.js';
-import { buildInternetCtaHtml, buildDiagnosisHtml, bindCtaHero, bindShareActions, shareCardPayload } from '../../js/cta-internet.js';
+import { buildInternetCtaHtml, buildDiagnosisHtml, bindCtaHero, bindCalendarDownload, bindShareActions, shareCardPayload } from '../../js/cta-internet.js';
 import { diagnoseInternet, threeOptions, buildShareUrl, parseShareSearch } from '../../js/internet-diagnosis.mjs';
 bindWonInputs();
 
@@ -350,8 +350,9 @@ function renderDiagAndCta(r, inputs){
   const c=CTA.internet, box=$('#cta');
   if(!c){ box.hidden=true; return; }
   box.hidden=false;
-  box.innerHTML=buildInternetCtaHtml({ cta:c, live:isCtaLive(c), diagnosis, won });
+  box.innerHTML=buildInternetCtaHtml({ cta:c, live:isCtaLive(c), diagnosis, won, remainingMonths:r.remainingMonths });
   bindCtaHero(box);
+  bindCalendarDownload(box);
   if(diagnosis.headline){
     document.title=diagnosis.headline+' — 생활계산서 인터넷 요금 비교';
   }

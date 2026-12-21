@@ -1,4 +1,5 @@
-import { resolveEpisodeFromQuery, isGaseongbicutEntry, buildHubUrlWithUtm } from './gaseongbicut.mjs';
+import { EPISODES, resolveEpisodeFromQuery, isGaseongbicutEntry } from './gaseongbicut-hub.mjs';
+import { buildHubUrlWithUtm } from './gaseongbicut.mjs';
 
 function initHomeBanner() {
   const banner = document.getElementById('gc-home-banner');
@@ -28,11 +29,12 @@ function initHomeBanner() {
   }
 
   if (isEntry) {
+    const totalCount = EPISODES.length;
     banner.classList.add('is-matched');
     if (badge) badge.textContent = '가성비컷 유튜브 프로필 방문';
     if (title) title.textContent = '영상 속 구매 전 3단계 체크표, 여기서 한 번에 확인하세요';
-    if (sub) sub.textContent = 'EP04 서랍 칸막이부터 EP05 케이블 홀더까지 7편 전체 실측 기준과 상품 확인 링크를 모았습니다.';
-    cta.textContent = '7편 3단계 체크표 열기 →';
+    if (sub) sub.textContent = `EP36부터 EP05까지 ${totalCount}편 전체 실측 기준과 상품 확인 링크를 모았습니다.`;
+    cta.textContent = `${totalCount}편 3단계 체크표 열기 →`;
   }
 }
 

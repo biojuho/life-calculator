@@ -49,7 +49,8 @@
     var ks = opts.killSwitch || root.__lcKillSwitch || null;
     if (ks && ks.global_kill === true) return null;
     if (ks && Array.isArray(ks.disabled_verticals) && ks.disabled_verticals.indexOf(vertical) !== -1) return null;
-    if (opts.rejectStale && isKillSwitchStale(ks, opts.nowMs)) return null;
+    var enforceStale = opts.rejectStale !== undefined ? opts.rejectStale : Boolean(ks && ks.updated_at_kst);
+    if (enforceStale && isKillSwitchStale(ks, opts.nowMs)) return null;
 
     var disabledOffers = (ks && Array.isArray(ks.disabled_offers)) ? ks.disabled_offers : [];
     var mediaKind = opts.mediaKind || null;

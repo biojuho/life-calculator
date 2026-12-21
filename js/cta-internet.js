@@ -81,17 +81,36 @@ export function buildDiagnosisHtml({ diagnosis, options, term, won, shareUrl } =
 }
 
 export function buildInternetCtaHtml({
-  cta, live, diagnosis, won,
+  cta, live, diagnosis, won, remainingMonths,
 } = {}) {
   if (!cta) return '';
   const eyebrow = cta.eyebrow || (`광고 · 제휴 링크${cta.partner ? ' · ' + cta.partner : ''}`);
-  const warn = diagnosis && diagnosis.warnLoss;
-  const label = warn ? (cta.weakLabel || '만료 달력만 받아 두기') : (cta.label || '상담 받고 절약액 확인하기');
+  const warn = Boolean(diagnosis && diagnosis.warnLoss);
+  const noSavings = Boolean(diagnosis && typeof diagnosis.savings === 'number' && diagnosis.savings <= 0);
+  const blockAffiliate = warn || noSavings;
+
+  // 단일 의도 분기: 지금 변경 시 손해(위약금 초과 또는 절감액 <= 0)라면 제휴 상담 URL을 완전히 숨기고
+  // 실제 만료 알림 달력(.ics) 다운로드 + 약정 만료일 계산기만 제공한다.
+  if (blockAffiliate) {
+    const label = cta.weakLabel || '만료 달력만 받아 두기';
+    const hint = (diagnosis && diagnosis.ctaHint) || '지금은 위약금 때문에 손해볼 수 있어요';
+    const remMonths = Math.max(0, Number(remainingMonths) || 0);
+    return `<p class="aff-label">약정 만료 알림 · 비제휴 무료 안내</p>
+<p class="cta-headline">지금 갈아타면 위약금으로 손해일 수 있습니다</p>
+<div class="cta-legal">
+  <p class="fine">약정이 끝나는 시점(만료 60일 전)에 다시 비교하면 위약금 없이 혜택을 확인할 수 있습니다.</p>
+  <p class="fine">이 결과에서는 제휴 상담 신청 버튼을 노출하지 않습니다.</p>
+</div>
+<button type="button" class="btn cta-go is-weak" data-calendar-download="1" data-remaining-months="${esc(String(remMonths))}">${esc(label)} (.ics 저장)</button>
+<p style="margin-top:8px;text-align:center"><a class="btn sec" href="../internet-contract/" data-internal-nav="internet_loss_to_contract">약정 만료일 정확히 계산하기 →</a></p>
+<p class="cta-consult-only">${esc(hint)}</p>`;
+  }
+
+  const label = cta.label || '상담 받고 절약액 확인하기';
   const hint = (diagnosis && diagnosis.ctaHint) || cta.consultOnly || '상담만 요청, 가입은 나중에';
-  const weakClass = warn ? ' is-weak' : '';
   const btn = live
-    ? `<a class="btn cta-go${weakClass}" href="${esc(cta.url)}" target="_blank" rel="sponsored nofollow noopener"${cta.campaignId ? ` data-campaign="${esc(cta.campaignId)}"` : ''}>${esc(label)}</a>`
-    : `<span class="btn cta-go${weakClass}" aria-disabled="true">준비 중</span>`;
+    ? `<a class="btn cta-go" href="${esc(cta.url)}" target="_blank" rel="sponsored nofollow noopener"${cta.campaignId ? ` data-campaign="${esc(cta.campaignId)}"` : ''}>${esc(label)}</a>`
+    : `<span class="btn cta-go" aria-disabled="true">준비 중</span>`;
   const caption = cta.heroCaption || '이미지는 AI로 만든 예시입니다';
 
   return `<p class="aff-label">${esc(eyebrow)}</p>
@@ -125,6 +144,45 @@ export function buildInternetCtaHtml({
 </div>
 ${btn}
 <p class="cta-consult-only">${esc(hint)}</p>`;
+}
+
+export function buildExpiryIcs(remainingMonths = 0, nowDate = new Date()) {
+  const rem = Math.max(0, Math.round(Number(remainingMonths) || 0));
+  const target = new Date(nowDate.getTime());
+  target.setMonth(target.getMonth() + Math.max(0, rem - 2));
+  const pad = (n) => String(n).padStart(2, '0');
+  const ymd = `${target.getFullYear()}${pad(target.getMonth() + 1)}${pad(target.getDate())}`;
+  const next = new Date(target.getTime() + 86400 * 1000);
+  const ymdEnd = `${next.getFullYear()}${pad(next.getMonth() + 1)}${pad(next.getDate())}`;
+  return [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//LifeCalculator//InternetContractReminder//KO',
+    'BEGIN:VEVENT',
+    `DTSTART;VALUE=DATE:${ymd}`,
+    `DTEND;VALUE=DATE:${ymdEnd}`,
+    'SUMMARY:인터넷 약정 만료 60일 전 요금 재비교',
+    'DESCRIPTION:생활계산서에서 위약금 없는 재약정·변경 조건을 다시 확인하세요.',
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ].join('\r\n');
+}
+
+export function bindCalendarDownload(root) {
+  if (!root || !root.querySelector) return;
+  const btn = root.querySelector('[data-calendar-download="1"]');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const rem = Number(btn.getAttribute('data-remaining-months')) || 0;
+    const ics = buildExpiryIcs(rem);
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'internet-contract-reminder.ics';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
 }
 
 export function bindCtaHero(root) {
