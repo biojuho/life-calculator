@@ -128,3 +128,20 @@ test('자동견적 데모 & 249,000원 ROI 계산기 로직: 기존 정상 견�
   const roiLow = calcQuoteRoi({ monthlyQuotes: 8, minsPerQuote: 15, hourlyWageWon: 20000, buildCostWon: 249000 });
   assert.equal(roiLow.disqualified, true);
 });
+
+test('P4-003: 견적 데모 하단 버튼은 크몽 #916000 1개이고 1클릭 = 1이벤트', () => {
+  const demoHtml = read('packs/quote-demo/index.html');
+  const outbound = [...demoHtml.matchAll(/<a class="qd-btn[^"]*" href="([^"]+)"[^>]*data-track="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+  assert.equal(outbound.length, 1);
+  const [, href, track, label] = outbound[0];
+  assert.equal(href, 'https://kmong.com/gig/916000');
+  assert.equal(label, '크몽에서 견적 계산기 제작 상품 보기 →');
+  assert.doesNotMatch(demoHtml, /openbot\.site|gig\/897878/);
+
+  const { clickResults } = simulateTrackClicks('/life-calculator/packs/quote-demo/', [
+    { id: 'kmong', attrs: { href, 'data-track': track, rel: 'noopener noreferrer' } },
+  ]);
+  assert.equal(clickResults.kmong.length, 1);
+  assert.equal(clickResults.kmong[0].event, 'cta_click');
+  assert.match(clickResults.kmong[0].target, /quote_demo_kmong_click@kmong\.com\/gig\/916000/);
+});
