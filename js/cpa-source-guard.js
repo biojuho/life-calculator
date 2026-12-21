@@ -16,6 +16,12 @@
   var SEARCH_SOURCES = ['naver', 'google', 'daum', 'bing', 'search', 'seo', 'organic', 'blog', 'tistory', 'blogspot'];
   var SEARCH_HOSTS = ['search.naver.com', 'm.search.naver.com', 'blog.naver.com', 'm.blog.naver.com', 'naver.com', 'google.com', 'google.co.kr', 'search.daum.net', 'daum.net', 'bing.com', 'joopark-lab.blogspot.com', 'studyofficer.tistory.com'];
   var STORAGE_KEY = 'lc_first_origin_v1';
+  // 정책 JSON(cpa-kill-switch.json)이 유효하고 verified_offers.status가 ACTIVE일 때만 노출하는 오퍼.
+  // 확인 전·불러오기 실패·만료·미등록이면 숨긴다(fail-closed).
+  var POLICY_REQUIRED_OFFERS = ['dbsense_internet_l7no'];
+  var DEFAULT_STALE_HOURS = 48;
+  var POLICY_TIMEOUT_MS = 5000;
+  var policyState = 'pending'; // pending → ok | failed
 
   function hostMatches(host, list) {
     var h = String(host || '').toLowerCase();
@@ -37,6 +43,45 @@
       }
     }
     return null;
+  }
+
+  function isPolicyStale(policy, nowMs) {
+    var updated = Date.parse((policy && policy.updated_at_kst) || '');
+    if (isNaN(updated)) return true;
+    var maxHours = Number(policy.stale_after_hours) || DEFAULT_STALE_HOURS;
+    return ((nowMs === undefined ? Date.now() : nowMs) - updated) > maxHours * 3600 * 1000;
+  }
+
+  /* 정책상 노출하면 안 되는 이유. 노출해도 되면 null */
+  function offerPolicyBlock(offerId, options) {
+    if (POLICY_REQUIRED_OFFERS.indexOf(offerId) === -1) return null;
+    var opts = options || {};
+    var policy = opts.killSwitch || root.__lcKillSwitch || null;
+    if (!policy) return (opts.policyState || policyState) === 'failed' ? 'policy_unavailable' : 'policy_pending';
+    if (policy.global_kill === true) return 'policy_global_kill';
+    if (Array.isArray(policy.disabled_offers) && policy.disabled_offers.indexOf(offerId) !== -1) return 'policy_offer_disabled';
+    if (isPolicyStale(policy, opts.nowMs)) return 'policy_stale';
+    var offer = policy.verified_offers && policy.verified_offers[offerId];
+    if (!offer) return 'policy_offer_unverified';
+    return offer.status === 'ACTIVE' ? null : 'policy_offer_inactive';
+  }
+
+  function policyOfferIdOf(el) {
+    var attrs = ['data-offer-id', 'data-campaign', 'data-cta'];
+    for (var i = 0; i < attrs.length; i++) {
+      var id = el.getAttribute(attrs[i]);
+      if (id && POLICY_REQUIRED_OFFERS.indexOf(id) !== -1) return id;
+    }
+    return null;
+  }
+
+  /* 정책 때문에 숨긴 요소만 되돌린다. 유입원·컴플라이언스 차단은 건드리지 않는다. */
+  function restorePolicyElement(el) {
+    if (String(el.getAttribute('data-guard-blocked') || '').indexOf('policy_') !== 0) return;
+    var href = el.getAttribute('data-blocked-href');
+    if (href) el.setAttribute('href', href);
+    ['hidden', 'data-guard-blocked', 'data-blocked-href', 'aria-disabled', 'tabindex'].forEach(function (name) { el.removeAttribute(name); });
+    el.style.display = '';
   }
 
   function classifyCurrentRequest(search, referrer) {
@@ -155,6 +200,23 @@
       hiddenCount++;
     }
 
+    // 1-1) 정책 확인이 필요한 오퍼: 만료·중지·확인 실패 시 숨기고, 유효하면 되돌림
+    var managed = doc.querySelectorAll(POLICY_REQUIRED_OFFERS.map(function (id) {
+      return '[data-offer-id="' + id + '"], [data-campaign="' + id + '"], [data-cta="' + id + '"]';
+    }).join(', '));
+    for (var p = 0; p < managed.length; p++) {
+      var offerId = policyOfferIdOf(managed[p]);
+      if (!offerId) continue;
+      var policyReason = offerPolicyBlock(offerId, opts);
+      if (!policyReason) {
+        restorePolicyElement(managed[p]);
+        continue;
+      }
+      var prior = managed[p].getAttribute('data-guard-blocked');
+      if (!prior || prior.indexOf('policy_') === 0) neuterCtaElement(managed[p], policyReason);
+      hiddenCount++;
+    }
+
     // 2) Emergency Global / Vertical / Offer Kill-Switch
     if (killSwitch && killSwitch.global_kill === true) {
       var allCtas = doc.querySelectorAll('.cta-box, .cta, .sticky-cta, .js-tracked-cta, [data-cpa-bridge="1"], [data-cpa-route]');
@@ -218,6 +280,8 @@
       detectBlockedOrigin: detectBlockedOrigin,
       classifyCurrentRequest: classifyCurrentRequest,
       resolveFirstTouchOrigin: resolveFirstTouchOrigin,
+      isPolicyStale: isPolicyStale,
+      offerPolicyBlock: offerPolicyBlock,
       applyGuard: applyGuard
     };
   }
@@ -225,6 +289,7 @@
     detectBlockedOrigin: detectBlockedOrigin,
     classifyCurrentRequest: classifyCurrentRequest,
     resolveFirstTouchOrigin: resolveFirstTouchOrigin,
+    offerPolicyBlock: offerPolicyBlock,
     applyGuard: applyGuard
   };
 
@@ -234,19 +299,34 @@
     else run();
     window.addEventListener('load', run);
     document.addEventListener('click', function (ev) {
-      var a = ev.target && ev.target.closest ? ev.target.closest('[data-guard-blocked]') : null;
-      if (a) ev.preventDefault();
+      if (!ev.target || !ev.target.closest) return;
+      // 탭을 오래 열어 둔 사이 정책이 만료됐으면 누르는 순간에도 막는다.
+      var link = ev.target.closest('a[href]');
+      if (link && policyOfferIdOf(link) && offerPolicyBlock(policyOfferIdOf(link))) {
+        ev.preventDefault();
+        applyGuard(document, window.location);
+        return;
+      }
+      if (ev.target.closest('[data-guard-blocked]')) ev.preventDefault();
     }, true);
+    var settlePolicy = function (policy) {
+      policyState = policy ? 'ok' : 'failed';
+      if (policy) root.__lcKillSwitch = policy;
+      applyGuard(document, window.location);
+      window.dispatchEvent(new Event('lc:policy'));
+    };
     if (typeof fetch === 'function') {
-      fetch('/life-calculator/js/cpa-kill-switch.json?t=' + Date.now(), { cache: 'no-store' })
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, POLICY_TIMEOUT_MS);
+      fetch('/life-calculator/js/cpa-kill-switch.json?t=' + Date.now(), { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
         .then(function (res) { return res.ok ? res.json() : null; })
-        .then(function (ks) {
-          if (ks && (ks.global_kill === true || (ks.disabled_verticals && ks.disabled_verticals.length) || (ks.disabled_offers && ks.disabled_offers.length))) {
-            root.__lcKillSwitch = ks;
-            applyGuard(document, window.location, { killSwitch: ks });
-          }
-        })
-        .catch(function () {});
+        .catch(function () { return null; })
+        .then(function (policy) {
+          clearTimeout(timer);
+          settlePolicy(policy && typeof policy === 'object' ? policy : null);
+        });
+    } else {
+      settlePolicy(null);
     }
     if (typeof MutationObserver !== 'undefined') {
       var obs = new MutationObserver(function () { applyGuard(document, window.location); });

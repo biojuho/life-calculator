@@ -81,7 +81,7 @@ export function buildDiagnosisHtml({ diagnosis, options, term, won, shareUrl } =
 }
 
 export function buildInternetCtaHtml({
-  cta, live, diagnosis, won, remainingMonths,
+  cta, live, diagnosis, won, remainingMonths, policyBlock,
 } = {}) {
   if (!cta) return '';
   const eyebrow = cta.eyebrow || (`광고 · 제휴 링크${cta.partner ? ' · ' + cta.partner : ''}`);
@@ -104,6 +104,13 @@ export function buildInternetCtaHtml({
 <button type="button" class="btn cta-go is-weak" data-calendar-download="1" data-remaining-months="${esc(String(remMonths))}">${esc(label)} (.ics 저장)</button>
 <p style="margin-top:8px;text-align:center"><a class="btn sec" href="../internet-contract/" data-internal-nav="internet_loss_to_contract">약정 만료일 정확히 계산하기 →</a></p>
 <p class="cta-consult-only">${esc(hint)}</p>`;
+  }
+
+  // 제휴 조건이 만료·중지됐거나 확인되지 않으면 광고 문구와 버튼을 모두 빼고 비제휴 안내만 남긴다.
+  if (policyBlock) {
+    return `<p class="aff-label">약정 확인 · 비제휴 무료 안내</p>
+<p class="cta-headline">갈아타기 전에 약정 만료일부터 확인해 보세요</p>
+<p style="margin-top:8px;text-align:center"><a class="btn sec" href="../internet-contract/" data-internal-nav="internet_policy_to_contract">약정 만료일 정확히 계산하기 →</a></p>`;
   }
 
   const label = cta.label || '상담 받고 절약액 확인하기';

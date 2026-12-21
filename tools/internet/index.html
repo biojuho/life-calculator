@@ -319,6 +319,7 @@ function readInputs(){
 $('#note').textContent='비교 기간은 새 약정 기간입니다. 지금 요금은 그 기간 동안 그대로 낸다고 가정했고, 약정 만료 후 요금 변동, 결합 할인 해지로 늘어나는 휴대폰 요금, 위약금의 일할 계산은 넣지 않았습니다. 실제 금액은 계약서와 통신사 안내가 우선합니다.';
 $('#source').textContent='요금 수치: 내장하지 않음. 모든 금액은 이용자가 입력하며, 기본값은 예시값입니다.';
 
+let lastThumb='', renderCta=()=>{};
 function renderDiagAndCta(r, inputs){
   const opts=threeOptions({
     currentMonthly:inputs.currentMonthly, newMonthly:inputs.newMonthly, term:r.term,
@@ -340,6 +341,7 @@ function renderDiagAndCta(r, inputs){
   bindShareActions(diagBox, {
     payload, shareUrl,
     onThumb:(dataUrl)=>{
+      lastThumb=dataUrl;
       const thumb=$('.cta-thumb');
       if(!thumb) return;
       thumb.src=dataUrl;
@@ -349,10 +351,19 @@ function renderDiagAndCta(r, inputs){
 
   const c=CTA.internet, box=$('#cta');
   if(!c){ box.hidden=true; return; }
+  lastThumb='';
+  renderCta=()=>{
+    // 만료·중지 판정은 cpa-source-guard.js가 한다. 가드가 없으면 확인 실패로 보고 광고를 숨긴다.
+    const guard=window.__lcCpaGuard;
+    const policyBlock=guard && guard.offerPolicyBlock ? guard.offerPolicyBlock(c.campaignId) : 'policy_unavailable';
+    box.innerHTML=buildInternetCtaHtml({ cta:c, live:isCtaLive(c), diagnosis, won, remainingMonths:r.remainingMonths, policyBlock });
+    bindCtaHero(box);
+    bindCalendarDownload(box);
+    const thumb=box.querySelector('.cta-thumb');
+    if(thumb && lastThumb){ thumb.src=lastThumb; thumb.hidden=false; }
+  };
   box.hidden=false;
-  box.innerHTML=buildInternetCtaHtml({ cta:c, live:isCtaLive(c), diagnosis, won, remainingMonths:r.remainingMonths });
-  bindCtaHero(box);
-  bindCalendarDownload(box);
+  renderCta();
   if(diagnosis.headline){
     document.title=diagnosis.headline+' — 생활계산서 인터넷 요금 비교';
   }
@@ -386,6 +397,7 @@ function run(e){ e?.preventDefault();
    tableRows(['항목','금액'],rows);
   renderDiagAndCta(r, inputs);
 }
+window.addEventListener('lc:policy',()=>renderCta());
 applyShareQuery();
 $('#f').addEventListener('submit',run);
 run({preventDefault(){}});
