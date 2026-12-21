@@ -1,4 +1,4 @@
-/* B2B 자동견적 데모 & 249,000원 도입 ROI 회수기간 계산 모듈 (V3.1 · 2026-12-22) */
+/* B2B 자동견적 데모 & 도입비 회수기간 계산 모듈 (2026-12-22) */
 
 export const SAMPLE_PRICE_TABLE = {
   basePerPyeongWon: 16000,
@@ -8,9 +8,9 @@ export const SAMPLE_PRICE_TABLE = {
 };
 
 export const REFERENCE_QUOTES_3 = [
-  { id: 'REF-01', label: '기존 정상 견적 1 (18평 · 기본 · 추가없음)', input: { areaPyeong: 18, tier: 'basic', extra: 'none' }, expectedWon: 288000 },
-  { id: 'REF-02', label: '기존 정상 견적 2 (24평 · 기본 · 추가없음)', input: { areaPyeong: 24, tier: 'basic', extra: 'none' }, expectedWon: 384000 },
-  { id: 'REF-03', label: '기존 정상 견적 3 (32평 · 심화 · 유리창추가)', input: { areaPyeong: 32, tier: 'deep', extra: 'window' }, expectedWon: 672000 },
+  { id: 'REF-01', label: '샘플 견적 1 (18평 · 기본 · 추가없음)', input: { areaPyeong: 18, tier: 'basic', extra: 'none' }, expectedWon: 288000 },
+  { id: 'REF-02', label: '샘플 견적 2 (24평 · 기본 · 추가없음)', input: { areaPyeong: 24, tier: 'basic', extra: 'none' }, expectedWon: 384000 },
+  { id: 'REF-03', label: '샘플 견적 3 (32평 · 심화 · 유리창추가)', input: { areaPyeong: 32, tier: 'deep', extra: 'window' }, expectedWon: 672000 },
 ];
 
 export function calcSampleQuote({ areaPyeong = 24, tier = 'basic', extra = 'none' } = {}) {
@@ -85,6 +85,6 @@ export function calcQuoteRoi({
     disqualified,
     recommendation: disqualified
       ? '월 견적 10건 미만은 엑셀 수작업 유지가 더 유리하므로 자동견적 구축을 권장하지 않습니다.'
-      : `현재 수작업 인건비 손실은 월 ${monthlyLaborLossWon.toLocaleString('ko-KR')}원이며, 일회 구축비 ${cost.toLocaleString('ko-KR')}원은 약 ${paybackDays}일(${paybackMonths}개월) 내 회수되는 구조입니다.`,
+      : `현재 수작업 인건비 손실은 월 ${monthlyLaborLossWon.toLocaleString('ko-KR')}원이며, PREMIUM ${cost.toLocaleString('ko-KR')}원(결제 수수료 제외) 기준 약 ${paybackDays}일(${paybackMonths}개월) 내 회수되는 구조입니다.`,
   };
 }

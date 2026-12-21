@@ -145,3 +145,25 @@ test('P4-003: 견적 데모 하단 버튼은 크몽 #916000 1개이고 1클릭 =
   assert.equal(clickResults.kmong[0].event, 'cta_click');
   assert.match(clickResults.kmong[0].target, /quote_demo_kmong_click@kmong\.com\/gig\/916000/);
 });
+
+test('P4-004: 데모 조건이 크몽 #916000 상품과 같고, 삭제한 조건 문구가 0건이다', () => {
+  const demoHtml = read('packs/quote-demo/index.html');
+  const roiJs = read('js/quote-roi.mjs');
+  const removed = [/독립\s*계약/, /50\s*\/\s*50/, /잔금/, /49,000원/, /유지관리/, /선시연/, /V3\.1/, /앵커/, /기존 정상 견적/, /VAT/, /3초/];
+  for (const re of removed) {
+    assert.doesNotMatch(demoHtml.replaceAll('249,000원', ''), re, `데모 페이지: ${re}`);
+    assert.doesNotMatch(roiJs.replaceAll('249,000원', ''), re, `quote-roi.mjs: ${re}`);
+  }
+  const tableOf = (h2) => demoHtml.slice(demoHtml.indexOf(`<h2>${h2}</h2>`)).split('</table>')[0];
+  const rows = [...tableOf('크몽 상품 안내').matchAll(/<tr><td>([^<]+)<\/td><td>([^<]+)<\/td><td><strong>([^<]+)<\/strong><\/td><\/tr>/g)].map((m) => m.slice(1));
+  assert.deepEqual(rows, [
+    ['STANDARD', '입력 3개, 계산식 1개 · 3일 · 수정 2회', '30,000원'],
+    ['DELUXE', '입력 8개, 조건·할인 분기, 문의 버튼 · 5일 · 수정 2회', '90,000원'],
+    ['PREMIUM', 'DELUXE + 결과·연락처 구글시트 저장, 새 문의 메일 알림 · 7일 · 수정 3회', '249,000원'],
+  ]);
+  assert.ok(demoHtml.includes('크몽 결제 수수료는 별도이며, 최종 금액은 크몽 결제 화면에서 확인하세요. 계산식 오류는 수정 횟수와 관계없이 무료로 고칩니다. 상담과 결제는 크몽 안에서 진행합니다.'));
+  assert.match(demoHtml, /월 견적 10건 미만/);
+  assert.match(demoHtml, /<h2>샘플 견적 3건 대조표<\/h2>/);
+  assert.match(demoHtml, /PREMIUM 249,000원\(결제 수수료 제외\) 기준/);
+  assert.match(calcQuoteRoi({}).recommendation, /PREMIUM 249,000원\(결제 수수료 제외\) 기준/);
+});
