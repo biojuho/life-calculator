@@ -26,18 +26,19 @@ test('가성비컷 허브: 최상단 1행 공정위 대가성 고지가 header�
   assert.ok(ftcIdx < headerIdx, '공정위 문구가 header보다 아래에 있음');
 });
 
-test('가성비컷 허브: 전 38편 순서(EP36 최상단)·EP30/EP43 제외·체크표·쿠팡 단축링크·고지가 무누락 일치한다', () => {
+test('가성비컷 허브: 전 39편 순서(EP36 최상단)·EP30 제외·체크표·쿠팡 단축링크·고지가 무누락 일치한다', () => {
   const html = read('gaseongbicut/index.html');
   const plain = decodeHtml(html);
   const pageJs = read('js/gaseongbicut-page.mjs');
 
   assert.match(pageJs, /from '\.\/gaseongbicut-hub\.mjs'/);
-  assert.equal(EPISODES.length, 38);
+  assert.equal(EPISODES.length, 39);
   assert.equal(EPISODES[0].episodeId, 'EP36');
   const ids = EPISODES.map((e) => e.episodeId);
-  assert.equal(new Set(ids).size, 38, '중복 회차 존재');
+  assert.equal(new Set(ids).size, 39, '중복 회차 존재');
   assert.equal(ids.includes('EP30'), false, '보류 EP30 노출 금지');
-  assert.equal(ids.includes('EP43'), false, '제외 EP43 노출 금지');
+  assert.deepEqual(ids.slice(ids.indexOf('EP42'), ids.indexOf('EP42') + 3), ['EP42', 'EP43', 'EP44'], 'EP43 순서 오류');
+  assert.match(html, /<article class="gc-card" id="ep43"/);
   for (const required of ['EP36', 'EP40', 'EP39', 'EP38', 'EP37', 'EP41', 'EP42', 'EP44', 'EP45', 'EP13', 'EP04', 'EP05']) {
     assert.ok(ids.includes(required), `필수 회차 누락: ${required}`);
   }
@@ -71,10 +72,10 @@ test('가성비컷 허브: 전 38편 순서(EP36 최상단)·EP30/EP43 제외·�
     }
   }
 
-  assert.equal((html.match(/class="gc-price-notice"/g) || []).length, 38, '38편 모두 가격·재고 확인 고지 필요');
+  assert.equal((html.match(/class="gc-price-notice"/g) || []).length, 39, '39편 모두 가격·재고 확인 고지 필요');
 
   const coupangTags = html.match(/<a class="gc-btn-coupang"[^>]*>/g) || [];
-  assert.equal(coupangTags.length, 38);
+  assert.equal(coupangTags.length, 39);
   for (const tag of coupangTags) {
     assert.match(tag, /rel="sponsored nofollow noopener noreferrer"/);
     assert.match(tag, /target="_blank"/);

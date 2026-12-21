@@ -127,17 +127,17 @@ test('결함 3·4 수정: 최초 유입원(sessionStorage lc_first_utm) 보존 +
   assert.equal(step2.payloads[0].first_content, 's1_grant_jan');
 });
 
-test('결함 5 수정: 단일 원본 38편 JSON + gaseongbicut.mjs/hub/home 3자 동기화 및 7편·EP30 불일치 해소', () => {
+test('결함 5 수정: 단일 원본 39편 JSON + gaseongbicut.mjs/hub/home 3자 동기화 및 7편·EP30 불일치 해소', () => {
   const homeJs = read('js/gaseongbicut-home.mjs');
   const sharedJs = read('js/gaseongbicut.mjs');
   const jsonSource = JSON.parse(read('data/gaseongbicut-episodes.json'));
-  assert.equal(jsonSource.count, 38);
-  assert.equal(jsonSource.episodes.length, 38);
-  assert.equal(EPISODES.length, 38);
-  assert.equal(SHARED_EPISODES.length, 38);
+  assert.equal(jsonSource.count, 39);
+  assert.equal(jsonSource.episodes.length, 39);
+  assert.equal(EPISODES.length, 39);
+  assert.equal(SHARED_EPISODES.length, 39);
   assert.deepEqual(SHARED_EPISODES, EPISODES);
   assert.deepEqual(jsonSource.episodes, EPISODES);
-  assert.equal(SHARED_EPISODES.some((ep) => ep.episodeId === 'EP30' || ep.episodeId === 'EP43'), false);
+  assert.equal(SHARED_EPISODES.some((ep) => ep.episodeId === 'EP30'), false);
   assert.match(homeJs, /from '\.\/gaseongbicut-hub\.mjs'/);
   assert.match(sharedJs, /from '\.\/gaseongbicut-hub\.mjs'/);
   assert.doesNotMatch(homeJs, /7편/);
