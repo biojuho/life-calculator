@@ -56,12 +56,12 @@ export function calcQuoteRoi({
   monthlyQuotes = 60,
   minsPerQuote = 15,
   hourlyWageWon = 20000,
-  buildCostWon = 249000,
+  buildCostWon = 190000,
 } = {}) {
   const q = Math.max(0, Number(monthlyQuotes) || 0);
   const m = Math.max(0, Number(minsPerQuote) || 0);
   const w = Math.max(0, Number(hourlyWageWon) || 0);
-  const cost = Math.max(1, Number(buildCostWon) || 249000);
+  const cost = Math.max(1, Number(buildCostWon) || 190000);
 
   const monthlyHours = (q * m) / 60;
   const monthlyLaborLossWon = Math.round(monthlyHours * w);

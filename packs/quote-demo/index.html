@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>B2B 업종별 자동견적 계산기 데모 &amp; 도입비 회수기간 계산기</title>
-  <meta name="description" content="시공·청소·용역 업체 단가표 기반 자동견적 계산기 작동 데모(샘플 견적 3건 대조·예외 1건 상담 분기)와 PREMIUM 249,000원(결제 수수료 제외) 기준 회수기간 계산기" />
+  <meta name="description" content="시공·청소·용역 업체 단가표 기반 자동견적 계산기 작동 데모(샘플 견적 3건 대조·예외 1건 상담 분기)와 PREMIUM 190,000원(결제 수수료 제외) 기준 회수기간 계산기" />
   <meta name="robots" content="noindex,follow" />
   <link rel="canonical" href="https://biojuho.github.io/life-calculator/packs/quote-demo/">
   <link rel="stylesheet" href="../../css/style.css" />
@@ -70,7 +70,7 @@
 
       <article class="qd-card">
         <h2>2. 도입비 회수기간 계산기</h2>
-        <p class="qd-note" style="margin:0 0 12px;">PREMIUM 249,000원(결제 수수료 제외) 기준</p>
+        <p class="qd-note" style="margin:0 0 12px;">PREMIUM 190,000원(결제 수수료 제외) 기준</p>
         <form id="roi-form">
           <div class="qd-field">
             <label for="roi-quotes">월 반복 견적 건수 (건)</label>
@@ -110,7 +110,7 @@
         <tbody>
           <tr><td>STANDARD</td><td>입력 3개, 계산식 1개 · 3일 · 수정 2회</td><td><strong>30,000원</strong></td></tr>
           <tr><td>DELUXE</td><td>입력 8개, 조건·할인 분기, 문의 버튼 · 5일 · 수정 2회</td><td><strong>90,000원</strong></td></tr>
-          <tr><td>PREMIUM</td><td>DELUXE + 결과·연락처 구글시트 저장, 새 문의 메일 알림 · 7일 · 수정 3회</td><td><strong>249,000원</strong></td></tr>
+          <tr><td>PREMIUM</td><td>DELUXE + 결과·연락처 구글시트 저장, 새 문의 메일 알림 · 7일 · 수정 3회</td><td><strong>190,000원</strong></td></tr>
         </tbody>
       </table>
       <p class="qd-note">크몽 결제 수수료는 별도이며, 최종 금액은 크몽 결제 화면에서 확인하세요. 계산식 오류는 수정 횟수와 관계없이 무료로 고칩니다. 상담과 결제는 크몽 안에서 진행합니다.</p>
@@ -147,7 +147,7 @@
       const monthlyQuotes = Number(document.getElementById('roi-quotes').value);
       const minsPerQuote = Number(document.getElementById('roi-mins').value);
       const hourlyWageWon = Number(document.getElementById('roi-wage').value);
-      const res = calcQuoteRoi({ monthlyQuotes, minsPerQuote, hourlyWageWon, buildCostWon: 249000 });
+      const res = calcQuoteRoi({ monthlyQuotes, minsPerQuote, hourlyWageWon, buildCostWon: 190000 });
       const box = document.getElementById('qd-roi-out');
       box.classList.toggle('is-warn', res.disqualified);
       box.innerHTML = res.disqualified

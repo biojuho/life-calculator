@@ -81,7 +81,7 @@ test('FUNNEL-02 교정: packs/index.html 연봉계산기 오연결 제거 → qu
   assert.match(packsHtml, /href="\.\/quote-demo\/" data-track="pack_free_click"/);
   assert.doesNotMatch(packsHtml, /href="\.\.\/tools\/salary\/"/, '연봉 계산기 오연결이 남아 있으면 안 됨');
   assert.match(demoHtml, /<script src="\/life-calculator\/js\/track\.js" defer><\/script>/);
-  assert.match(demoHtml, /249,000원/);
+  assert.match(demoHtml, /190,000원/);
 
   for (const forbidden of [/3초\s*자동견적/, /99,000원/, /50%\s*할인/]) {
     assert.doesNotMatch(packsHtml, forbidden, `packs/index.html 금지문구 위반: ${forbidden}`);
@@ -109,10 +109,10 @@ test('FUNNEL-02 계측 실동작: packs/ CTA 1회 클릭 = 정확히 1건 이벤
   assert.match(clickResults.littly[0].target, /pack_littly_click@litt\.ly\/joolife/);
 });
 
-test('자동견적 데모 & 249,000원 ROI 계산기 로직: 기존 정상 견적 3건 오차 0원 + 예외 분기 + 월10건 미만 비추천', () => {
+test('자동견적 데모 & 190,000원 ROI 계산기 로직: 샘플 견적 3건 오차 0원 + 예외 분기 + 월10건 미만 비추천', () => {
   const refs = verifyReferenceQuotes3();
   assert.equal(refs.length, 3);
-  assert.ok(refs.every((r) => r.matched && r.diffWon === 0), '기존 정상 견적 3건 모두 오차 0원 일치해야 함');
+  assert.ok(refs.every((r) => r.matched && r.diffWon === 0), '샘플 견적 3건 모두 오차 0원 일치해야 함');
 
   const excArea = calcSampleQuote({ areaPyeong: 80, tier: 'basic', extra: 'none' });
   assert.equal(excArea.status, 'manual_consult');
@@ -120,12 +120,12 @@ test('자동견적 데모 & 249,000원 ROI 계산기 로직: 기존 정상 견�
   const excHazard = calcSampleQuote({ areaPyeong: 24, tier: 'basic', extra: 'special_hazard' });
   assert.equal(excHazard.status, 'manual_consult');
 
-  const roi60 = calcQuoteRoi({ monthlyQuotes: 60, minsPerQuote: 15, hourlyWageWon: 20000, buildCostWon: 249000 });
+  const roi60 = calcQuoteRoi({ monthlyQuotes: 60, minsPerQuote: 15, hourlyWageWon: 20000, buildCostWon: 190000 });
   assert.equal(roi60.disqualified, false);
   assert.equal(roi60.monthlyLaborLossWon, 300000);
-  assert.equal(roi60.paybackDays, 25);
+  assert.equal(roi60.paybackDays, 19);
 
-  const roiLow = calcQuoteRoi({ monthlyQuotes: 8, minsPerQuote: 15, hourlyWageWon: 20000, buildCostWon: 249000 });
+  const roiLow = calcQuoteRoi({ monthlyQuotes: 8, minsPerQuote: 15, hourlyWageWon: 20000, buildCostWon: 190000 });
   assert.equal(roiLow.disqualified, true);
 });
 
@@ -151,19 +151,30 @@ test('P4-004: 데모 조건이 크몽 #916000 상품과 같고, 삭제한 조건
   const roiJs = read('js/quote-roi.mjs');
   const removed = [/독립\s*계약/, /50\s*\/\s*50/, /잔금/, /49,000원/, /유지관리/, /선시연/, /V3\.1/, /앵커/, /기존 정상 견적/, /VAT/, /3초/];
   for (const re of removed) {
-    assert.doesNotMatch(demoHtml.replaceAll('249,000원', ''), re, `데모 페이지: ${re}`);
-    assert.doesNotMatch(roiJs.replaceAll('249,000원', ''), re, `quote-roi.mjs: ${re}`);
+    assert.doesNotMatch(demoHtml, re, `데모 페이지: ${re}`);
+    assert.doesNotMatch(roiJs, re, `quote-roi.mjs: ${re}`);
   }
   const tableOf = (h2) => demoHtml.slice(demoHtml.indexOf(`<h2>${h2}</h2>`)).split('</table>')[0];
   const rows = [...tableOf('크몽 상품 안내').matchAll(/<tr><td>([^<]+)<\/td><td>([^<]+)<\/td><td><strong>([^<]+)<\/strong><\/td><\/tr>/g)].map((m) => m.slice(1));
   assert.deepEqual(rows, [
     ['STANDARD', '입력 3개, 계산식 1개 · 3일 · 수정 2회', '30,000원'],
     ['DELUXE', '입력 8개, 조건·할인 분기, 문의 버튼 · 5일 · 수정 2회', '90,000원'],
-    ['PREMIUM', 'DELUXE + 결과·연락처 구글시트 저장, 새 문의 메일 알림 · 7일 · 수정 3회', '249,000원'],
+    ['PREMIUM', 'DELUXE + 결과·연락처 구글시트 저장, 새 문의 메일 알림 · 7일 · 수정 3회', '190,000원'],
   ]);
   assert.ok(demoHtml.includes('크몽 결제 수수료는 별도이며, 최종 금액은 크몽 결제 화면에서 확인하세요. 계산식 오류는 수정 횟수와 관계없이 무료로 고칩니다. 상담과 결제는 크몽 안에서 진행합니다.'));
   assert.match(demoHtml, /월 견적 10건 미만/);
   assert.match(demoHtml, /<h2>샘플 견적 3건 대조표<\/h2>/);
-  assert.match(demoHtml, /PREMIUM 249,000원\(결제 수수료 제외\) 기준/);
-  assert.match(calcQuoteRoi({}).recommendation, /PREMIUM 249,000원\(결제 수수료 제외\) 기준/);
+  assert.match(demoHtml, /PREMIUM 190,000원\(결제 수수료 제외\) 기준/);
+  assert.match(calcQuoteRoi({}).recommendation, /PREMIUM 190,000원\(결제 수수료 제외\) 기준/);
+});
+
+test('P4-005: 실전 팩·데모·계산 모듈의 PREMIUM 기준은 190,000원이고 옛 금액·잔금 문구가 없다', () => {
+  const packsHtml = read('packs/index.html');
+  for (const [name, src] of [['packs', packsHtml], ['demo', read('packs/quote-demo/index.html')], ['roi', read('js/quote-roi.mjs')]]) {
+    assert.doesNotMatch(src, /249,?000|24\.9|잔금|기존 정상 견적|3초/, name);
+  }
+  assert.match(packsHtml, /<li>샘플 견적 3건 대조표<\/li>/);
+  assert.equal((packsHtml.match(/190,000원/g) || []).length, 2);
+  assert.match(packsHtml, /19만 원 ROI 회수기간 계산기/);
+  assert.equal(calcQuoteRoi({}).buildCostWon, 190000);
 });
