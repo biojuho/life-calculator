@@ -26,9 +26,10 @@
   var SUPABASE = 'https://oeoboplyxfnuiireeoiy.supabase.co/functions/v1/lc-track';
   var MIRROR = 'https://abacus.jasoncameron.dev/hit/joolife.io.kr/';
   var ENABLE_MIRROR = (location.hostname === 'joolife.io.kr' || location.hostname.endsWith('.joolife.io.kr') || location.hostname === 'biojuho.github.io' || location.hostname.endsWith('.biojuho.github.io'));
-  var SRC_OK = { naver: 1, daangn: 1, daangn_ads: 1, threads: 1, blogspot: 1, tistory: 1, x: 1, google: 1,
-                 kakao: 1, toss: 1, youtube: 1, instagram: 1, ig: 1, meta: 1, email: 1, direct: 1, widget: 1, blog: 1, share: 1, other: 1 };
-  var FIRST_TOUCH_KEY = 'lc_first_touch_v1';
+  var SRC_OK = { naver: 1, naver_blog: 1, naver_clip: 1, naver_cafe: 1, daangn: 1, daangn_ads: 1, threads: 1, blogspot: 1, tistory: 1, x: 1, google: 1,
+                 kakao: 1, toss: 1, youtube: 1, instagram: 1, meta: 1, email: 1, direct: 1, widget: 1, blog: 1, share: 1, other: 1 };
+  var FIRST_TOUCH_KEY = 'lc_first_utm';
+  var LEGACY_FIRST_TOUCH_KEY = 'lc_first_touch_v1';
   var SCROLLS = [50, 90], DWELLS = [15, 60, 180];
   var MAX = 40, sent = 0;
 
@@ -67,8 +68,8 @@
 
   // R15-P05 / R16-P02: 가성비컷 허브(/gaseongbicut) 경로에서만 utm 값을 승인 목록으로 좁힌다. 다른 페이지(salary·internet_contract 등)의 기존 캠페인 이름은 그대로 둔다.
   var GC = location.pathname.indexOf('/gaseongbicut') >= 0;
-  var MED_OK = { shorts: 1, short: 1, video: 1, reels: 1, reel: 1, ig_reel: 1, dm: 1, copy: 1, share: 1, social: 1, profile: 1, link: 1, cpc: 1, email: 1, qr: 1, referral: 1, other: 1 };
-  var CAMP_RE = /^(gaseongbicut_(bio|desc|pin|comment|share|community|ep\d{2,3})|ep\d{2,3}(_(shorts|reels|dm|desc|pin|comment|share)|_v\d{1,2}(_\d{1,2})?)?)$/;
+  var MED_OK = { shorts: 1, short: 1, video: 1, reels: 1, reel: 1, ig_reel: 1, reels_dm: 1, clip: 1, blog: 1, dm: 1, copy: 1, share: 1, social: 1, profile: 1, link: 1, cpc: 1, email: 1, qr: 1, referral: 1, other: 1 };
+  var CAMP_RE = /^(gaseongbicut_(bio|desc|pin|comment|share|community|ep\d{2,3})|ep\d{2,3}(_(shorts|reels|dm|desc|pin|comment|share)|_v\d{1,2}(_\d{1,2})?)?|(floor10k|seo_geo|reels|clip)_[a-z0-9_-]{1,30})$/;
   var CONT_RE = /^[a-z0-9][a-z0-9_-]{0,39}$/;
   function allow(v, ok, fb) { if (!v) return null; return ok[v] ? v : fb; }
   function pattern(v, re, fb) { if (!v) return null; return re.test(v) ? v : fb; }
@@ -92,9 +93,10 @@
     if (s && s.indexOf('daangn') === 0) s = 'daangn';
     else if (s && s.indexOf('tistory') === 0) s = 'tistory';
     else if (s && (s.indexOf('blogger') === 0 || s.indexOf('blogspot') === 0)) s = 'blogspot';
+    else if (s && (s === 'naver_blog' || s === 'naver_clip' || s === 'naver_cafe')) s = s;
     else if (s && s.indexOf('naver') === 0) s = 'naver';
     else if (s && s.indexOf('youtube') === 0) s = 'youtube';
-    else if (s && (s === 'ig' || s.indexOf('ig_') === 0 || s.indexOf('ig-') === 0 || s.indexOf('instagram') === 0)) s = 'instagram';
+    else if (s && (s === 'ig' || s.indexOf('ig_') === 0 || s.indexOf('ig-') === 0 || s.indexOf('insta') === 0)) s = 'instagram';
     else if (s && s.indexOf('threads') === 0) s = 'threads';
     else if (s && s.indexOf('blog') === 0) s = 'blog';
     else if (s && s.indexOf('widget') === 0) s = 'widget';
@@ -111,7 +113,7 @@
   var isInternalHop = clean(rawUtmSrc, 20) === 'lc' || clean(rawUtmMed, 20) === 'internal';
   var savedFirst = null;
   try {
-    var ftRaw = sessionStorage.getItem(FIRST_TOUCH_KEY);
+    var ftRaw = sessionStorage.getItem(FIRST_TOUCH_KEY) || sessionStorage.getItem(LEGACY_FIRST_TOUCH_KEY);
     if (ftRaw) savedFirst = JSON.parse(ftRaw);
   } catch (e) {}
 
@@ -125,7 +127,11 @@
       utm_content: qs('utm_content'),
       ref_host: rHost
     };
-    try { sessionStorage.setItem(FIRST_TOUCH_KEY, JSON.stringify(savedFirst)); } catch (e) {}
+    try {
+      var serializedFirst = JSON.stringify(savedFirst);
+      sessionStorage.setItem(FIRST_TOUCH_KEY, serializedFirst);
+      sessionStorage.setItem(LEGACY_FIRST_TOUCH_KEY, serializedFirst);
+    } catch (e) {}
   }
 
   var src = (isInternalHop && savedFirst && savedFirst.src)
@@ -148,6 +154,8 @@
     path: location.pathname,
     ref_host: rHost || (savedFirst && savedFirst.ref_host) || null,
     first_source: (savedFirst && savedFirst.src) || src,
+    first_campaign: (savedFirst && savedFirst.utm_campaign) || effectiveUtmCamp || null,
+    first_content: (savedFirst && savedFirst.utm_content) || effectiveUtmCont || null,
     utm_source: GC ? src : effectiveUtmSrc,
     utm_medium: GC ? allow(clean(effectiveUtmMed, 20), MED_OK, 'other') : effectiveUtmMed,
     utm_campaign: GC ? pattern(clean(effectiveUtmCamp, 40), CAMP_RE, 'other') : effectiveUtmCamp,
@@ -231,6 +239,16 @@
       if (target) p.target = String(target).slice(0, 200);
       post(JSON.stringify(p));
       counter(event, target);
+      if (typeof w.gtag === 'function') {
+        w.gtag('event', 'lc_' + event, {
+          page_path: p.path,
+          first_source: p.first_source,
+          utm_source: p.utm_source || '',
+          utm_campaign: p.utm_campaign || '',
+          utm_content: p.utm_content || '',
+          target: p.target || ''
+        });
+      }
     } catch (e) {}
   }
   w.__lcTrack = send;                       // 페이지 스크립트에서 직접 부를 수 있음(v1과 동일)

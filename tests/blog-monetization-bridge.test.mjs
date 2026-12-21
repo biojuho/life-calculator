@@ -53,7 +53,10 @@ test('track.js: 블로그·위젯 UTM 접두어 정규화 및 고단가 계산�
   assert.ok(h2.some((u) => u.endsWith('-lc-demolition-pv-blogspot')), `missing blogspot demolition hit: ${h2.join(',')}`);
 
   const h3 = runTrackWithUrl('/life-calculator/tools/water-rental/', '?utm_source=naver_blog');
-  assert.ok(h3.some((u) => u.endsWith('-lc-water-rental-pv-naver')), `missing naver water-rental hit: ${h3.join(',')}`);
+  assert.ok(h3.some((u) => u.endsWith('-lc-water-rental-pv-naver_blog')), `missing naver_blog water-rental hit: ${h3.join(',')}`);
+
+  const h3b = runTrackWithUrl('/life-calculator/tools/water-rental/', '?utm_source=naver_search');
+  assert.ok(h3b.some((u) => u.endsWith('-lc-water-rental-pv-naver')), `missing naver fallback water-rental hit: ${h3b.join(',')}`);
 
   const h4 = runTrackWithUrl('/life-calculator/gaseongbicut/', '?utm_source=widget');
   assert.ok(h4.some((u) => u.endsWith('-lc-gaseongbicut-pv-widget')), `missing widget gaseongbicut hit: ${h4.join(',')}`);

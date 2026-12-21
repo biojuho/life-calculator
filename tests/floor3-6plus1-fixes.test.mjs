@@ -1,12 +1,65 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
 import { buildInternetCtaHtml, buildExpiryIcs } from '../js/cta-internet.js';
 import { diagnoseInternet } from '../js/internet-diagnosis.mjs';
 import { CTA } from '../js/cta-config.js';
 import { EPISODES } from '../js/gaseongbicut-hub.mjs';
+import { EPISODES as SHARED_EPISODES } from '../js/gaseongbicut.mjs';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+
+function runTrackVm(pathname, search, { storage = new Map(), gtagCalls = null } = {}) {
+  const beacons = [];
+  const hits = [];
+  const trackSrc = read('js/track.js');
+  const win = {
+    location: { hostname: 'biojuho.github.io', pathname, search, href: `https://biojuho.github.io${pathname}${search}` },
+    crypto: { getRandomValues: (arr) => arr.fill(2) },
+    fetch: (url) => {
+      if (String(url).includes('abacus.jasoncameron.dev/hit/joolife.io.kr/')) hits.push(String(url));
+      return Promise.resolve();
+    },
+    addEventListener: () => {},
+  };
+  if (gtagCalls) win.gtag = (...args) => gtagCalls.push(args);
+  const doc = {
+    referrer: '',
+    visibilityState: 'visible',
+    addEventListener: () => {},
+    querySelectorAll: () => [],
+    body: null,
+  };
+  const sessionStorage = {
+    getItem: (k) => (storage.has(k) ? storage.get(k) : null),
+    setItem: (k, v) => { storage.set(k, String(v)); },
+  };
+  const ctx = vm.createContext({
+    window: win,
+    document: doc,
+    navigator: {
+      userAgent: 'Mozilla/5.0 (iPhone)',
+      sendBeacon: (_url, blob) => {
+        beacons.push(blob);
+        return true;
+      },
+    },
+    location: win.location,
+    sessionStorage,
+    Blob: class FakeBlob {
+      constructor(parts) { this.text = parts.join(''); }
+    },
+    URL,
+    URLSearchParams,
+    setTimeout: () => 0,
+    MutationObserver: undefined,
+  });
+  ctx.window.window = win;
+  vm.runInContext(trackSrc, ctx);
+  const payloads = beacons.map((b) => JSON.parse(b.text));
+  return { payloads, hits, storage };
+}
 
 test('결함 1 수정: packs/index.html에 track.js 로드 + track.js에 lc-packs 슬러그 및 data-track 계측 지원', () => {
   const packsHtml = read('packs/index.html');
@@ -24,20 +77,69 @@ test('결함 2 수정: 내부 계산기 이동은 internal_nav로 분리되고 �
   assert.match(trackJs, /internal_nav:\s*'inav'/);
 });
 
-test('결함 3·4 수정: 최초 유입원(sessionStorage) 보존으로 utm_source=lc 덮어쓰기 방지 + instagram/소재ID 보존', () => {
+test('결함 3·4 수정: 최초 유입원(sessionStorage lc_first_utm) 보존 + instagram/naver_blog/naver_clip/naver_cafe 및 /gaseongbicut 소재ID 보존', () => {
   const trackJs = read('js/track.js');
-  assert.match(trackJs, /lc_first_touch_v1/);
+  assert.match(trackJs, /lc_first_utm/);
   assert.match(trackJs, /isInternalHop/);
   assert.match(trackJs, /first_source:/);
   assert.match(trackJs, /instagram:\s*1/);
+  assert.match(trackJs, /naver_blog:\s*1/);
+  assert.match(trackJs, /naver_clip:\s*1/);
+  assert.match(trackJs, /naver_cafe:\s*1/);
   assert.match(trackJs, /inferSourceFromHost/);
   assert.match(trackJs, /CONT_RE = \/\^\[a-z0-9\]\[a-z0-9_-\]\{0,39\}\$\//);
+
+  // 실동작 1: /gaseongbicut 경로에서 instagram/ig/insta 정규화 및 reels_dm·floor10k·소재ID 보존
+  const r1 = runTrackVm('/life-calculator/gaseongbicut/', '?utm_source=ig&utm_medium=reels_dm&utm_campaign=floor10k_20261226&utm_content=reels_ep20');
+  assert.equal(r1.payloads[0].utm_source, 'instagram');
+  assert.equal(r1.payloads[0].first_source, 'instagram');
+  assert.equal(r1.payloads[0].utm_medium, 'reels_dm');
+  assert.equal(r1.payloads[0].utm_campaign, 'floor10k_20261226');
+  assert.equal(r1.payloads[0].utm_content, 'reels_ep20');
+
+  const r1b = runTrackVm('/life-calculator/gaseongbicut/', '?utm_source=insta_bio&utm_medium=reels&utm_campaign=reels_winter&utm_content=ig_winter_tape');
+  assert.equal(r1b.payloads[0].utm_source, 'instagram');
+  assert.equal(r1b.payloads[0].utm_campaign, 'reels_winter');
+  assert.equal(r1b.payloads[0].utm_content, 'ig_winter_tape');
+
+  // 실동작 2: naver_blog / naver_clip / naver_cafe 각각 구분 보존
+  for (const ch of ['naver_blog', 'naver_clip', 'naver_cafe']) {
+    const r = runTrackVm('/life-calculator/gaseongbicut/', `?utm_source=${ch}&utm_medium=clip&utm_campaign=seo_geo_1226&utm_content=threads_p1_supplement`);
+    assert.equal(r.payloads[0].utm_source, ch);
+    assert.equal(r.payloads[0].utm_medium, 'clip');
+    assert.equal(r.payloads[0].utm_campaign, 'seo_geo_1226');
+    assert.equal(r.payloads[0].utm_content, 'threads_p1_supplement');
+  }
+
+  // 실동작 3: 최초 유입 후 내부 이동(?utm_source=lc&utm_medium=internal) 시 lc_first_utm 보존(덮어쓰기 차단)
+  const sharedStorage = new Map();
+  const gtagCalls = [];
+  const step1 = runTrackVm('/life-calculator/tools/internet-contract/', '?utm_source=naver_blog&utm_medium=blog&utm_campaign=floor10k_20261226&utm_content=s1_grant_jan', { storage: sharedStorage, gtagCalls });
+  assert.equal(step1.payloads[0].first_source, 'naver_blog');
+  assert.ok(sharedStorage.has('lc_first_utm'), 'lc_first_utm 저장 누락');
+  assert.equal(gtagCalls.length, 1);
+  assert.equal(gtagCalls[0][1], 'lc_pageview');
+
+  const step2 = runTrackVm('/life-calculator/tools/internet/', '?utm_source=lc&utm_medium=internal', { storage: sharedStorage });
+  assert.equal(step2.payloads[0].first_source, 'naver_blog');
+  assert.equal(step2.payloads[0].utm_source, 'naver_blog');
+  assert.equal(step2.payloads[0].first_campaign, 'floor10k_20261226');
+  assert.equal(step2.payloads[0].first_content, 's1_grant_jan');
 });
 
-test('결함 5 수정: gaseongbicut-home.mjs가 허브 38편과 동기화되고 7편 하드코딩 제거', () => {
+test('결함 5 수정: 단일 원본 38편 JSON + gaseongbicut.mjs/hub/home 3자 동기화 및 7편·EP30 불일치 해소', () => {
   const homeJs = read('js/gaseongbicut-home.mjs');
+  const sharedJs = read('js/gaseongbicut.mjs');
+  const jsonSource = JSON.parse(read('data/gaseongbicut-episodes.json'));
+  assert.equal(jsonSource.count, 38);
+  assert.equal(jsonSource.episodes.length, 38);
   assert.equal(EPISODES.length, 38);
+  assert.equal(SHARED_EPISODES.length, 38);
+  assert.deepEqual(SHARED_EPISODES, EPISODES);
+  assert.deepEqual(jsonSource.episodes, EPISODES);
+  assert.equal(SHARED_EPISODES.some((ep) => ep.episodeId === 'EP30' || ep.episodeId === 'EP43'), false);
   assert.match(homeJs, /from '\.\/gaseongbicut-hub\.mjs'/);
+  assert.match(sharedJs, /from '\.\/gaseongbicut-hub\.mjs'/);
   assert.doesNotMatch(homeJs, /7편/);
 });
 
