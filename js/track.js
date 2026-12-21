@@ -191,6 +191,7 @@
     if (/\/life-calculator\/tools\/demolition\/?$/.test(path)) return 'lc-demolition';
     if (/\/life-calculator\/tools\/water-rental\/?$/.test(path)) return 'lc-water-rental';
     if (/\/life-calculator\/gaseongbicut\/?$/.test(path)) return 'lc-gaseongbicut';
+    if (/\/life-calculator\/packs\/quote-demo\/?$/.test(path)) return 'lc-quote-demo';
     if (/\/life-calculator\/packs\/?$/.test(path)) return 'lc-packs';
     // 2026-12-11: 명시 매핑이 없던 계산기(ko 49장·tools 19장)도 카운터 슬러그가 생기게 일반 규칙을 둔다.
     //   tools/<slug>/ → lc-<slug>   ·   ko/<slug>/ → ko-<slug>   ·   en/<slug>/ → en-<slug>
