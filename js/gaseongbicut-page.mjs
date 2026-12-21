@@ -1,4 +1,4 @@
-import { resolveEpisodeFromQuery, isGaseongbicutEntry, EPISODES } from './gaseongbicut.mjs';
+import { resolveEpisodeFromQuery, isGaseongbicutEntry, EPISODES } from './gaseongbicut-hub.mjs';
 
 function prefersReducedMotion() {
   return typeof window !== 'undefined' &&

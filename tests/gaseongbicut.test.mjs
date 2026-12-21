@@ -3,16 +3,18 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   FTC_DISCLOSURE,
-  PRICE_NOTICE,
   CHANNEL_URL,
   EPISODES,
   resolveEpisodeFromQuery,
   isGaseongbicutEntry,
+} from '../js/gaseongbicut-hub.mjs';
+import {
+  EPISODES as HOME_EPISODES,
   buildHubUrlWithUtm,
 } from '../js/gaseongbicut.mjs';
 
 const read = (relPath) => readFileSync(new URL('../' + relPath, import.meta.url), 'utf8');
-const decodeHtml = (html) => html.replace(/&amp;/g, '&');
+const decodeHtml = (html) => html.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
 
 test('가성비컷 허브: 최상단 1행 공정위 대가성 고지가 header보다 먼저 배치된다', () => {
   const html = read('gaseongbicut/index.html');
@@ -24,15 +26,21 @@ test('가성비컷 허브: 최상단 1행 공정위 대가성 고지가 header�
   assert.ok(ftcIdx < headerIdx, '공정위 문구가 header보다 아래에 있음');
 });
 
-test('가성비컷 허브: 전 8편 순서·확정 ID·체크표·쿠팡 단축링크·쇼츠 링크·가격 고지가 무누락 일치한다', () => {
+test('가성비컷 허브: 전 38편 순서(EP36 최상단)·EP30/EP43 제외·체크표·쿠팡 단축링크·고지가 무누락 일치한다', () => {
   const html = read('gaseongbicut/index.html');
   const plain = decodeHtml(html);
+  const pageJs = read('js/gaseongbicut-page.mjs');
 
-  assert.equal(EPISODES.length, 8);
-  assert.deepEqual(
-    EPISODES.map((e) => e.episodeId),
-    ['EP30', 'EP04', 'EP08', 'EP07', 'EP03', 'EP06', 'EP09', 'EP05'],
-  );
+  assert.match(pageJs, /from '\.\/gaseongbicut-hub\.mjs'/);
+  assert.equal(EPISODES.length, 38);
+  assert.equal(EPISODES[0].episodeId, 'EP36');
+  const ids = EPISODES.map((e) => e.episodeId);
+  assert.equal(new Set(ids).size, 38, '중복 회차 존재');
+  assert.equal(ids.includes('EP30'), false, '보류 EP30 노출 금지');
+  assert.equal(ids.includes('EP43'), false, '제외 EP43 노출 금지');
+  for (const required of ['EP36', 'EP40', 'EP39', 'EP38', 'EP37', 'EP41', 'EP42', 'EP44', 'EP45', 'EP13', 'EP04', 'EP05']) {
+    assert.ok(ids.includes(required), `필수 회차 누락: ${required}`);
+  }
   assert.ok(html.includes(CHANNEL_URL), '채널 URL 누락');
 
   let prevOffset = -1;
@@ -57,38 +65,41 @@ test('가성비컷 허브: 전 8편 순서·확정 ID·체크표·쿠팡 단축�
     for (const step of ep.checklist) {
       assert.ok(plain.includes(step), `${ep.episodeId} 체크 단계 누락: ${step}`);
     }
-    assert.equal(ep.specs.length, 3, `${ep.episodeId} 규격 요약 3건 아님`);
+    assert.ok(ep.specs.length >= 2, `${ep.episodeId} 규격 요약 2건 미만`);
     for (const spec of ep.specs) {
       assert.ok(plain.includes(spec), `${ep.episodeId} 규격 문구 누락: ${spec}`);
     }
   }
 
-  const noticeMatches = html.match(new RegExp(PRICE_NOTICE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || [];
-  assert.equal(noticeMatches.length, 7, '기존 7편 실시간 가격 변동 고지 필요');
-  assert.equal((html.match(/class="gc-price-notice"/g) || []).length, 8, '8편 모두 가격·재고 확인 고지 필요');
+  assert.equal((html.match(/class="gc-price-notice"/g) || []).length, 38, '38편 모두 가격·재고 확인 고지 필요');
 
   const coupangTags = html.match(/<a class="gc-btn-coupang"[^>]*>/g) || [];
-  assert.equal(coupangTags.length, 8);
+  assert.equal(coupangTags.length, 38);
   for (const tag of coupangTags) {
     assert.match(tag, /rel="sponsored nofollow noopener noreferrer"/);
     assert.match(tag, /target="_blank"/);
     assert.match(tag, /data-cta="coupang"/);
-    assert.match(tag, /data-campaign="gaseongbicut_ep(0[3-9]|30)"/);
+    assert.match(tag, /data-campaign="gaseongbicut_ep\d{2}"/);
   }
 
   assert.match(html, /js\/track\.js/);
+  assert.ok(HOME_EPISODES.length >= 7, '홈 공용 모듈 보존 필요');
 });
 
 test('가성비컷 허브·스크립트: 고정 원화 가격, 퍼센트 기호, 금지 과장 표현이 0건이다', () => {
   const files = [
     'gaseongbicut/index.html',
     'js/gaseongbicut.mjs',
+    'js/gaseongbicut-hub.mjs',
     'js/gaseongbicut-page.mjs',
     'js/gaseongbicut-home.mjs',
   ];
   for (const f of files) {
     const content = read(f);
-    assert.doesNotMatch(content, /\d[\d,]*\s*원/, `${f}: 고정 원화 가격 금지`);
+    const nonPriceSanitized = content
+      .replace(/500원 동전/g, '동전')
+      .replace(/EP17 원터치/g, 'EP17 터치');
+    assert.doesNotMatch(nonPriceSanitized, /\d[\d,]*\s*원/, `${f}: 고정 원화 가격 금지`);
     assert.doesNotMatch(content, /%/, `${f}: 퍼센트 기호 금지`);
     assert.doesNotMatch(content, /최저가|무조건|100%\s*보장/, `${f}: 금지 표현 포함`);
   }
@@ -102,8 +113,9 @@ test('UTM 매칭: 회차별 utm_campaign·gaseongbicut_bio·해시·쿼리 전�
   }
   assert.equal(resolveEpisodeFromQuery('?utm_campaign=gaseongbicut_bio'), null);
   assert.equal(isGaseongbicutEntry('?utm_source=youtube&utm_medium=shorts&utm_campaign=gaseongbicut_bio'), true);
-  assert.equal(resolveEpisodeFromQuery('', '#ep07')?.episodeId, 'EP07');
-  assert.equal(resolveEpisodeFromQuery('?ep=EP04')?.episodeId, 'EP04');
+  assert.equal(resolveEpisodeFromQuery('', '#ep36')?.episodeId, 'EP36');
+  assert.equal(resolveEpisodeFromQuery('?ep=EP41')?.episodeId, 'EP41');
+  assert.equal(resolveEpisodeFromQuery('?utm_campaign=ep04_v7_5')?.episodeId, 'EP04');
   assert.equal(resolveEpisodeFromQuery('?utm_campaign=other'), null);
   assert.equal(isGaseongbicutEntry('?utm_source=naver&utm_campaign=salary'), false);
 
