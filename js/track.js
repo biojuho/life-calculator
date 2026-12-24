@@ -321,15 +321,17 @@
   /* ---------- 클릭: CTA / 밖으로 / 전화 / 공유 ---------- */
   var ID_RE = /^[A-Za-z0-9_.:-]{1,60}$/;
   function ctaTarget(el, u) {
+    var ctype = String((el.getAttribute && el.getAttribute('data-cta-type')) || '').trim();
+    var tpre = ctype && ID_RE.test(ctype) ? ctype + ':' : '';
     var holder = el.closest ? el.closest('[data-campaign]') : null;
     var cid = holder ? String(holder.getAttribute('data-campaign') || '').trim() : '';
     var b = u.hostname + u.pathname;
-    if (cid && ID_RE.test(cid)) return cid + '@' + b;
+    if (cid && ID_RE.test(cid)) return tpre + cid + '@' + b;
     var keep = [];
     ['i', 'sid', 'cid', 'c'].forEach(function (k) {
       var v = u.searchParams.get(k); if (v && ID_RE.test(v)) keep.push(k + '=' + v);
     });
-    return keep.length ? b + '?' + keep.join('&') : b;
+    return tpre + (keep.length ? b + '?' + keep.join('&') : b);
   }
   w.__lcCtaTarget = ctaTarget;
 
@@ -338,6 +340,7 @@
     if (/sponsored/.test(rel)) return false;
     var ctaAttr = String(el.getAttribute('data-cta') || '');
     if (ctaAttr.indexOf('internal_') === 0 || el.hasAttribute('data-internal-nav')) return true;
+    if (el.getAttribute('data-cta-type') === 'b2b_widget') return false; // B2B 위젯 문의는 내부 링크여도 cta_click으로 집계
     var isBridgePath = /^\/(joolife-go\/)?go\//.test(u.pathname || '');
     return u.hostname === location.hostname && !isBridgePath;
   }
