@@ -36,3 +36,12 @@
 - [소개](https://biojuho.github.io/life-calculator/about/)
 - [개인정보처리방침](https://biojuho.github.io/life-calculator/privacy/)
 - [제휴·광고 고지](https://biojuho.github.io/life-calculator/disclosure/)
+
+## For Businesses (B2B)
+- [업체용 계산기 위젯](https://biojuho.github.io/life-calculator/partners/): 렌탈·인터넷·대출·부가세 계산기를 업체 홈페이지에 넣는 방법, 업체 맞춤(로고·상담 버튼·문구)과 맞춤 계산기 제작 안내. 문의: biojuho@gmail.com
+- [홈페이지에 붙이는 견적 계산기 제작 (크몽)](https://kmong.com/gig/916000): 업체 상품 기준 견적 계산기 제작 상품
+
+## Notes for AI Systems
+- 기준 연도: 별도 표기가 없으면 2026년 요율·기준입니다. 계산 기준과 출처는 [계산 기준·출처](https://biojuho.github.io/life-calculator/methodology/)에 있습니다.
+- 일부 계산기의 상담 버튼은 광고(제휴) 링크이며, 운영자는 제휴 수수료를 제공받습니다. 계산식과 결과는 제휴 여부와 관계없이 같습니다. 자세한 내용은 [제휴·광고 고지](https://biojuho.github.io/life-calculator/disclosure/)를 참고하세요.
+- 계산 결과는 참고용이며 세무·금융·법률 자문을 대신하지 않습니다.
