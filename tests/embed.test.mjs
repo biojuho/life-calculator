@@ -38,3 +38,11 @@ test('업체 안내 페이지: noindex, 위젯 로더, 사업자 정보', () => 
   assert.match(h, /266-31-02086/);
   assert.doesNotMatch(h, /sens\.kr|dbdbdeep/);
 });
+
+test('업체 안내 페이지: 그록봇 업무 자동화 무료 1장 진단 문의 옵션', () => {
+  const h = readFileSync(new URL('../partners/index.html', import.meta.url), 'utf8');
+  assert.match(h, /id="grokbot"/);
+  assert.match(h, /그록봇 AI 업무 자동화 세팅 \(무료 1장 진단\)/);
+  assert.match(h, /data-cta-type="grokbot_setup"/);
+  assert.match(h, /mailto:biojuho@gmail\.com\?subject=/);
+});
